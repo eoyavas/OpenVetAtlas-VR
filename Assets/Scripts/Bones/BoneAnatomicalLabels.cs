@@ -1158,7 +1158,11 @@ namespace AnatomiVR.Bones
                                    lower == "sphere" || lower == "icosphere" || lower == "cylinder" || lower == "plane" ||
                                    lower == "rootnode" || lower == "scene" || lower == "collection" ||
                                    lower == "humerus" || lower == "radius" || lower == "scapula" || lower == "ulna" ||
-                                   lower == "dog humerus" || lower == "dog radius" || lower == "dog scapula" || lower == "dog ulna"))
+                                   lower == "dog humerus" || lower == "dog radius" || lower == "dog scapula" || lower == "dog ulna" ||
+                                   lower == "atlas" || lower == "dog atlas" || lower == "cervical" || lower == "dog cervical" ||
+                                   lower == "coxae" || lower == "coxea" || lower == "dog coxae" || lower == "dog coxea" ||
+                                   lower == "femur" || lower == "femur r" || lower == "dog femur" ||
+                                   lower == "tibia" || lower == "tibia r" || lower == "dog tibia"))
                     continue;
 
                 // Pin noktasını doğrudan kemik mesh'inin yerel koordinat uzayına (meshTr) çevir

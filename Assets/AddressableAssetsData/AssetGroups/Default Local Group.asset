@@ -35,6 +35,26 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c7118c42b9d04e159c8371f42e10c103
+    m_Address: Dog_Cervical
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c7118c42b9d04e159c8371f42e10c203
+    m_Address: Dog_Coxae
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c7118c42b9d04e159c8371f42e10c303
+    m_Address: Dog_Femur
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c7118c42b9d04e159c8371f42e10c403
+    m_Address: Dog_Tibia
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 9856410bbf1d3af41acb239b7998647d, type: 2}
   m_SchemaSet:

@@ -383,7 +383,7 @@ namespace AnatomiVR.Editor
 
         private static void EnsureBoneModelsReadable()
         {
-            // Masaüstündeki 'Anatomi VR' klasörüne kaydedilmiş daha güncel kemik FBX dosyaları varsa otomatik olarak projeye kopyala
+            // Masaüstündeki 'Anatomi VR' klasörüne kaydedilmiş daha güncel kemik FBX/OBJ dosyaları varsa otomatik olarak projeye kopyala
             SyncDesktopBoneFbxFilesIfNewer();
 
             string[] modelGuids = AssetDatabase.FindAssets("t:Model", new[] { "Assets/Models" });
@@ -391,11 +391,29 @@ namespace AnatomiVR.Editor
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 var importer = AssetImporter.GetAtPath(path) as ModelImporter;
-                if (importer != null && !importer.isReadable)
+                if (importer != null)
                 {
-                    importer.isReadable = true;
-                    importer.SaveAndReimport();
-                    Debug.Log($"{LogTag} Model için Read/Write (isReadable) açıldı: {path}");
+                    bool changed = false;
+                    if (!importer.isReadable)
+                    {
+                        importer.isReadable = true;
+                        changed = true;
+                    }
+
+                    // 65k+ vertex içeren yüksek poligonlu kemik modellerinin (örn. Dog_Cervical 149k, Dog_Tibia 96k, Dog_Femur 76k)
+                    // Unity tarafından parçalanmasını önlemek için 32-bit Index Format kullan:
+                    if (path.StartsWith("Assets/Models/Bones/", StringComparison.OrdinalIgnoreCase) &&
+                        importer.indexFormat != ModelImporterIndexFormat.UInt32)
+                    {
+                        importer.indexFormat = ModelImporterIndexFormat.UInt32;
+                        changed = true;
+                    }
+
+                    if (changed)
+                    {
+                        importer.SaveAndReimport();
+                        Debug.Log($"{LogTag} Model için Read/Write (isReadable) ve 32-bit IndexFormat açıldı: {path}");
+                    }
                 }
             }
         }
@@ -415,7 +433,15 @@ namespace AnatomiVR.Editor
             }
 
             string key = GetBoneAddressableKey(animalCode, regionName, boneFolderName);
-            return $"Assets/Models/Bones/{key}.fbx";
+            string fbxPath = $"Assets/Models/Bones/{key}.fbx";
+            if (File.Exists(Path.GetFullPath(fbxPath)))
+                return fbxPath;
+
+            string objPath = $"Assets/Models/Bones/{key}.obj";
+            if (File.Exists(Path.GetFullPath(objPath)))
+                return objPath;
+
+            return fbxPath;
         }
 
         private static string GetBoneAddressableKey(string animalCode, string regionName, string boneFolderName)
@@ -431,16 +457,16 @@ namespace AnatomiVR.Editor
             return $"{animalCode}_{cleanBone}";
         }
 
-        private static void SyncDesktopBoneFbxFilesIfNewer()
+        public static bool SyncDesktopBoneFbxFilesIfNewer()
         {
             string desktopRoot = @"C:\Users\Osteometri\Desktop\Anatomi VR";
             if (!Directory.Exists(desktopRoot))
-                return;
+                return false;
 
             EnsureFolder("Assets/Models/Bones");
             bool anyCopied = false;
 
-            // 1. Yeni 'Kemik\<Tür>\<Sistem>\<Bölge>\<Kemik>\*.fbx' klasör hiyerarşisini otomatik tara
+            // 1. Yeni 'Kemik\<Tür>\<Sistem>\<Bölge>\<Kemik>\*.fbx / *.obj' klasör hiyerarşisini otomatik tara
             string kemikRoot = Path.Combine(desktopRoot, "Kemik");
             var speciesMap = new (string folderName, string animalCode)[]
             {
@@ -465,18 +491,31 @@ namespace AnatomiVR.Editor
                             foreach (string boneDir in Directory.GetDirectories(regDir))
                             {
                                 string boneName = Path.GetFileName(boneDir);
-                                string[] fbxFiles = Directory.GetFiles(boneDir, "*.fbx", SearchOption.AllDirectories);
-                                if (fbxFiles.Length == 0) continue;
+                                // Öncelikle Blender Empty pinlerini de barındıran .fbx dosyalarını ara, yoksa .obj dosyalarını al
+                                string[] modelFiles = Directory.GetFiles(boneDir, "*.fbx", SearchOption.AllDirectories);
+                                bool isObj = false;
+                                if (modelFiles.Length == 0)
+                                {
+                                    modelFiles = Directory.GetFiles(boneDir, "*.obj", SearchOption.AllDirectories);
+                                    isObj = true;
+                                }
+                                if (modelFiles.Length == 0) continue;
 
-                                // En son değiştirilen FBX dosyasını seç
-                                string srcFbx = fbxFiles
+                                string srcModel = modelFiles
                                     .OrderByDescending(f => File.GetLastWriteTimeUtc(f))
                                     .First();
 
-                                string destAssetPath = GetBoneFbxAssetPath(sp.animalCode, regName, boneName);
+                                string key = GetBoneAddressableKey(sp.animalCode, regName, boneName);
+                                string destAssetPath = isObj
+                                    ? $"Assets/Models/Bones/{key}.obj"
+                                    : GetBoneFbxAssetPath(sp.animalCode, regName, boneName);
+                                if (!isObj && destAssetPath.EndsWith(".obj", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    destAssetPath = $"Assets/Models/Bones/{key}.fbx";
+                                }
                                 string destFull = Path.GetFullPath(destAssetPath);
 
-                                FileInfo srcInfo = new FileInfo(srcFbx);
+                                FileInfo srcInfo = new FileInfo(srcModel);
                                 FileInfo destInfo = new FileInfo(destFull);
 
                                 bool needsCopy = !destInfo.Exists ||
@@ -485,9 +524,9 @@ namespace AnatomiVR.Editor
 
                                 if (needsCopy)
                                 {
-                                    File.Copy(srcFbx, destFull, true);
+                                    File.Copy(srcModel, destFull, true);
                                     anyCopied = true;
-                                    Debug.Log($"{LogTag} Kemik klasöründen yeni FBX projeye aktarıldı: {srcFbx} -> {destAssetPath}");
+                                    Debug.Log($"{LogTag} Kemik klasöründen yeni 3B model projeye aktarıldı: {srcModel} -> {destAssetPath}");
                                 }
                             }
                         }
@@ -548,6 +587,8 @@ namespace AnatomiVR.Editor
             {
                 AssetDatabase.Refresh();
             }
+
+            return anyCopied;
         }
 
         private static void EnsurePhysicsMaterials()
@@ -643,6 +684,14 @@ namespace AnatomiVR.Editor
             CreateOrUpdateBakedMat("Assets/Materials/Bones/Dog_Scapula_Unlit.mat", shader,
                 null, naturalBoneIvory, 0.80f, 0.32f, Vector2.one);
             CreateOrUpdateBakedMat("Assets/Materials/Bones/Dog_Ulna_Unlit.mat", shader,
+                null, naturalBoneIvory, 0.80f, 0.32f, Vector2.one);
+            CreateOrUpdateBakedMat("Assets/Materials/Bones/Dog_Cervical_Unlit.mat", shader,
+                null, naturalBoneIvory, 0.80f, 0.32f, Vector2.one);
+            CreateOrUpdateBakedMat("Assets/Materials/Bones/Dog_Coxae_Unlit.mat", shader,
+                null, naturalBoneIvory, 0.80f, 0.32f, Vector2.one);
+            CreateOrUpdateBakedMat("Assets/Materials/Bones/Dog_Femur_Unlit.mat", shader,
+                null, naturalBoneIvory, 0.80f, 0.32f, Vector2.one);
+            CreateOrUpdateBakedMat("Assets/Materials/Bones/Dog_Tibia_Unlit.mat", shader,
                 null, naturalBoneIvory, 0.80f, 0.32f, Vector2.one);
 
             // 4K Tek Parça Bake Edilmiş Oda Materyali (bake_temiz_4k.png -> YAPILAR_Unity_Baked)
@@ -1013,10 +1062,14 @@ namespace AnatomiVR.Editor
         {
             var list = new List<BonePrefabBuildConfig>
             {
-                new BonePrefabBuildConfig { Key = "Dog_Humerus", NameTR = "Humerus", Fbx = "Assets/Models/Bones/Dog_humerus.fbx", Mat = "Assets/Materials/Bones/Dog_Humerus_Unlit.mat" },
-                new BonePrefabBuildConfig { Key = "Dog_Radius",  NameTR = "Radius",  Fbx = "Assets/Models/Bones/Dog_Radius.fbx",  Mat = "Assets/Materials/Bones/Dog_Radius_Unlit.mat" },
-                new BonePrefabBuildConfig { Key = "Dog_Scapula", NameTR = "Scapula", Fbx = "Assets/Models/Bones/Dog_scapula.fbx", Mat = "Assets/Materials/Bones/Dog_Scapula_Unlit.mat" },
-                new BonePrefabBuildConfig { Key = "Dog_Ulna",    NameTR = "Ulna",    Fbx = "Assets/Models/Bones/Dog_ulna.fbx",    Mat = "Assets/Materials/Bones/Dog_Ulna_Unlit.mat" },
+                new BonePrefabBuildConfig { Key = "Dog_Humerus",  NameTR = "Humerus",  Fbx = "Assets/Models/Bones/Dog_humerus.fbx",  Mat = "Assets/Materials/Bones/Dog_Humerus_Unlit.mat" },
+                new BonePrefabBuildConfig { Key = "Dog_Radius",   NameTR = "Radius",   Fbx = "Assets/Models/Bones/Dog_Radius.fbx",   Mat = "Assets/Materials/Bones/Dog_Radius_Unlit.mat" },
+                new BonePrefabBuildConfig { Key = "Dog_Scapula",  NameTR = "Scapula",  Fbx = "Assets/Models/Bones/Dog_scapula.fbx",  Mat = "Assets/Materials/Bones/Dog_Scapula_Unlit.mat" },
+                new BonePrefabBuildConfig { Key = "Dog_Ulna",     NameTR = "Ulna",     Fbx = "Assets/Models/Bones/Dog_ulna.fbx",     Mat = "Assets/Materials/Bones/Dog_Ulna_Unlit.mat" },
+                new BonePrefabBuildConfig { Key = "Dog_Cervical", NameTR = "Cervical", Fbx = "Assets/Models/Bones/Dog_Cervical.fbx", Mat = "Assets/Materials/Bones/Dog_Cervical_Unlit.mat" },
+                new BonePrefabBuildConfig { Key = "Dog_Coxae",    NameTR = "Coxae",    Fbx = "Assets/Models/Bones/Dog_Coxae.fbx",    Mat = "Assets/Materials/Bones/Dog_Coxae_Unlit.mat" },
+                new BonePrefabBuildConfig { Key = "Dog_Femur",    NameTR = "Femur",    Fbx = "Assets/Models/Bones/Dog_Femur.fbx",    Mat = "Assets/Materials/Bones/Dog_Femur_Unlit.mat" },
+                new BonePrefabBuildConfig { Key = "Dog_Tibia",    NameTR = "Tibia",    Fbx = "Assets/Models/Bones/Dog_Tibia.fbx",    Mat = "Assets/Materials/Bones/Dog_Tibia_Unlit.mat" },
             };
 
             // 'Kemik\<Tür>\<Sistem>\<Bölge>\<Kemik>' klasörlerine sonradan eklenen tüm FBX kemiklerini de otomatik dahil et
@@ -1950,17 +2003,20 @@ namespace AnatomiVR.Editor
 
         private static bool DoesBoneHaveFbxModel(string speciesFolder, string animalCode, string systemName, string regionName, string boneName)
         {
-            // 1. Önce Masaüstündeki 'Anatomi VR\Kemik\<Tür>\<Sistem>\<Bölge>\<Kemik>' klasöründe .fbx var mı bak
+            // 1. Önce Masaüstündeki 'Anatomi VR\Kemik\<Tür>\<Sistem>\<Bölge>\<Kemik>' klasöründe .fbx veya .obj var mı bak
             string kemikBoneDir = Path.Combine(@"C:\Users\Osteometri\Desktop\Anatomi VR\Kemik", speciesFolder, systemName, regionName, boneName);
             if (Directory.Exists(kemikBoneDir))
             {
                 string[] fbxFiles = Directory.GetFiles(kemikBoneDir, "*.fbx", SearchOption.AllDirectories);
-                return fbxFiles.Length > 0;
+                if (fbxFiles.Length > 0) return true;
+
+                string[] objFiles = Directory.GetFiles(kemikBoneDir, "*.obj", SearchOption.AllDirectories);
+                if (objFiles.Length > 0) return true;
             }
 
-            // 2. Klasör yoksa Unity projesi içindeki 'Assets/Models/Bones/' karşılığını kontrol et
-            string fbxAssetPath = GetBoneFbxAssetPath(animalCode, regionName, boneName);
-            return File.Exists(Path.GetFullPath(fbxAssetPath));
+            // 2. Klasör yoksa veya boşsa Unity projesi içindeki 'Assets/Models/Bones/' karşılığını kontrol et
+            string modelAssetPath = GetBoneFbxAssetPath(animalCode, regionName, boneName);
+            return File.Exists(Path.GetFullPath(modelAssetPath));
         }
 
         private static AnimalData BuildAnimalDataFromKemikFolder(string displayName, string code)

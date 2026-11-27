@@ -44,7 +44,7 @@ namespace AnatomiVR.Editor
         }
 
         /// <summary>
-        /// Doğrudan 'Assets/Models/Bones/' içine FBX kaydedildiğinde otomatik tetiklenir.
+        /// Doğrudan 'Assets/Models/Bones/' içine FBX veya OBJ kaydedildiğinde otomatik tetiklenir.
         /// </summary>
         private static void OnPostprocessAllAssets(
             string[] importedAssets,
@@ -59,7 +59,8 @@ namespace AnatomiVR.Editor
             foreach (string path in importedAssets)
             {
                 if (path.StartsWith("Assets/Models/Bones/", StringComparison.OrdinalIgnoreCase) &&
-                    path.EndsWith(".fbx", StringComparison.OrdinalIgnoreCase))
+                    (path.EndsWith(".fbx", StringComparison.OrdinalIgnoreCase) ||
+                     path.EndsWith(".obj", StringComparison.OrdinalIgnoreCase)))
                 {
                     boneModelImported = true;
                     break;
@@ -74,70 +75,7 @@ namespace AnatomiVR.Editor
 
         private static bool CheckAndCopyDesktopFbxIfNewer()
         {
-            string desktopRoot = @"C:\Users\Osteometri\Desktop\Anatomi VR";
-            if (!Directory.Exists(desktopRoot))
-                return false;
-
-            var pairs = new (string[] sources, string destAssetPath)[]
-            {
-                (new[] {
-                    Path.Combine(desktopRoot, @"Kemik\Canis\Systema Skeletale\Ossa Membri Thoracici\Humerus\Dog_humerus.fbx"),
-                    Path.Combine(desktopRoot, @"Humerus\source\Dog_humerus.fbx"),
-                    Path.Combine(desktopRoot, @"Humerus\Dog_humerus.fbx"),
-                    Path.Combine(desktopRoot, @"Dog_humerus.fbx")
-                }, "Assets/Models/Bones/Dog_humerus.fbx"),
-
-                (new[] {
-                    Path.Combine(desktopRoot, @"Kemik\Canis\Systema Skeletale\Ossa Membri Thoracici\Radius\Dog_radius.fbx"),
-                    Path.Combine(desktopRoot, @"Kemik\Canis\Systema Skeletale\Ossa Membri Thoracici\Radius\Dog_Radius.fbx"),
-                    Path.Combine(desktopRoot, @"Radius\source\Dog_Radius.fbx"),
-                    Path.Combine(desktopRoot, @"Radius\Dog_Radius.fbx"),
-                    Path.Combine(desktopRoot, @"Dog_Radius.fbx")
-                }, "Assets/Models/Bones/Dog_Radius.fbx"),
-
-                (new[] {
-                    Path.Combine(desktopRoot, @"Kemik\Canis\Systema Skeletale\Ossa Membri Thoracici\Scapula\Dog_scapula.fbx"),
-                    Path.Combine(desktopRoot, @"Scapula\Dog_scapula.fbx"),
-                    Path.Combine(desktopRoot, @"Scapula\source\Dog_scapula.fbx"),
-                    Path.Combine(desktopRoot, @"Dog_scapula.fbx")
-                }, "Assets/Models/Bones/Dog_scapula.fbx"),
-
-                (new[] {
-                    Path.Combine(desktopRoot, @"Kemik\Canis\Systema Skeletale\Ossa Membri Thoracici\Ulna\Dog_ulna.fbx"),
-                    Path.Combine(desktopRoot, @"Ulna\Dog_ulna.fbx"),
-                    Path.Combine(desktopRoot, @"Ulna\source\Dog_ulna.fbx"),
-                    Path.Combine(desktopRoot, @"Dog_ulna.fbx")
-                }, "Assets/Models/Bones/Dog_ulna.fbx")
-            };
-
-            bool anyCopied = false;
-            foreach (var pair in pairs)
-            {
-                string destFull = Path.GetFullPath(pair.destAssetPath);
-                DateTime destTime = File.Exists(destFull) ? File.GetLastWriteTimeUtc(destFull) : DateTime.MinValue;
-
-                foreach (string src in pair.sources)
-                {
-                    if (File.Exists(src))
-                    {
-                        DateTime srcTime = File.GetLastWriteTimeUtc(src);
-                        if (srcTime > destTime.AddSeconds(1))
-                        {
-                            File.Copy(src, destFull, true);
-                            destTime = srcTime;
-                            anyCopied = true;
-                            Debug.Log($"[BlenderAutoSync] Yeni Blender FBX algılandı ve otomatik aktarıldı: {src} -> {pair.destAssetPath}");
-                        }
-                    }
-                }
-            }
-
-            if (anyCopied)
-            {
-                AssetDatabase.Refresh();
-            }
-
-            return anyCopied;
+            return AnatomySetupTool.SyncDesktopBoneFbxFilesIfNewer();
         }
 
         private static void RebuildBonePrefabsAutomatically()

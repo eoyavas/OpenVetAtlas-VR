@@ -72,7 +72,7 @@ The development process of this project utilized the **DijiLab** infrastructure,
 * **Bilingual Interface (`[ TR | EN ]`):** Instant one-click language switching between Turkish and English across the entire application UI and tutorial tablet while preserving Latin anatomical terminology (*Nomina Anatomica Veterinaria*).
 * **Smart Menu (Smart UI):** 4-level hierarchical menu (*Species → System → Region → Bone*) operable via laser (raycast) and direct touch (poke) controls.
 * **Dynamic Memory Management (Addressables & FIFO Queue):** An optimization architecture that prevents RAM bloat by allowing a maximum of **4 unique bones** in the scene simultaneously (max 1 instance per bone type), loading models dynamically at runtime. Also supports instant single-bone deletion by clicking the thumbstick button (**L3 / R3**) while holding a bone.
-* **Modular Anatomy Structure:** An infrastructure that includes canine (*Canis*) forelimb bones (*Scapula, Humerus, Radius, Ulna*) in the initial phase, structured for the seamless integration of *Equide*, *Ruminant*, and *Sus* species and systems.
+* **Modular Anatomy Structure:** An infrastructure that includes canine (*Canis*) forelimb (*Ossa Membri Thoracici: Scapula, Humerus, Radius, Ulna*), hindlimb (*Ossa Membri Pelvini: Coxae, Femur, Tibia*), and vertebral column (*Columna Vertebralis: Cervical / Atlas*) bones, structured for the seamless integration of *Equide*, *Ruminant*, and *Sus* species and systems.
 
 ### 🎮 VR Controls (Meta Quest 3 / 3S / 2)
 
@@ -118,7 +118,7 @@ Bu projenin geliştirme sürecinde, **ADÜ-BAP** tarafından desteklenen ve **Ve
 * **Çift Dilli Arayüz (`[ TR | EN ]`):** Ana menünün sol alt köşesindeki **`[ TR | EN ]`** butonu ile tüm uygulama arayüzünü ve rehber tabletini tek tıkla Türkçe veya İngilizceye çevirme (Latince anatomik terimler sabit kalır).
 * **Akıllı Menü (Smart UI):** Lazer (*raycast*) ve doğrudan dokunmatik (*poke*) kontrollerle kullanılabilen 4 kademeli (*Tür → Sistem → Bölge → Kemik*) kullanıcı arayüzü.
 * **Dinamik Bellek Yönetimi (Addressables & FIFO Queue):** Sahnede her kemikten en fazla 1 adet olmak üzere aynı anda maksimum **4 kemik** barındırarak RAM şişmesini engelleyen ve modelleri çalışma anında dinamik yükleyen optimizasyon mimarisi. Ayrıca elde tutulan bir kemiği o eldeki joystick butonuna (**L3 / R3**) tıklayarak anında silme özelliği.
-* **Modüler Anatomi Yapısı:** Başlangıç aşamasında köpek (*Canis*) ön bacak kemiklerini (*Scapula, Humerus, Radius, Ulna*) barındıran, ilerleyen aşamalarda yeni türlerin (*Equide, Ruminant, Sus*) ve sistemlerin entegrasyonuna uygun altyapı.
+* **Modüler Anatomi Yapısı:** Köpek (*Canis*) ön ekstremite (*Ossa Membri Thoracici: Scapula, Humerus, Radius, Ulna*), arka ekstremite (*Ossa Membri Pelvini: Coxae, Femur, Tibia*) ve omurga (*Columna Vertebralis: Cervical / Atlas*) kemiklerini barındıran, ilerleyen aşamalarda yeni türlerin (*Equide, Ruminant, Sus*) ve sistemlerin entegrasyonuna uygun altyapı.
 
 ### 🎮 VR Kumanda Kontrolleri (Meta Quest 3 / 3S / 2)
 

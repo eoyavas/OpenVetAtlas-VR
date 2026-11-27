@@ -53,19 +53,19 @@ MonoBehaviour:
           isLocked: 1
           thumbnail: {fileID: 0}
       - displayName: Ossa Membri Pelvini
-        isLocked: 1
+        isLocked: 0
         bones:
         - displayName: Coxae
           addressableKey: Dog_Coxae
-          isLocked: 1
+          isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Femur
           addressableKey: Dog_Femur
-          isLocked: 1
+          isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Tibia
           addressableKey: Dog_Tibia
-          isLocked: 1
+          isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Fibula
           addressableKey: Dog_Fibula
@@ -84,11 +84,11 @@ MonoBehaviour:
           isLocked: 1
           thumbnail: {fileID: 0}
       - displayName: Columna Vertebralis
-        isLocked: 1
+        isLocked: 0
         bones:
         - displayName: Cervical
           addressableKey: Dog_Cervical
-          isLocked: 1
+          isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Throcal
           addressableKey: Dog_Throcal
