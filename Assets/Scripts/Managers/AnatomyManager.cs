@@ -39,13 +39,22 @@ namespace AnatomiVR.Managers
 
         private readonly Queue<SpawnedBoneEntry> _boneQueue = new Queue<SpawnedBoneEntry>();
         private readonly HashSet<string> _loadingKeys = new HashSet<string>();
+        private readonly Dictionary<long, PendingSpawnEntry> _pendingSpawns = new Dictionary<long, PendingSpawnEntry>();
         private int _spawnCounter;
+        private long _nextSpawnId;
+        private int _loadGeneration;
 
         private struct SpawnedBoneEntry
         {
             public GameObject Instance;
             public AsyncOperationHandle<GameObject> Handle;
             public string Key;
+        }
+
+        private struct PendingSpawnEntry
+        {
+            public string Key;
+            public int Generation;
         }
 
         // ─────────────────────────── Unity Lifecycle ─────────────────────
@@ -87,6 +96,8 @@ namespace AnatomiVR.Managers
 
         private void OnDestroy()
         {
+            _loadGeneration++;
+            _loadingKeys.Clear();
             ReleaseAllBones();
 
             if (Instance == this)
@@ -115,8 +126,9 @@ namespace AnatomiVR.Managers
         /// <summary>
         /// UI butonları tarafından çağrılır.
         /// Verilen Addressables key ("Hayvan_Kemik", örn. "Dog_Scapula", "Horse_Scapula")
-        /// masada zaten varsa ikinci kez oluşturmaz. Yoksa yükler ve kuyruk doluysa
-        /// (>= maxBonesOnTable) en eski kemiği FIFO ile siler.
+        /// masada veya yükleniyor durumdaysa ikinci kez oluşturmaz. Yüklenmekte olanlar
+        /// kapasiteye dahildir; kuyruk doluysa en eski kemiği FIFO ile siler. Tüm kapasite
+        /// hâlâ yüklenen kemiklerle doluysa yeni istek başlatılmaz.
         /// </summary>
         public void SpawnBone(string addressableKey)
         {
@@ -134,32 +146,56 @@ namespace AnatomiVR.Managers
                 return;
             }
 
-            EnsureSpawnPoint();
-            _loadingKeys.Add(addressableKey);
-
-            // FIFO: Kuyruk doluysa en eski kemiği sil
-            if (_boneQueue.Count >= maxBonesOnTable)
+            // Yüklenenler de yer ayırır. Yeni işlem başlatmadan önce toplam sınırı koru.
+            if (_boneQueue.Count + _pendingSpawns.Count >= maxBonesOnTable)
             {
+                if (_boneQueue.Count == 0)
+                {
+                    Debug.LogWarning($"[AnatomyManager] Kapasite dolu; '{addressableKey}' isteği başlatılmadı. Bekleyen yüklemeler tamamlanana kadar tekrar deneyin.");
+                    return;
+                }
+
                 DequeuAndRelease();
             }
 
+            EnsureSpawnPoint();
             Quaternion spawnRot = spawnPoint != null ? spawnPoint.rotation : Quaternion.Euler(0f, 90f, 0f);
+            long spawnId = ++_nextSpawnId;
+            int generation = _loadGeneration;
+            _loadingKeys.Add(addressableKey);
+            _pendingSpawns.Add(spawnId, new PendingSpawnEntry
+            {
+                Key = addressableKey,
+                Generation = generation
+            });
 
-            AsyncOperationHandle<GameObject> handle = Addressables.InstantiateAsync(
-                addressableKey,
-                GetNextSpawnPosition(),
-                spawnRot,
-                parent: null,
-                trackHandle: true
-            );
+            AsyncOperationHandle<GameObject> handle;
+            try
+            {
+                handle = Addressables.InstantiateAsync(
+                    addressableKey,
+                    GetNextSpawnPosition(),
+                    spawnRot,
+                    parent: null,
+                    trackHandle: true
+                );
+            }
+            catch
+            {
+                _pendingSpawns.Remove(spawnId);
+                if (generation == _loadGeneration)
+                    _loadingKeys.Remove(addressableKey);
+                throw;
+            }
 
-            handle.Completed += op => OnBoneLoaded(op, addressableKey);
+            handle.Completed += op => OnBoneLoaded(op, spawnId);
         }
 
         public void ClearAllBones()
         {
-            ReleaseAllBones();
+            _loadGeneration++;
             _loadingKeys.Clear();
+            ReleaseAllBones();
             NotifyBoneCountChanged();
             Debug.Log("[AnatomyManager] Tüm kemikler temizlendi.");
         }
@@ -234,8 +270,22 @@ namespace AnatomiVR.Managers
 
         // ─────────────────────── Addressables Callback ───────────────────
 
-        private void OnBoneLoaded(AsyncOperationHandle<GameObject> handle, string key)
+        private void OnBoneLoaded(AsyncOperationHandle<GameObject> handle, long spawnId)
         {
+            if (!_pendingSpawns.TryGetValue(spawnId, out PendingSpawnEntry pendingSpawn))
+            {
+                ReleaseLoadResult(handle);
+                return;
+            }
+            _pendingSpawns.Remove(spawnId);
+
+            if (pendingSpawn.Generation != _loadGeneration)
+            {
+                ReleaseLoadResult(handle);
+                return;
+            }
+
+            string key = pendingSpawn.Key;
             _loadingKeys.Remove(key);
 
             if (handle.Status != AsyncOperationStatus.Succeeded)
@@ -279,6 +329,21 @@ namespace AnatomiVR.Managers
 
             NotifyBoneCountChanged();
             Debug.Log($"[AnatomyManager] Kemik spawn edildi: {key} | Masadaki toplam: {_boneQueue.Count}/{maxBonesOnTable}");
+        }
+
+        private static void ReleaseLoadResult(AsyncOperationHandle<GameObject> handle)
+        {
+            if (!handle.IsValid())
+                return;
+
+            if (handle.Status == AsyncOperationStatus.Succeeded && handle.Result != null)
+            {
+                Addressables.ReleaseInstance(handle.Result);
+            }
+            else
+            {
+                Addressables.Release(handle);
+            }
         }
 
         private static void ConfigureAntiJitterPhysics(GameObject boneInstance)
