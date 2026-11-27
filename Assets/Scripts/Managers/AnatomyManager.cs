@@ -55,6 +55,7 @@ namespace AnatomiVR.Managers
         {
             public string Key;
             public int Generation;
+            public Vector3 Position;
         }
 
         // ─────────────────────────── Unity Lifecycle ─────────────────────
@@ -160,13 +161,15 @@ namespace AnatomiVR.Managers
 
             EnsureSpawnPoint();
             Quaternion spawnRot = spawnPoint != null ? spawnPoint.rotation : Quaternion.Euler(0f, 90f, 0f);
+            Vector3 spawnPosition = GetNextSpawnPosition();
             long spawnId = ++_nextSpawnId;
             int generation = _loadGeneration;
             _loadingKeys.Add(addressableKey);
             _pendingSpawns.Add(spawnId, new PendingSpawnEntry
             {
                 Key = addressableKey,
-                Generation = generation
+                Generation = generation,
+                Position = spawnPosition
             });
 
             AsyncOperationHandle<GameObject> handle;
@@ -174,7 +177,7 @@ namespace AnatomiVR.Managers
             {
                 handle = Addressables.InstantiateAsync(
                     addressableKey,
-                    GetNextSpawnPosition(),
+                    spawnPosition,
                     spawnRot,
                     parent: null,
                     trackHandle: true
@@ -414,14 +417,12 @@ namespace AnatomiVR.Managers
 
         private Vector3 GetNextSpawnPosition()
         {
-            if (spawnPoint == null)
-            {
-                return new Vector3(0f, 1.24f, 0f);
-            }
-
             // 4 yuva arasında mevcut kemiklerden en uzak/boş olan yuvayı seç
             int slots = Mathf.Max(1, maxBonesOnTable);
-            Vector3 rightAxis = spawnPoint.right.sqrMagnitude > 0.01f ? spawnPoint.right : Vector3.forward;
+            Vector3 spawnOrigin = spawnPoint != null ? spawnPoint.position : new Vector3(0f, 1.24f, 0f);
+            Vector3 spawnAxis = spawnPoint != null && spawnPoint.right.sqrMagnitude > 0.01f
+                ? spawnPoint.right
+                : Vector3.forward;
 
             int bestSlot = _spawnCounter % slots;
             float bestMinDist = -1f;
@@ -429,13 +430,22 @@ namespace AnatomiVR.Managers
             for (int s = 0; s < slots; s++)
             {
                 float centered = s - (slots - 1) * 0.5f;
-                Vector3 candidatePos = spawnPoint.position + rightAxis * (centered * spawnOffsetX);
+                Vector3 candidatePos = spawnOrigin + spawnAxis * (centered * spawnOffsetX);
 
                 float minDistToExisting = float.MaxValue;
                 foreach (var entry in _boneQueue)
                 {
                     if (entry.Instance == null) continue;
                     float d = Vector3.Distance(candidatePos, entry.Instance.transform.position);
+                    if (d < minDistToExisting)
+                        minDistToExisting = d;
+                }
+
+                foreach (var pending in _pendingSpawns.Values)
+                {
+                    if (pending.Generation != _loadGeneration) continue;
+
+                    float d = Vector3.Distance(candidatePos, pending.Position);
                     if (d < minDistToExisting)
                         minDistToExisting = d;
                 }
@@ -448,7 +458,7 @@ namespace AnatomiVR.Managers
             }
 
             float finalCentered = bestSlot - (slots - 1) * 0.5f;
-            return spawnPoint.position + rightAxis * (finalCentered * spawnOffsetX);
+            return spawnOrigin + spawnAxis * (finalCentered * spawnOffsetX);
         }
 
         private void OnValidate()
