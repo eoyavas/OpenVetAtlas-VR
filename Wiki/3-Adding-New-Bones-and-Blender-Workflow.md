@@ -100,9 +100,9 @@ Açık sahne **değiştirilmez**. `MainLab` içindeki düzenleme modu önizleme 
 
 ## 🔁 4. Updating an Existing Bone / Mevcut Kemiği Güncelleme
 
-When a model in `Assets/Models/Bones/` is re-exported or replaced, Unity shows a dialog after the import instead of rebuilding silently:
+When the **content** of a model in `Assets/Models/Bones/` changes (re-export or replacement), Unity shows a dialog after the import instead of rebuilding silently. The check compares the file's SHA-256 with the content the prefab was last built from (stored per machine in `Library/AnatomiVR/BoneModelHashes.json`, never committed). Opening a fresh clone, rebuilding the Library or using *Reimport* on an unchanged file shows no dialog; the first time a bone is seen its current content is taken as the baseline.
 
-`Assets/Models/Bones/` içindeki bir model yeniden dışa aktarıldığında veya değiştirildiğinde Unity sessizce yeniden kurulum yapmaz, içe aktarma sonrasında bir diyalog gösterir:
+`Assets/Models/Bones/` içindeki bir modelin **içeriği** değiştiğinde (yeniden dışa aktarma veya değiştirme) Unity sessizce yeniden kurulum yapmaz, içe aktarma sonrasında bir diyalog gösterir. Kontrol, dosyanın SHA-256 değerini prefab'ın en son üretildiği içerikle karşılaştırır (makineye özel `Library/AnatomiVR/BoneModelHashes.json` içinde tutulur, commit edilmez). Yeni bir klonu açmak, Library'yi yeniden oluşturmak veya değişmemiş bir dosyada *Reimport* kullanmak diyalog açmaz; bir kemik ilk kez görüldüğünde mevcut içeriği referans olarak kaydedilir.
 
 **Registered bones (prefab and menu region exist) / Kayıtlı kemikler (prefab'ı ve menü bölgesi olan):**
 * **Yalnızca bunları güncelle / Rebuild these only** *(default)* — rebuilds only the prefabs of the models in this import, then the menu data and Addressables. Other bone prefabs and the scene are not changed. / *(varsayılan)* Yalnızca bu içe aktarmadaki modellerin prefab'larını, ardından menü verisini ve Addressables'ı günceller; diğer kemik prefab'larına ve sahneye dokunulmaz.
