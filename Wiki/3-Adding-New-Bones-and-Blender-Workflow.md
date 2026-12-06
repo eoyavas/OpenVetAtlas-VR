@@ -104,9 +104,14 @@ When a model in `Assets/Models/Bones/` is re-exported or replaced, Unity shows a
 
 `Assets/Models/Bones/` içindeki bir model yeniden dışa aktarıldığında veya değiştirildiğinde Unity sessizce yeniden kurulum yapmaz, içe aktarma sonrasında bir diyalog gösterir:
 
-* **Güncelle / Rebuild** — rebuilds bone prefabs, menu data and Addressables (the scene is not changed). / Kemik prefab'larını, menü verisini ve Addressables'ı günceller (sahne değişmez).
-* **Daha sonra / Later** — nothing happens; run *Add New Bone* or the full setup later. / Hiçbir şey yapılmaz.
-* **Bir daha sorma / Don't ask again** — turns the dialog off (re-enable under *Preferences -> Anatomi VR*). / Diyaloğu kapatır (*Preferences -> Anatomi VR* altından tekrar açılır).
+**Registered bones (prefab and menu region exist) / Kayıtlı kemikler (prefab'ı ve menü bölgesi olan):**
+* **Yalnızca bunları güncelle / Rebuild these only** *(default)* — rebuilds only the prefabs of the models in this import, then the menu data and Addressables. Other bone prefabs and the scene are not changed. / *(varsayılan)* Yalnızca bu içe aktarmadaki modellerin prefab'larını, ardından menü verisini ve Addressables'ı günceller; diğer kemik prefab'larına ve sahneye dokunulmaz.
+* **Daha sonra / Later** — nothing happens. / Hiçbir şey yapılmaz.
+* **Tüm kemikleri yeniden üret / Rebuild all bones** — rebuilds every bone prefab (same as the menu command `Tools -> Anatomi VR -> Tüm Kemikleri Yeniden Üret (Rebuild All Bones)`). Use it only on purpose: it can also change prefabs of bones you did not touch. / Tüm kemik prefab'larını yeniden üretir (menüdeki *Tüm Kemikleri Yeniden Üret* komutuyla aynı). Yalnızca bilinçli olarak kullanın: dokunmadığınız kemiklerin prefab'larını da değiştirebilir.
+
+**New bones (no prefab or no menu region yet) / Yeni kemikler (henüz prefab'ı veya menü bölgesi olmayan):** a second dialog offers **Add New Bone'u aç / Open Add New Bone**, with the model already selected (section 3). / İkinci bir diyalog, model seçili olarak **Add New Bone** penceresini açmayı önerir (bölüm 3).
+
+To turn these dialogs off, untick the option under *Preferences -> Anatomi VR*. / Bu diyalogları kapatmak için *Preferences -> Anatomi VR* altındaki seçeneği kaldırın.
 
 Landmarks: if the new FBX contains `Pin_*` empties they replace the prefab's landmarks; otherwise landmarks saved with the Pin Editor are kept.
 
@@ -159,6 +164,7 @@ Enable it under / Açmak için: **`Unity -> Settings (macOS) / Edit -> Preferenc
 | :--- | :--- |
 | `Tools -> Anatomi VR -> Otomatik Sistem Kurulumu` | Full setup: URP, materials, all bone prefabs, menu data, scene (rebuilt and saved), Addressables. / Tam kurulum (sahne yeniden oluşturulur ve kaydedilir). |
 | `Tools -> Anatomi VR -> Add New Bone` | Validate and register one bone (scene untouched). / Tek kemiği doğrula ve kaydet. |
+| `Tools -> Anatomi VR -> Tüm Kemikleri Yeniden Üret (Rebuild All Bones)` | Rebuild every bone prefab, menu data and Addressables (scene untouched). / Tüm kemik prefab'larını, menü verisini ve Addressables'ı yeniden üretir (sahne değişmez). |
 | `Tools -> Anatomi VR -> Anatomik Etiket (Pin) Düzenleyici` | Click-to-place landmark editor. / Yüzeye tıklayarak pin düzenleyici. |
 | `Tools -> Anatomi VR -> Quest VR APK Oluştur` | Auto-versioned Meta Quest APK (see [4. APK Build](4-APK-Build-and-Quest-Installation)). |
 | `Tools -> Anatomi VR -> Kemik Kataloğunu Doğrula (Validate Bone Catalog)` | Read-only report of every bone model, key, material, prefab, region and naming problem (Console). / Salt okunur katalog raporu (Console). |

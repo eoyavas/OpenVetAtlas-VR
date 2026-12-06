@@ -162,6 +162,14 @@ namespace AnatomiVR.Editor
         /// Rebuilds only bone data: model import settings, bone prefabs, MenuData assets and Addressable
         /// entries. Does not touch or save the scene.
         /// </summary>
+        private const string RebuildAllBonesMenuPath = "Tools/Anatomi VR/Tüm Kemikleri Yeniden Üret (Rebuild All Bones)";
+
+        /// <summary>
+        /// Rebuilds EVERY bone prefab, the MenuData assets and the Addressable entries (scene untouched).
+        /// Only run from a deliberate command (this menu item or the "Rebuild all" dialog button);
+        /// the import dialog's default rebuilds just the changed models (RebuildBonePrefabsForModels).
+        /// </summary>
+        [MenuItem(RebuildAllBonesMenuPath, priority = 2)]
         public static void RebuildBonePrefabsAndMenu()
         {
             if (IsRunningSetup)
@@ -185,6 +193,9 @@ namespace AnatomiVR.Editor
                 IsRunningSetup = false;
             }
         }
+
+        [MenuItem(RebuildAllBonesMenuPath, true)]
+        private static bool ValidateRebuildAllBones() => !EditorApplication.isPlayingOrWillChangePlaymode;
 
         [MenuItem(MenuPath, true)]
         private static bool ValidateRunFullSetup()
@@ -528,19 +539,7 @@ namespace AnatomiVR.Editor
                     Debug.Log($"{LogTag} BoneCatalog.asset: '{stem}' → '{regionName}' eklendi / added.");
                 }
 
-                ApplyRequiredModelImportSettings(modelAssetPath, requireUInt32Indices: true);
-
-                if (AssetDatabase.LoadAssetAtPath<PhysicMaterial>(BonePhysMatPath) == null)
-                    EnsurePhysicsMaterials();
-                EnsureFolder(BoneModelDiscovery.BonePrefabsFolder);
-
-                BuildBonePrefab(new BonePrefabBuildConfig
-                {
-                    Key = key,
-                    NameTR = BoneCatalog.GetPrefabDisplayName(stem),
-                    Fbx = modelAssetPath,
-                    Mat = BoneModelDiscovery.ResolveMaterialPath(key)
-                }, AssetDatabase.LoadAssetAtPath<PhysicMaterial>(BonePhysMatPath));
+                BuildSingleBonePrefab(modelAssetPath, GetOrCreateBonePhysicsMaterial());
 
                 MenuData masterMenu = CreateMenuDataAssets();
                 RegisterAddressables(masterMenu);
@@ -552,6 +551,78 @@ namespace AnatomiVR.Editor
             {
                 IsRunningSetup = false;
             }
+        }
+
+        /// <summary>
+        /// Rebuilds the prefabs of the given bone models only (the same single-bone path Register uses),
+        /// then regenerates the MenuData assets and Addressable entries once. Other bone prefabs are not
+        /// rebuilt. Models that are badly named are skipped. The scene is not touched.
+        /// Returns the keys whose prefab was rebuilt.
+        /// </summary>
+        public static List<string> RebuildBonePrefabsForModels(IEnumerable<string> modelAssetPaths)
+        {
+            var rebuilt = new List<string>();
+            if (IsRunningSetup || modelAssetPaths == null)
+                return rebuilt;
+
+            IsRunningSetup = true;
+            try
+            {
+                PhysicMaterial physMat = GetOrCreateBonePhysicsMaterial();
+                foreach (string path in modelAssetPaths)
+                {
+                    string key = BuildSingleBonePrefab(path, physMat);
+                    if (key != null)
+                        rebuilt.Add(key);
+                }
+
+                if (rebuilt.Count > 0)
+                {
+                    MenuData masterMenu = CreateMenuDataAssets();
+                    RegisterAddressables(masterMenu);
+                    AssetDatabase.SaveAssets();
+                    Debug.Log($"{LogTag} ✅ Yalnızca değişen kemikler güncellendi / rebuilt changed bones only: {string.Join(", ", rebuilt)}");
+                }
+            }
+            finally
+            {
+                IsRunningSetup = false;
+            }
+            return rebuilt;
+        }
+
+        /// <summary>
+        /// Single-bone build step shared by Register and the import dialog: fixes the model's import
+        /// settings and (re)builds only its prefab. Returns the addressable key, or null if the file name is invalid.
+        /// </summary>
+        private static string BuildSingleBonePrefab(string modelAssetPath, PhysicMaterial bonePhysMat)
+        {
+            if (!BoneModelDiscovery.TryParseFileName(Path.GetFileNameWithoutExtension(modelAssetPath),
+                    out string animalCode, out string stem, out string error))
+            {
+                Debug.LogError($"{LogTag} {error}");
+                return null;
+            }
+
+            string key = BoneCatalog.MakeKey(animalCode, stem);
+            ApplyRequiredModelImportSettings(modelAssetPath, requireUInt32Indices: true);
+            EnsureFolder(BoneModelDiscovery.BonePrefabsFolder);
+
+            BuildBonePrefab(new BonePrefabBuildConfig
+            {
+                Key = key,
+                NameTR = BoneCatalog.GetPrefabDisplayName(stem),
+                Fbx = modelAssetPath,
+                Mat = BoneModelDiscovery.ResolveMaterialPath(key)
+            }, bonePhysMat);
+            return key;
+        }
+
+        private static PhysicMaterial GetOrCreateBonePhysicsMaterial()
+        {
+            if (AssetDatabase.LoadAssetAtPath<PhysicMaterial>(BonePhysMatPath) == null)
+                EnsurePhysicsMaterials();
+            return AssetDatabase.LoadAssetAtPath<PhysicMaterial>(BonePhysMatPath);
         }
 
         /// <summary>

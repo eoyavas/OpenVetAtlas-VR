@@ -63,6 +63,7 @@ namespace AnatomiVR.Editor
         private int _regionIdx;
         private string _displayName = string.Empty;
         private Vector2 _scroll;
+        private static string _requestedModelPath;   // set by OpenForModel, consumed by the next refresh
 
         [MenuItem(MenuPath, priority = 1)]
         public static void OpenWindow()
@@ -70,6 +71,14 @@ namespace AnatomiVR.Editor
             var win = GetWindow<AddNewBoneWindow>("Yeni Kemik / Add Bone");
             win.minSize = new Vector2(460f, 560f);
             win.Show();
+        }
+
+        /// <summary>Opens the window with the given model (Assets/Models/Bones/...) selected.</summary>
+        public static void OpenForModel(string modelAssetPath)
+        {
+            _requestedModelPath = modelAssetPath;
+            OpenWindow();
+            GetWindow<AddNewBoneWindow>().RefreshModelList();
         }
 
         [MenuItem(MenuPath, true)]
@@ -100,7 +109,8 @@ namespace AnatomiVR.Editor
                 : Array.Empty<string>();
 
             // Keep the current choice; otherwise preselect a model chosen in the Project window.
-            string wanted = previous;
+            string wanted = _requestedModelPath ?? previous;
+            _requestedModelPath = null;
             if (wanted == null && Selection.activeObject != null)
                 wanted = AssetDatabase.GetAssetPath(Selection.activeObject);
 
