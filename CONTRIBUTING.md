@@ -14,7 +14,7 @@ Thank you for helping **OpenVetAtlas VR (oVa)** grow. Contributions from veterin
    * `{Animal}` = `Dog`, `Horse`, `Cow` or `Pig`
    * `{Bone}` = ASCII letters/digits only; **multi-word names in PascalCase** (*Os penis* → `Dog_OsPenis.fbx`).
 2. In Blender, mark landmarks with Empties named **`Pin_<NAV term>`** (e.g. `Pin_Caput_humeri`). The `Pin_` prefix is recommended for new bones; Empties without it also become pins (the built-in dog bones use unprefixed names), so delete every Empty that is not a landmark.
-3. In Unity open **`Tools → Anatomi VR → Add New Bone`**, fix any ✘ items and click **Register**.
+3. In Unity open **`Tools → Anatomi VR → Add New Bone`**, fix any ✘ items and click **Register**. When Unity imports a new model it also offers to open this window for you. When you re-export a model that is already registered, the import dialog's default, **Rebuild these only**, rebuilds just that bone; avoid **Rebuild all bones** unless you mean it, because it can change other bones' prefabs.
 4. Commit the model, its prefab, the `Assets/Data/*.asset` files and `Default Local Group.asset` (see the Wiki).
 
 Full guide: **[Wiki → 3. Adding New Bones & Blender Workflow](Wiki/3-Adding-New-Bones-and-Blender-Workflow.md)**.
@@ -58,7 +58,7 @@ Open an issue with steps to reproduce, the Unity version and the headset model. 
    * `{Hayvan}` = `Dog`, `Horse`, `Cow` veya `Pig`
    * `{Kemik}` = yalnızca İngilizce harf/rakam; **çok kelimeli adlar PascalCase** yazılır (*Os penis* → `Dog_OsPenis.fbx`). Boşluk, tire ve Türkçe karakter kullanılmaz.
 2. Blender'da anatomik noktaları **`Pin_<NAV terimi>`** adlı Empty objelerle işaretleyin (ör. `Pin_Caput_humeri`). Yeni kemiklerde `Pin_` ön eki önerilir; ön eki olmayan Empty'ler de pin olur (hazır köpek kemikleri öneksiz adlar kullanır), bu yüzden anatomik nokta olmayan tüm Empty'leri silin.
-3. Unity'de **`Tools → Anatomi VR → Add New Bone`** penceresini açın, ✘ işaretli maddeleri düzeltin ve **Kaydet (Register)** butonuna basın.
+3. Unity'de **`Tools → Anatomi VR → Add New Bone`** penceresini açın, ✘ işaretli maddeleri düzeltin ve **Kaydet (Register)** butonuna basın. Unity yeni bir modeli içe aktardığında bu pencereyi açmayı kendisi de önerir. Kayıtlı bir modeli yeniden dışa aktardığınızda içe aktarma diyaloğundaki varsayılan **Yalnızca bunları güncelle** seçeneği yalnızca o kemiği yeniden üretir; **Tüm kemikleri yeniden üret** seçeneğini bilinçli olarak kullanın, çünkü diğer kemiklerin prefab'larını da değiştirebilir.
 4. Modeli, prefab'ını, `Assets/Data/*.asset` dosyalarını ve `Default Local Group.asset` dosyasını commit edin (ayrıntılar Wiki'de).
 
 Ayrıntılı rehber: **[Wiki → 3. Yeni Kemik ve Pin Ekleme Rehberi](Wiki/3-Adding-New-Bones-and-Blender-Workflow.md)**.

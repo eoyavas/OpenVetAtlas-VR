@@ -21,7 +21,7 @@ Assets/Scripts/
 │   ├── AnatomySetupTool.cs          # One-Click Scene, Prefab, URP, Material & Addressables Setup Pipeline
 │   ├── AnatomyVRSettings.cs         # Per-Machine Preferences (Optional External Sync, APK Output Folder)
 │   ├── AutoBuilder.cs               # Auto-Incrementing APK Build Pipeline (V1 -> V2 -> V3...)
-│   ├── BlenderAutoSyncPostprocessor.cs # Bone Model Import Notice (Rebuild Confirmation) & Optional Folder Sync
+│   ├── BlenderAutoSyncPostprocessor.cs # Bone Model Import Notice (Rebuild Changed Bones / Add New Bone) & Optional Folder Sync
 │   ├── BoneCatalog.cs               # Skeletal Menu Template (NAV) + BoneCatalog.asset for Contributed Bones
 │   └── BoneModelDiscovery.cs        # {Animal}_{Bone}.fbx Naming Convention Discovery & Catalog Validation
 ├── Managers/
