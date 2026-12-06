@@ -1430,6 +1430,10 @@ namespace AnatomiVR.Editor
 
             PrefabUtility.SaveAsPrefabAsset(tempInstance, prefabPath);
             UnityEngine.Object.DestroyImmediate(tempInstance);
+
+            // Remember which model content this prefab was built from; the import dialog compares against it.
+            if (fbxAsset != null)
+                BoneModelHashStore.Record(cfg.Fbx);
         }
 
         private static List<AnatomicalLandmark> BuildDefaultAnatomicalLandmarks(string boneKey, Bounds b)

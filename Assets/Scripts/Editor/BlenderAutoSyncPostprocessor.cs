@@ -22,10 +22,6 @@ namespace AnatomiVR.Editor
     {
         private const string LogTag = "[BlenderAutoSync]";
 
-        // A model counts as "changed" only if it is this much newer than its prefab
-        // (avoids prompting after a fresh clone / Library re-import, where all files share checkout time).
-        private const double ModelNewerThanPrefabSeconds = 2.0;
-
         private static double _lastDesktopCheckTime;
         private static readonly HashSet<string> PendingChangedModels = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static bool _promptScheduled;
@@ -74,10 +70,8 @@ namespace AnatomiVR.Editor
 
             foreach (string path in importedAssets)
             {
-                if (!IsBoneModelPath(path) || !IsNewerThanPrefab(path))
-                    continue;
-
-                PendingChangedModels.Add(path);
+                if (IsBoneModelPath(path) && NeedsPrompt(path))
+                    PendingChangedModels.Add(path);
             }
 
             if (PendingChangedModels.Count > 0 && !_promptScheduled)
@@ -97,20 +91,27 @@ namespace AnatomiVR.Editor
                    path.EndsWith(".obj", StringComparison.OrdinalIgnoreCase);
         }
 
-        private static bool IsNewerThanPrefab(string modelAssetPath)
+        /// <summary>
+        /// Unregistered models (new bone, no menu region, bad file name) always prompt. A registered bone
+        /// prompts only when its file content (SHA-256) differs from the content its prefab was last built
+        /// from (Library/AnatomiVR/BoneModelHashes.json). With no record yet (fresh clone, new Library) the
+        /// current content is taken as the baseline and nothing is shown, so opening or re-importing a
+        /// project never prompts; the next real re-export does.
+        /// </summary>
+        private static bool NeedsPrompt(string modelAssetPath)
         {
-            if (!BoneModelDiscovery.TryParseFileName(Path.GetFileNameWithoutExtension(modelAssetPath),
-                    out string animal, out string stem, out _))
-                return true; // badly named: tell the user
+            if (!IsRegisteredBone(modelAssetPath))
+                return true;
 
-            string root = AnatomyVRSettings.ProjectRoot;
-            string prefabFull = Path.Combine(root, BoneModelDiscovery.BonePrefabsFolder, BoneCatalog.MakeKey(animal, stem) + ".prefab");
-            if (!File.Exists(prefabFull))
-                return true; // new bone
+            string recorded = BoneModelHashStore.GetRecordedHash(modelAssetPath);
+            if (recorded == null)
+            {
+                BoneModelHashStore.Record(modelAssetPath);
+                return false;
+            }
 
-            DateTime modelTime = File.GetLastWriteTimeUtc(Path.Combine(root, modelAssetPath));
-            DateTime prefabTime = File.GetLastWriteTimeUtc(prefabFull);
-            return (modelTime - prefabTime).TotalSeconds > ModelNewerThanPrefabSeconds;
+            string current = BoneModelHashStore.ComputeHash(modelAssetPath);
+            return current != null && current != recorded;
         }
 
         private static void ShowRebuildNotice()
