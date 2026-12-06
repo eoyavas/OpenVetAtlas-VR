@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Horse_MenuData
   m_EditorClassIdentifier: Assembly-CSharp::AnatomiVR.Data.MenuData
   animals:
-  - displayName: Equide
+  - displayName: Equus
     animalCode: Horse
     isLocked: 1
     icon: {fileID: 0}
@@ -86,23 +86,23 @@ MonoBehaviour:
       - displayName: Columna Vertebralis
         isLocked: 1
         bones:
-        - displayName: Cervical
+        - displayName: Vertebrae cervicales
           addressableKey: Horse_Cervical
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Throcal
-          addressableKey: Horse_Throcal
+        - displayName: Vertebrae thoracicae
+          addressableKey: Horse_Thoracic
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Lumbal
+        - displayName: Vertebrae lumbales
           addressableKey: Horse_Lumbal
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Sacrum
+        - displayName: Os sacrum
           addressableKey: Horse_Sacrum
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Caudal
+        - displayName: Vertebrae caudales
           addressableKey: Horse_Caudal
           isLocked: 1
           thumbnail: {fileID: 0}

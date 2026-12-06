@@ -86,23 +86,23 @@ MonoBehaviour:
       - displayName: Columna Vertebralis
         isLocked: 0
         bones:
-        - displayName: Cervical
+        - displayName: Vertebrae cervicales
           addressableKey: Dog_Cervical
           isLocked: 0
           thumbnail: {fileID: 0}
-        - displayName: Throcal
-          addressableKey: Dog_Throcal
+        - displayName: Vertebrae thoracicae
+          addressableKey: Dog_Thoracic
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Lumbal
+        - displayName: Vertebrae lumbales
           addressableKey: Dog_Lumbal
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Sacrum
+        - displayName: Os sacrum
           addressableKey: Dog_Sacrum
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Caudal
+        - displayName: Vertebrae caudales
           addressableKey: Dog_Caudal
           isLocked: 1
           thumbnail: {fileID: 0}
@@ -146,7 +146,7 @@ MonoBehaviour:
     - displayName: Systema Nervosum
       isLocked: 1
       regions: []
-  - displayName: Equide
+  - displayName: Equus
     animalCode: Horse
     isLocked: 1
     icon: {fileID: 0}
@@ -219,23 +219,23 @@ MonoBehaviour:
       - displayName: Columna Vertebralis
         isLocked: 1
         bones:
-        - displayName: Cervical
+        - displayName: Vertebrae cervicales
           addressableKey: Horse_Cervical
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Throcal
-          addressableKey: Horse_Throcal
+        - displayName: Vertebrae thoracicae
+          addressableKey: Horse_Thoracic
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Lumbal
+        - displayName: Vertebrae lumbales
           addressableKey: Horse_Lumbal
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Sacrum
+        - displayName: Os sacrum
           addressableKey: Horse_Sacrum
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Caudal
+        - displayName: Vertebrae caudales
           addressableKey: Horse_Caudal
           isLocked: 1
           thumbnail: {fileID: 0}
@@ -352,23 +352,23 @@ MonoBehaviour:
       - displayName: Columna Vertebralis
         isLocked: 1
         bones:
-        - displayName: Cervical
+        - displayName: Vertebrae cervicales
           addressableKey: Cow_Cervical
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Throcal
-          addressableKey: Cow_Throcal
+        - displayName: Vertebrae thoracicae
+          addressableKey: Cow_Thoracic
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Lumbal
+        - displayName: Vertebrae lumbales
           addressableKey: Cow_Lumbal
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Sacrum
+        - displayName: Os sacrum
           addressableKey: Cow_Sacrum
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Caudal
+        - displayName: Vertebrae caudales
           addressableKey: Cow_Caudal
           isLocked: 1
           thumbnail: {fileID: 0}
@@ -485,23 +485,23 @@ MonoBehaviour:
       - displayName: Columna Vertebralis
         isLocked: 1
         bones:
-        - displayName: Cervical
+        - displayName: Vertebrae cervicales
           addressableKey: Pig_Cervical
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Throcal
-          addressableKey: Pig_Throcal
+        - displayName: Vertebrae thoracicae
+          addressableKey: Pig_Thoracic
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Lumbal
+        - displayName: Vertebrae lumbales
           addressableKey: Pig_Lumbal
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Sacrum
+        - displayName: Os sacrum
           addressableKey: Pig_Sacrum
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Caudal
+        - displayName: Vertebrae caudales
           addressableKey: Pig_Caudal
           isLocked: 1
           thumbnail: {fileID: 0}

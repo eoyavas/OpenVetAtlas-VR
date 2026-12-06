@@ -17,7 +17,6 @@ namespace AnatomiVR.Editor
     public static class AutoBuilder
     {
         private const string MenuPath          = "Tools/OpenVetAtlas/Build APK (Auto-Version)";
-        private const string OutputDirectory   = @"C:\Users\Osteometri\Desktop\Anatomi VR";
         private const string ApkFilePrefix     = "OpenVetAtlas_VR_V";
         private const string BuildReqFilePath  = "Temp/TriggerQuestApkBuild.req";
         private const string BuildStatusPath   = "Temp/QuestApkBuildStatus.txt";
@@ -104,7 +103,7 @@ namespace AnatomiVR.Editor
         }
 
         /// <summary>
-        /// C:\Users\Osteometri\Desktop\Anatomi VR klasöründeki mevcut OpenVetAtlas_VR_V*.apk
+        /// APK çıktı klasöründeki (Preferences → Anatomi VR; varsayılan &lt;proje&gt;/Builds) mevcut OpenVetAtlas_VR_V*.apk
         /// dosyalarını tarar ve bir sonraki versiyon numarasını döner (örn. V1 varsa 2 döner).
         /// </summary>
         private static int DetermineNextApkVersion(string outputDir)
@@ -143,14 +142,15 @@ namespace AnatomiVR.Editor
                 AnatomySetupTool.PrepareSceneAndAddressablesForBuild();
 
                 // 2. Çıktı klasöründeki mevcut APK'ları tara ve yeni versiyonu belirle
-                if (!Directory.Exists(OutputDirectory))
+                string outputDirectory = AnatomyVRSettings.ApkOutputDirectory;
+                if (!Directory.Exists(outputDirectory))
                 {
-                    Directory.CreateDirectory(OutputDirectory);
+                    Directory.CreateDirectory(outputDirectory);
                 }
 
-                int nextVersion = DetermineNextApkVersion(OutputDirectory);
+                int nextVersion = DetermineNextApkVersion(outputDirectory);
                 string versionedFileName = $"{ApkFilePrefix}{nextVersion}.apk";
-                string outputApkPath = Path.Combine(OutputDirectory, versionedFileName);
+                string outputApkPath = Path.Combine(outputDirectory, versionedFileName);
 
                 // Her yeni derlemede bundleVersionCode değerini 1 artır ve bundleVersion'ı senkronize et ("1.0.2", "1.0.3" vb.)
                 PlayerSettings.Android.bundleVersionCode += 1;
