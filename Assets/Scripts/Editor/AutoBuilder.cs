@@ -12,11 +12,10 @@ namespace AnatomiVR.Editor
 {
     /// <summary>
     /// OpenVetAtlas VR Otomatik Versiyonlamalı APK Derleme Sistemi (Auto-Increment APK Builder).
-    /// Menü: Tools -> OpenVetAtlas -> Build APK (Auto-Version)
+    /// Menü: Tools -> Anatomi VR -> Quest VR APK Oluştur (AnatomySetupTool.BuildQuestApk)
     /// </summary>
     public static class AutoBuilder
     {
-        private const string MenuPath          = "Tools/OpenVetAtlas/Build APK (Auto-Version)";
         private const string ApkFilePrefix     = "OpenVetAtlas_VR_V";
         private const string BuildReqFilePath  = "Temp/TriggerQuestApkBuild.req";
         private const string BuildStatusPath   = "Temp/QuestApkBuildStatus.txt";
@@ -59,7 +58,6 @@ namespace AnatomiVR.Editor
             };
         }
 
-        [MenuItem(MenuPath, priority = 10)]
         public static void BuildApkAutoVersion()
         {
             try

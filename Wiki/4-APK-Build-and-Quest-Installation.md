@@ -11,12 +11,12 @@ This page covers how to build a new auto-versioned APK from Unity and how to ins
 ### Steps / Adımlar:
 1. Open the project in **Unity 6 (`6000.0+`)** with the **Android Build Support (SDK/NDK + OpenJDK)** module installed.
 2. In the top menu bar, click:
-   **`Tools -> OpenVetAtlas -> Build APK (Auto-Version)`**
+   **`Tools -> Anatomi VR -> Quest VR APK Oluştur`**
 
 ### What `AutoBuilder` Does Automatically / Otomatik Yapılan İşlemler:
 1. **Scene & Prefab Sync:** Runs `AnatomySetupTool.PrepareSceneAndAddressablesForBuild()` to ensure all bone prefabs, pre-baked collision meshes, pre-baked pin normals, and URP materials are up to date.
 2. **Auto-Increment Versioning:**
-   * Scans the output folder (`C:\Users\Osteometri\Desktop\Anatomi VR`) for existing `OpenVetAtlas_VR_V*.apk` files.
+   * Scans the APK output folder for existing `OpenVetAtlas_VR_V*.apk` files. The default is `<project>/Builds` (gitignored); change it per machine under **Preferences -> Anatomi VR -> APK output folder**. / Varsayılan çıktı klasörü `<proje>/Builds`'dir; **Preferences -> Anatomi VR** altından değiştirilebilir.
    * If `OpenVetAtlas_VR_V1.apk` exists, the new build is automatically named **`OpenVetAtlas_VR_V2.apk`** (then `V3`, `V4`, etc. on subsequent builds).
    * Increments `PlayerSettings.Android.bundleVersionCode` by `+1` and synchronizes `PlayerSettings.bundleVersion` with the filename (`"1.0.2"`, `"1.0.3"`, etc.).
 3. **Addressables Clean Build:** Cleans and rebuilds all Addressables bone bundles (`AddressableAssetSettings.BuildPlayerContent()`).

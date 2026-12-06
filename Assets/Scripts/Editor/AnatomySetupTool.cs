@@ -455,31 +455,102 @@ namespace AnatomiVR.Editor
             foreach (string guid in modelGuids)
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
-                var importer = AssetImporter.GetAtPath(path) as ModelImporter;
-                if (importer != null)
+                bool isBoneModel = path.StartsWith(BoneModelDiscovery.BonesFolder + "/", StringComparison.OrdinalIgnoreCase);
+                ApplyRequiredModelImportSettings(path, requireUInt32Indices: isBoneModel);
+            }
+        }
+
+        /// <summary>
+        /// Turns on Read/Write (needed for MeshCollider baking and pin normals) and, for bone models,
+        /// the 32-bit index format (high-poly scans above 65,535 vertices would otherwise be split).
+        /// Returns true when the importer was changed and the model re-imported.
+        /// </summary>
+        public static bool ApplyRequiredModelImportSettings(string modelAssetPath, bool requireUInt32Indices)
+        {
+            var importer = AssetImporter.GetAtPath(modelAssetPath) as ModelImporter;
+            if (importer == null)
+                return false;
+
+            bool changed = false;
+            if (!importer.isReadable)
+            {
+                importer.isReadable = true;
+                changed = true;
+            }
+
+            if (requireUInt32Indices && importer.indexFormat != ModelImporterIndexFormat.UInt32)
+            {
+                importer.indexFormat = ModelImporterIndexFormat.UInt32;
+                changed = true;
+            }
+
+            if (changed)
+            {
+                importer.SaveAndReimport();
+                Debug.Log($"{LogTag} Model için Read/Write (isReadable) ve 32-bit IndexFormat açıldı: {modelAssetPath}");
+            }
+            return changed;
+        }
+
+        /// <summary>
+        /// Registers one bone model that already sits in Assets/Models/Bones: fixes its import settings,
+        /// records its menu region in BoneCatalog.asset (only for bones not in the built-in template),
+        /// builds its prefab, regenerates the MenuData assets and adds its Addressable entry.
+        /// The scene is not touched. Returns the addressable key, or null on failure.
+        /// </summary>
+        public static string RegisterSingleBone(string modelAssetPath, string regionName, string displayName)
+        {
+            if (IsRunningSetup)
+                return null;
+
+            if (!BoneModelDiscovery.TryParseFileName(Path.GetFileNameWithoutExtension(modelAssetPath),
+                    out string animalCode, out string stem, out string error))
+            {
+                Debug.LogError($"{LogTag} {error}");
+                return null;
+            }
+
+            string key = BoneCatalog.MakeKey(animalCode, stem);
+            IsRunningSetup = true;
+            try
+            {
+                if (BoneCatalog.FindRegionForStem(stem) == null)
                 {
-                    bool changed = false;
-                    if (!importer.isReadable)
+                    BoneCatalog catalog = BoneCatalog.LoadOrCreate();
+                    catalog.extraBones.Add(new BoneCatalog.ExtraBone
                     {
-                        importer.isReadable = true;
-                        changed = true;
-                    }
-
-                    // 65k+ vertex içeren yüksek poligonlu kemik modellerinin (örn. Dog_Cervical 149k, Dog_Tibia 96k, Dog_Femur 76k)
-                    // Unity tarafından parçalanmasını önlemek için 32-bit Index Format kullan:
-                    if (path.StartsWith("Assets/Models/Bones/", StringComparison.OrdinalIgnoreCase) &&
-                        importer.indexFormat != ModelImporterIndexFormat.UInt32)
-                    {
-                        importer.indexFormat = ModelImporterIndexFormat.UInt32;
-                        changed = true;
-                    }
-
-                    if (changed)
-                    {
-                        importer.SaveAndReimport();
-                        Debug.Log($"{LogTag} Model için Read/Write (isReadable) ve 32-bit IndexFormat açıldı: {path}");
-                    }
+                        boneStem = stem,
+                        regionName = regionName,
+                        displayName = string.IsNullOrWhiteSpace(displayName) ? BoneCatalog.StemToDisplayName(stem) : displayName.Trim()
+                    });
+                    EditorUtility.SetDirty(catalog);
+                    AssetDatabase.SaveAssets();
+                    Debug.Log($"{LogTag} BoneCatalog.asset: '{stem}' → '{regionName}' eklendi / added.");
                 }
+
+                ApplyRequiredModelImportSettings(modelAssetPath, requireUInt32Indices: true);
+
+                if (AssetDatabase.LoadAssetAtPath<PhysicMaterial>(BonePhysMatPath) == null)
+                    EnsurePhysicsMaterials();
+                EnsureFolder(BoneModelDiscovery.BonePrefabsFolder);
+
+                BuildBonePrefab(new BonePrefabBuildConfig
+                {
+                    Key = key,
+                    NameTR = BoneCatalog.GetPrefabDisplayName(stem),
+                    Fbx = modelAssetPath,
+                    Mat = BoneModelDiscovery.ResolveMaterialPath(key)
+                }, AssetDatabase.LoadAssetAtPath<PhysicMaterial>(BonePhysMatPath));
+
+                MenuData masterMenu = CreateMenuDataAssets();
+                RegisterAddressables(masterMenu);
+                AssetDatabase.SaveAssets();
+                Debug.Log($"{LogTag} ✅ '{key}' kaydedildi / registered ({modelAssetPath}).");
+                return key;
+            }
+            finally
+            {
+                IsRunningSetup = false;
             }
         }
 
@@ -1083,202 +1154,211 @@ namespace AnatomiVR.Editor
 
         private static void EnsureBonePrefabs()
         {
-            EnsureFolder("Assets/Prefabs/Bones");
+            EnsureFolder(BoneModelDiscovery.BonePrefabsFolder);
             var bonePhysMat = AssetDatabase.LoadAssetAtPath<PhysicMaterial>(BonePhysMatPath);
             var boneConfigs = GatherAllBonePrefabConfigs();
 
             foreach (var cfg in boneConfigs)
             {
-                string prefabPath = $"Assets/Prefabs/Bones/{cfg.Key}.prefab";
-
-                // Kullanıcı daha önce Pin Düzenleyici ile bu prefab üzerinde özel etiket kaydettiyse koru
-                List<AnatomicalLandmark> existingCustomLandmarks = null;
-                GameObject existingPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
-                if (existingPrefab != null)
-                {
-                    var oldLabels = existingPrefab.GetComponent<BoneAnatomicalLabels>();
-                    if (oldLabels != null && oldLabels.landmarks != null && oldLabels.landmarks.Count > 0)
-                    {
-                        existingCustomLandmarks = new List<AnatomicalLandmark>(oldLabels.landmarks);
-                    }
-                }
-
-                var fbxAsset = AssetDatabase.LoadAssetAtPath<GameObject>(cfg.Fbx);
-                GameObject tempInstance;
-
-                if (fbxAsset != null)
-                {
-                    tempInstance = (GameObject)PrefabUtility.InstantiatePrefab(fbxAsset);
-                    tempInstance.name = cfg.Key;
-                    PrefabUtility.UnpackPrefabInstance(tempInstance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
-                }
-                else
-                {
-                    tempInstance = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-                    tempInstance.name = cfg.Key;
-                }
-
-                // Eğer Blender'dan çoklu obje (Kemik Mesh + Pin Empty'leri) olarak export edildiyse,
-                // önce Pin konumlarını Mesh'in kendi yerel uzayına göre kaydet, ardından Mesh'i kök objeye taşı:
-                var labels = tempInstance.GetComponent<BoneAnatomicalLabels>();
-                if (labels == null) labels = tempInstance.AddComponent<BoneAnatomicalLabels>();
-                bool foundBlenderPins = labels.SyncFromBlenderChildPinsIfPresent(replaceExistingIfFound: true);
-
-                var childMeshFilter = tempInstance.GetComponentInChildren<MeshFilter>(true);
-                if (childMeshFilter != null && childMeshFilter.gameObject != tempInstance)
-                {
-                    Mesh boneMesh = childMeshFilter.sharedMesh;
-                    var rootMf = tempInstance.GetComponent<MeshFilter>();
-                    if (rootMf == null) rootMf = tempInstance.AddComponent<MeshFilter>();
-                    rootMf.sharedMesh = boneMesh;
-
-                    var rootMr = tempInstance.GetComponent<MeshRenderer>();
-                    if (rootMr == null) rootMr = tempInstance.AddComponent<MeshRenderer>();
-
-                    tempInstance.transform.localRotation = childMeshFilter.transform.localRotation;
-
-                    // Alt objeleri temizle ve Blender pinlerini kök altında temizce yeniden oluştur
-                    for (int cIdx = tempInstance.transform.childCount - 1; cIdx >= 0; cIdx--)
-                    {
-                        UnityEngine.Object.DestroyImmediate(tempInstance.transform.GetChild(cIdx).gameObject);
-                    }
-
-                    if (foundBlenderPins && labels.landmarks != null)
-                    {
-                        foreach (var lm in labels.landmarks)
-                        {
-                            var pinChild = new GameObject($"Pin_{lm.labelText}");
-                            pinChild.transform.SetParent(tempInstance.transform, false);
-                            pinChild.transform.localPosition = lm.anchorLocalPos;
-                        }
-                    }
-                }
-
-                var mat = AssetDatabase.LoadAssetAtPath<Material>(cfg.Mat)
-                       ?? AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Bones/Bone_Default_Unlit.mat");
-                foreach (var r in tempInstance.GetComponentsInChildren<MeshRenderer>(true))
-                {
-                    if (mat != null) r.sharedMaterial = mat;
-                    r.shadowCastingMode = ShadowCastingMode.Off;
-                    r.receiveShadows = false;
-                }
-
-                var rb = tempInstance.GetComponent<Rigidbody>();
-                if (rb == null) rb = tempInstance.AddComponent<Rigidbody>();
-                rb.mass = 0.5f;
-                rb.useGravity = true;
-#if UNITY_6000_0_OR_NEWER
-                rb.linearDamping = 0.6f;
-                rb.angularDamping = 2.5f;
-#else
-                rb.drag = 0.6f;
-                rb.angularDrag = 2.5f;
-#endif
-                // Masadan/duvarlardan geçmeyi önleyen ContinuousDynamic + BoneIdentifier yüzey kilidi:
-                rb.maxDepenetrationVelocity = 8.0f;
-                rb.solverIterations = 16;
-                rb.solverVelocityIterations = 8;
-                rb.interpolation = RigidbodyInterpolation.Interpolate;
-                rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-
-                Bounds localMeshBounds = new Bounds(Vector3.zero, Vector3.one);
-                var meshFilter = tempInstance.GetComponentInChildren<MeshFilter>(true);
-                if (meshFilter != null && meshFilter.sharedMesh != null)
-                {
-                    localMeshBounds = meshFilter.sharedMesh.bounds;
-
-                    var mc = tempInstance.GetComponent<MeshCollider>();
-                    if (mc == null) mc = tempInstance.AddComponent<MeshCollider>();
-                    mc.sharedMesh = meshFilter.sharedMesh;
-                    mc.convex = true;
-                    mc.sharedMaterial = bonePhysMat;
-
-                    // Ek güvenlik: İnce iç omurga BoxCollider (Fossa/çukur bölgelerin üzerini kapatmaması için 0.32x iç çekirdek)
-                    var bc = tempInstance.GetComponent<BoxCollider>();
-                    if (bc == null) bc = tempInstance.AddComponent<BoxCollider>();
-                    bc.center = localMeshBounds.center;
-                    bc.size = localMeshBounds.size * 0.32f;
-                    bc.sharedMaterial = bonePhysMat;
-                }
-
-                // Yeni taranan FBX modellerinin ham birim ölçeği ne olursa olsun (mm, cm, m),
-                // masada gerçekçi anatomik kemik boyutunda (~25-32 cm) görünmesini garanti altına al:
-                float maxMeshDim = Mathf.Max(localMeshBounds.size.x, localMeshBounds.size.y, localMeshBounds.size.z);
-                Vector3 computedScale = BoneRealisticScale;
-                if (maxMeshDim > 0.0001f)
-                {
-                    float defaultWorldLen = maxMeshDim * BoneRealisticScale.x;
-                    if (defaultWorldLen < 0.16f || defaultWorldLen > 0.38f)
-                    {
-                        float uniformScale = 0.27f / maxMeshDim;
-                        computedScale = new Vector3(uniformScale, uniformScale, uniformScale);
-                    }
-                }
-                tempInstance.transform.localScale = computedScale;
-
-                var grab = tempInstance.GetComponent<XRGrabInteractable>();
-                if (grab == null) grab = tempInstance.AddComponent<XRGrabInteractable>();
-                grab.movementType = XRBaseInteractable.MovementType.VelocityTracking;
-                grab.throwOnDetach = true;
-                grab.useDynamicAttach = true;
-                grab.smoothPosition = true;
-                grab.smoothPositionAmount = 16f;
-                grab.tightenPosition = 0.0f;
-                grab.smoothRotation = true;
-                grab.smoothRotationAmount = 14f;
-                grab.tightenRotation = 0.0f;
-                grab.velocityDamping = 1.0f;
-                grab.velocityScale = 0.65f;
-                grab.angularVelocityDamping = 1.0f;
-                grab.angularVelocityScale = 0.65f;
-
-                grab.colliders.Clear();
-                foreach (Collider rootCol in tempInstance.GetComponents<Collider>())
-                {
-                    if (rootCol != null && !rootCol.isTrigger)
-                        grab.colliders.Add(rootCol);
-                }
-
-                var id = tempInstance.GetComponent<BoneIdentifier>();
-                if (id == null) id = tempInstance.AddComponent<BoneIdentifier>();
-                id.AddressableKey = cfg.Key;
-                id.DisplayNameTR = cfg.NameTR;
-
-                // 3B Holografik Anatomik Etiket (Pin) Sistemi (X / A tuşu ile açılır/kapanır)
-                if (!foundBlenderPins)
-                {
-                    labels.landmarks = existingCustomLandmarks != null && existingCustomLandmarks.Count > 0
-                        ? existingCustomLandmarks
-                        : BuildDefaultAnatomicalLandmarks(cfg.Key, localMeshBounds);
-                }
-
-                // Prebake Collision Meshes & Pre-Baked Normals:
-                // 1) Kemik üzerindeki tüm pinlerin gerçek dış yüzey normallerini Editör'de 1 kez hesaplayıp
-                //    prefab içine göm (Quest 3S'te çalışma zamanında 0 ms vertex taraması!).
-                labels.PrebakeAllPinNormals();
-
-                // 2) Hem Convex hem de Non-Convex (Fossa) PhysX çarpışma verilerini derleme öncesi pişir:
-                if (meshFilter != null && meshFilter.sharedMesh != null)
-                {
-#if UNITY_6000_0_OR_NEWER
-                    var meshId = meshFilter.sharedMesh.GetEntityId();
-                    Physics.BakeMesh(meshId, true);
-                    Physics.BakeMesh(meshId, false);
-#else
-                    int meshId = meshFilter.sharedMesh.GetInstanceID();
-                    Physics.BakeMesh(meshId, true);
-                    Physics.BakeMesh(meshId, false);
-#endif
-                }
-
-                if (foundBlenderPins)
-                {
-                    Debug.Log($"{LogTag} '{cfg.Key}' FBX modelinden {labels.landmarks.Count} adet Blender Empty/Pin noktası ve Pre-Baked normaller otomatik alındı! (MeshBounds={localMeshBounds.size:F3}, Scale={computedScale.x:F4})");
-                }
-
-                PrefabUtility.SaveAsPrefabAsset(tempInstance, prefabPath);
-                UnityEngine.Object.DestroyImmediate(tempInstance);
+                BuildBonePrefab(cfg, bonePhysMat);
             }
+        }
+
+        /// <summary>
+        /// Builds (or rebuilds) one bone prefab from its model. Custom landmarks saved with the Pin editor
+        /// are kept unless the model carries Blender Pin_* empties.
+        /// </summary>
+        private static void BuildBonePrefab(BonePrefabBuildConfig cfg, PhysicMaterial bonePhysMat)
+        {
+            string prefabPath = $"Assets/Prefabs/Bones/{cfg.Key}.prefab";
+
+            // Kullanıcı daha önce Pin Düzenleyici ile bu prefab üzerinde özel etiket kaydettiyse koru
+            List<AnatomicalLandmark> existingCustomLandmarks = null;
+            GameObject existingPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            if (existingPrefab != null)
+            {
+                var oldLabels = existingPrefab.GetComponent<BoneAnatomicalLabels>();
+                if (oldLabels != null && oldLabels.landmarks != null && oldLabels.landmarks.Count > 0)
+                {
+                    existingCustomLandmarks = new List<AnatomicalLandmark>(oldLabels.landmarks);
+                }
+            }
+
+            var fbxAsset = AssetDatabase.LoadAssetAtPath<GameObject>(cfg.Fbx);
+            GameObject tempInstance;
+
+            if (fbxAsset != null)
+            {
+                tempInstance = (GameObject)PrefabUtility.InstantiatePrefab(fbxAsset);
+                tempInstance.name = cfg.Key;
+                PrefabUtility.UnpackPrefabInstance(tempInstance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            }
+            else
+            {
+                tempInstance = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+                tempInstance.name = cfg.Key;
+            }
+
+            // Eğer Blender'dan çoklu obje (Kemik Mesh + Pin Empty'leri) olarak export edildiyse,
+            // önce Pin konumlarını Mesh'in kendi yerel uzayına göre kaydet, ardından Mesh'i kök objeye taşı:
+            var labels = tempInstance.GetComponent<BoneAnatomicalLabels>();
+            if (labels == null) labels = tempInstance.AddComponent<BoneAnatomicalLabels>();
+            bool foundBlenderPins = labels.SyncFromBlenderChildPinsIfPresent(replaceExistingIfFound: true);
+
+            var childMeshFilter = tempInstance.GetComponentInChildren<MeshFilter>(true);
+            if (childMeshFilter != null && childMeshFilter.gameObject != tempInstance)
+            {
+                Mesh boneMesh = childMeshFilter.sharedMesh;
+                var rootMf = tempInstance.GetComponent<MeshFilter>();
+                if (rootMf == null) rootMf = tempInstance.AddComponent<MeshFilter>();
+                rootMf.sharedMesh = boneMesh;
+
+                var rootMr = tempInstance.GetComponent<MeshRenderer>();
+                if (rootMr == null) rootMr = tempInstance.AddComponent<MeshRenderer>();
+
+                tempInstance.transform.localRotation = childMeshFilter.transform.localRotation;
+
+                // Alt objeleri temizle ve Blender pinlerini kök altında temizce yeniden oluştur
+                for (int cIdx = tempInstance.transform.childCount - 1; cIdx >= 0; cIdx--)
+                {
+                    UnityEngine.Object.DestroyImmediate(tempInstance.transform.GetChild(cIdx).gameObject);
+                }
+
+                if (foundBlenderPins && labels.landmarks != null)
+                {
+                    foreach (var lm in labels.landmarks)
+                    {
+                        var pinChild = new GameObject($"Pin_{lm.labelText}");
+                        pinChild.transform.SetParent(tempInstance.transform, false);
+                        pinChild.transform.localPosition = lm.anchorLocalPos;
+                    }
+                }
+            }
+
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(cfg.Mat)
+                   ?? AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Bones/Bone_Default_Unlit.mat");
+            foreach (var r in tempInstance.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                if (mat != null) r.sharedMaterial = mat;
+                r.shadowCastingMode = ShadowCastingMode.Off;
+                r.receiveShadows = false;
+            }
+
+            var rb = tempInstance.GetComponent<Rigidbody>();
+            if (rb == null) rb = tempInstance.AddComponent<Rigidbody>();
+            rb.mass = 0.5f;
+            rb.useGravity = true;
+#if UNITY_6000_0_OR_NEWER
+            rb.linearDamping = 0.6f;
+            rb.angularDamping = 2.5f;
+#else
+            rb.drag = 0.6f;
+            rb.angularDrag = 2.5f;
+#endif
+            // Masadan/duvarlardan geçmeyi önleyen ContinuousDynamic + BoneIdentifier yüzey kilidi:
+            rb.maxDepenetrationVelocity = 8.0f;
+            rb.solverIterations = 16;
+            rb.solverVelocityIterations = 8;
+            rb.interpolation = RigidbodyInterpolation.Interpolate;
+            rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+
+            Bounds localMeshBounds = new Bounds(Vector3.zero, Vector3.one);
+            var meshFilter = tempInstance.GetComponentInChildren<MeshFilter>(true);
+            if (meshFilter != null && meshFilter.sharedMesh != null)
+            {
+                localMeshBounds = meshFilter.sharedMesh.bounds;
+
+                var mc = tempInstance.GetComponent<MeshCollider>();
+                if (mc == null) mc = tempInstance.AddComponent<MeshCollider>();
+                mc.sharedMesh = meshFilter.sharedMesh;
+                mc.convex = true;
+                mc.sharedMaterial = bonePhysMat;
+
+                // Ek güvenlik: İnce iç omurga BoxCollider (Fossa/çukur bölgelerin üzerini kapatmaması için 0.32x iç çekirdek)
+                var bc = tempInstance.GetComponent<BoxCollider>();
+                if (bc == null) bc = tempInstance.AddComponent<BoxCollider>();
+                bc.center = localMeshBounds.center;
+                bc.size = localMeshBounds.size * 0.32f;
+                bc.sharedMaterial = bonePhysMat;
+            }
+
+            // Yeni taranan FBX modellerinin ham birim ölçeği ne olursa olsun (mm, cm, m),
+            // masada gerçekçi anatomik kemik boyutunda (~25-32 cm) görünmesini garanti altına al:
+            float maxMeshDim = Mathf.Max(localMeshBounds.size.x, localMeshBounds.size.y, localMeshBounds.size.z);
+            Vector3 computedScale = BoneRealisticScale;
+            if (maxMeshDim > 0.0001f)
+            {
+                float defaultWorldLen = maxMeshDim * BoneRealisticScale.x;
+                if (defaultWorldLen < 0.16f || defaultWorldLen > 0.38f)
+                {
+                    float uniformScale = 0.27f / maxMeshDim;
+                    computedScale = new Vector3(uniformScale, uniformScale, uniformScale);
+                }
+            }
+            tempInstance.transform.localScale = computedScale;
+
+            var grab = tempInstance.GetComponent<XRGrabInteractable>();
+            if (grab == null) grab = tempInstance.AddComponent<XRGrabInteractable>();
+            grab.movementType = XRBaseInteractable.MovementType.VelocityTracking;
+            grab.throwOnDetach = true;
+            grab.useDynamicAttach = true;
+            grab.smoothPosition = true;
+            grab.smoothPositionAmount = 16f;
+            grab.tightenPosition = 0.0f;
+            grab.smoothRotation = true;
+            grab.smoothRotationAmount = 14f;
+            grab.tightenRotation = 0.0f;
+            grab.velocityDamping = 1.0f;
+            grab.velocityScale = 0.65f;
+            grab.angularVelocityDamping = 1.0f;
+            grab.angularVelocityScale = 0.65f;
+
+            grab.colliders.Clear();
+            foreach (Collider rootCol in tempInstance.GetComponents<Collider>())
+            {
+                if (rootCol != null && !rootCol.isTrigger)
+                    grab.colliders.Add(rootCol);
+            }
+
+            var id = tempInstance.GetComponent<BoneIdentifier>();
+            if (id == null) id = tempInstance.AddComponent<BoneIdentifier>();
+            id.AddressableKey = cfg.Key;
+            id.DisplayNameTR = cfg.NameTR;
+
+            // 3B Holografik Anatomik Etiket (Pin) Sistemi (X / A tuşu ile açılır/kapanır)
+            if (!foundBlenderPins)
+            {
+                labels.landmarks = existingCustomLandmarks != null && existingCustomLandmarks.Count > 0
+                    ? existingCustomLandmarks
+                    : BuildDefaultAnatomicalLandmarks(cfg.Key, localMeshBounds);
+            }
+
+            // Prebake Collision Meshes & Pre-Baked Normals:
+            // 1) Kemik üzerindeki tüm pinlerin gerçek dış yüzey normallerini Editör'de 1 kez hesaplayıp
+            //    prefab içine göm (Quest 3S'te çalışma zamanında 0 ms vertex taraması!).
+            labels.PrebakeAllPinNormals();
+
+            // 2) Hem Convex hem de Non-Convex (Fossa) PhysX çarpışma verilerini derleme öncesi pişir:
+            if (meshFilter != null && meshFilter.sharedMesh != null)
+            {
+#if UNITY_6000_0_OR_NEWER
+                var meshId = meshFilter.sharedMesh.GetEntityId();
+                Physics.BakeMesh(meshId, true);
+                Physics.BakeMesh(meshId, false);
+#else
+                int meshId = meshFilter.sharedMesh.GetInstanceID();
+                Physics.BakeMesh(meshId, true);
+                Physics.BakeMesh(meshId, false);
+#endif
+            }
+
+            if (foundBlenderPins)
+            {
+                Debug.Log($"{LogTag} '{cfg.Key}' FBX modelinden {labels.landmarks.Count} adet Blender Empty/Pin noktası ve Pre-Baked normaller otomatik alındı! (MeshBounds={localMeshBounds.size:F3}, Scale={computedScale.x:F4})");
+            }
+
+            PrefabUtility.SaveAsPrefabAsset(tempInstance, prefabPath);
+            UnityEngine.Object.DestroyImmediate(tempInstance);
         }
 
         private static List<AnatomicalLandmark> BuildDefaultAnatomicalLandmarks(string boneKey, Bounds b)
