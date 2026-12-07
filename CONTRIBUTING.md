@@ -9,6 +9,9 @@ Thank you for helping **OpenVetAtlas VR (oVa)** grow. Contributions from veterin
 * **Git**. Optional: **Blender** for preparing scans and landmarks.
 * No machine-specific folders are needed. Personal settings (optional external scan folder, APK output folder) live in **Preferences → Anatomi VR** and are never committed.
 
+### First Open After Cloning
+After cloning, Unity's first open of the project may switch off four OpenXR features for Android. Open **Edit > Project Settings > XR Plug-in Management > OpenXR**, select the **Android** tab and re-enable: **Meta Quest Support** (*OpenXR Feature Groups* list), and the **Oculus Touch**, **Meta Quest Touch Pro** and **Meta Quest Touch Plus** controller profiles (add any that are missing to the *Enabled Interaction Profiles* list at the top with the **+** button). Later opens do not change them again. Do not commit `Assets/XR/Settings/OpenXR Package Settings.asset` or `ProjectSettings/BuildProfileUtilityOpenXR.asset`.
+
 ### Adding a New Bone (short version)
 1. Export the model as **`Assets/Models/Bones/{Animal}_{Bone}.fbx`**
    * `{Animal}` = `Dog`, `Horse`, `Cow` or `Pig`
@@ -52,6 +55,9 @@ Open an issue with steps to reproduce, the Unity version and the headset model. 
 * **Unity `6000.6.12f1`** (`ProjectSettings/ProjectVersion.txt` içindeki sürüm) **ve Android Build Support modülü** (Unity Hub → *Installs* → *Add modules*). Windows ve macOS (Intel / Apple Silicon) desteklenir.
 * **Git**. Opsiyonel: taramaları ve pinleri hazırlamak için **Blender**.
 * Makineye özel bir klasör gerekmez. Kişisel ayarlar (opsiyonel harici tarama klasörü, APK çıktı klasörü) **Preferences → Anatomi VR** altında tutulur ve repoya girmez.
+
+### Klonladıktan Sonra İlk Açılış
+Klonladıktan sonra Unity projeyi ilk açtığında Android için dört OpenXR özelliğini kapatabilir. **Edit > Project Settings > XR Plug-in Management > OpenXR** altında **Android** sekmesini seçin ve şunları yeniden etkinleştirin: **Meta Quest Support** (*OpenXR Feature Groups* listesi) ile **Oculus Touch**, **Meta Quest Touch Pro** ve **Meta Quest Touch Plus** kontrolcü profilleri (eksik olanları üstteki *Enabled Interaction Profiles* listesine **+** düğmesiyle ekleyin). Sonraki açılışlarda tekrar değişmezler. `Assets/XR/Settings/OpenXR Package Settings.asset` ve `ProjectSettings/BuildProfileUtilityOpenXR.asset` dosyalarını commit etmeyin.
 
 ### Yeni Kemik Ekleme (kısa özet)
 1. Modeli **`Assets/Models/Bones/{Hayvan}_{Kemik}.fbx`** olarak dışa aktarın
