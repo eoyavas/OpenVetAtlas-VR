@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 1000000000000000009}
   - component: {fileID: 1000000000000000010}
   m_Layer: 0
-  m_Name: Dog_Cervical
+  m_Name: Dog_Atlas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -386,8 +386,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66cabc26c2f7f5a4b9da429db7174cca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnatomiVR.Bones.BoneIdentifier
-  addressableKey: Dog_Cervical
-  displayNameTR: Cervical
+  addressableKey: Dog_Atlas
+  displayNameTR: Atlas
   joystickRotateSpeed: 135
   buttonRotateSpeed: 90
 --- !u!1 &2000000000000000001

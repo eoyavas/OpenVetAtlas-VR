@@ -86,8 +86,8 @@ MonoBehaviour:
       - displayName: Columna Vertebralis
         isLocked: 0
         bones:
-        - displayName: Vertebrae cervicales
-          addressableKey: Dog_Cervical
+        - displayName: Atlas
+          addressableKey: Dog_Atlas
           isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Vertebrae thoracicae

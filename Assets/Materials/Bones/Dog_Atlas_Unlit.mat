@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Dog_Cervical_Unlit
+  m_Name: Dog_Atlas_Unlit
   m_Shader: {fileID: 4800000, guid: 82b9f80c4e5547040a5f1fc4574a7327, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0

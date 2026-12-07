@@ -81,7 +81,27 @@ namespace AnatomiVR.Editor
         {
             public readonly string Stem;
             public readonly string DisplayName;
-            public TemplateBone(string stem, string displayName) { Stem = stem; DisplayName = displayName; }
+            public readonly string[] OnlyAnimals;    // null = every animal
+            public readonly string[] ExceptAnimals;  // null = none
+
+            public TemplateBone(string stem, string displayName, string[] onlyAnimals = null, string[] exceptAnimals = null)
+            {
+                Stem = stem;
+                DisplayName = displayName;
+                OnlyAnimals = onlyAnimals;
+                ExceptAnimals = exceptAnimals;
+            }
+
+            /// <summary>True when this template slot is shown for the animal (independent of whether a model exists).</summary>
+            public bool AppliesTo(string animalCode)
+            {
+                if (OnlyAnimals != null && !OnlyAnimals.Contains(animalCode, StringComparer.Ordinal)) return false;
+                if (ExceptAnimals != null && ExceptAnimals.Contains(animalCode, StringComparer.Ordinal)) return false;
+                return true;
+            }
+
+            public TemplateBone Only(params string[] animalCodes) => new TemplateBone(Stem, DisplayName, animalCodes, ExceptAnimals);
+            public TemplateBone Except(params string[] animalCodes) => new TemplateBone(Stem, DisplayName, OnlyAnimals, animalCodes);
         }
 
         public readonly struct TemplateRegion
@@ -96,7 +116,9 @@ namespace AnatomiVR.Editor
         /// <summary>
         /// Built-in skeletal template. Stems are part of the addressable keys and must not change
         /// for bones that already have prefabs (Dog_Scapula, Dog_Humerus, Dog_Radius, Dog_Ulna,
-        /// Dog_Coxae, Dog_Femur, Dog_Tibia, Dog_Cervical). Display names may follow NAV.
+        /// Dog_Coxae, Dog_Femur, Dog_Tibia, Dog_Atlas). Display names may follow NAV.
+        /// The dog's first vertebra model is the atlas (C1), so the dog shows "Atlas" where the
+        /// other animals keep the "Vertebrae cervicales" placeholder.
         /// </summary>
         public static readonly TemplateRegion[] SkeletalTemplate =
         {
@@ -105,7 +127,8 @@ namespace AnatomiVR.Editor
             new TemplateRegion("Ossa Membri Pelvini",
                 B("Coxae"), B("Femur"), B("Tibia"), B("Fibula"), B("Tarsal"), B("Metatarsal"), B("Pelvini_Phalanx", "Phalanx")),
             new TemplateRegion("Columna Vertebralis",
-                B("Cervical", "Vertebrae cervicales"),
+                B("Cervical", "Vertebrae cervicales").Except("Dog"),
+                B("Atlas",    "Atlas").Only("Dog"),
                 B("Thoracic", "Vertebrae thoracicae"),
                 B("Lumbal",   "Vertebrae lumbales"),
                 B("Sacrum",   "Os sacrum"),
@@ -197,7 +220,7 @@ namespace AnatomiVR.Editor
 
         /// <summary>
         /// Name stored in the prefab's BoneIdentifier.DisplayNameTR (shown when hovering/holding a bone).
-        /// Template bones keep their stem's last segment (Dog_Cervical → "Cervical"), so existing prefabs
+        /// Template bones keep their stem's last segment (Dog_Coxae → "Coxae"), so existing prefabs
         /// are rebuilt byte-identical; contributor bones use their BoneCatalog display name.
         /// </summary>
         public static string GetPrefabDisplayName(string stem)

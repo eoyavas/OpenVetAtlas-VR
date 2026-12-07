@@ -626,6 +626,96 @@ namespace AnatomiVR.Editor
         }
 
         /// <summary>
+        /// Renames a bone key (e.g. Dog_OldName → Dog_NewName) without changing any GUID: the model, prefab and
+        /// "{key}_Unlit" material are renamed with AssetDatabase.RenameAsset, the prefab's BoneIdentifier key
+        /// and display name are updated in place (landmarks untouched), then the MenuData assets and the
+        /// Addressable addresses are regenerated. The template / BoneCatalog must already list the new stem.
+        /// Returns false (and changes nothing further) on the first failure.
+        /// </summary>
+        public static bool RenameBone(string oldKey, string newKey)
+        {
+            if (IsRunningSetup)
+                return false;
+            if (!BoneModelDiscovery.TryParseFileName(newKey, out _, out string newStem, out string nameError))
+            {
+                Debug.LogError($"{LogTag} {nameError}");
+                return false;
+            }
+
+            string modelPath = BoneModelDiscovery.FindModelPathForKey(oldKey);
+            string prefabPath = $"{BoneModelDiscovery.BonePrefabsFolder}/{oldKey}.prefab";
+            string matPath = $"{BoneModelDiscovery.BoneMaterialsDir}/{oldKey}_Unlit.mat";
+
+            IsRunningSetup = true;
+            try
+            {
+                foreach ((string path, string newName) in new[]
+                         {
+                             (modelPath, newKey),
+                             (prefabPath, newKey),
+                             (matPath, newKey + "_Unlit"),
+                         })
+                {
+                    if (string.IsNullOrEmpty(path) || AssetDatabase.LoadMainAssetAtPath(path) == null)
+                        continue; // e.g. a bone without its own material
+                    string error = AssetDatabase.RenameAsset(path, newName);
+                    if (!string.IsNullOrEmpty(error))
+                    {
+                        Debug.LogError($"{LogTag} RenameAsset {path} → {newName}: {error}");
+                        return false;
+                    }
+                    Debug.Log($"{LogTag} Yeniden adlandırıldı / renamed: {path} → {newName}");
+                }
+
+                string newPrefabPath = $"{BoneModelDiscovery.BonePrefabsFolder}/{newKey}.prefab";
+                GameObject prefabRoot = AssetDatabase.LoadAssetAtPath<GameObject>(newPrefabPath);
+                BoneIdentifier id = prefabRoot != null ? prefabRoot.GetComponent<BoneIdentifier>() : null;
+                if (id != null)
+                {
+                    var so = new SerializedObject(id);
+                    so.FindProperty("addressableKey").stringValue = newKey;
+                    so.FindProperty("displayNameTR").stringValue = BoneCatalog.GetPrefabDisplayName(newStem);
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                    if (prefabRoot.name != newKey)
+                        prefabRoot.name = newKey;
+                    EditorUtility.SetDirty(prefabRoot);
+                }
+
+                AssetDatabase.SaveAssets();
+                MenuData masterMenu = CreateMenuDataAssets();
+                RegisterAddressables(masterMenu);
+                AssetDatabase.SaveAssets();
+                Debug.Log($"{LogTag} ✅ '{oldKey}' → '{newKey}' yeniden adlandırıldı / renamed (GUIDs unchanged).");
+                return true;
+            }
+            finally
+            {
+                IsRunningSetup = false;
+            }
+        }
+
+        /// <summary>
+        /// Batch-mode entry for RenameBone: Unity -batchmode -quit -executeMethod
+        /// AnatomiVR.Editor.AnatomySetupTool.RenameBoneFromCommandLine -oldKey Dog_OldName -newKey Dog_NewName
+        /// </summary>
+        public static void RenameBoneFromCommandLine()
+        {
+            string[] args = Environment.GetCommandLineArgs();
+            string Arg(string name)
+            {
+                int i = Array.IndexOf(args, name);
+                return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+            }
+
+            string oldKey = Arg("-oldKey"), newKey = Arg("-newKey");
+            bool ok = !string.IsNullOrEmpty(oldKey) && !string.IsNullOrEmpty(newKey) && RenameBone(oldKey, newKey);
+            if (!ok)
+                Debug.LogError($"{LogTag} RenameBoneFromCommandLine başarısız / failed (oldKey={oldKey}, newKey={newKey}).");
+            if (Application.isBatchMode)
+                EditorApplication.Exit(ok ? 0 : 1);
+        }
+
+        /// <summary>
         /// Optional external-folder sync (Preferences → Anatomi VR). Off by default.
         /// Copies the newest model of every '&lt;Root&gt;/&lt;Species&gt;/&lt;System&gt;/&lt;Region&gt;/&lt;Bone&gt;/' folder to
         /// Assets/Models/Bones/{Animal}_{BoneStem}.fbx|obj. An existing model with the same key
@@ -825,7 +915,7 @@ namespace AnatomiVR.Editor
                 null, naturalBoneIvory, 0.80f, 0.32f, Vector2.one);
             CreateOrUpdateBakedMat("Assets/Materials/Bones/Dog_Ulna_Unlit.mat", shader,
                 null, naturalBoneIvory, 0.80f, 0.32f, Vector2.one);
-            CreateOrUpdateBakedMat("Assets/Materials/Bones/Dog_Cervical_Unlit.mat", shader,
+            CreateOrUpdateBakedMat("Assets/Materials/Bones/Dog_Atlas_Unlit.mat", shader,
                 null, naturalBoneIvory, 0.80f, 0.32f, Vector2.one);
             CreateOrUpdateBakedMat("Assets/Materials/Bones/Dog_Coxae_Unlit.mat", shader,
                 null, naturalBoneIvory, 0.80f, 0.32f, Vector2.one);
@@ -2134,6 +2224,10 @@ namespace AnatomiVR.Editor
                 foreach (BoneCatalog.TemplateBone bone in regDef.bones)
                 {
                     string addrKey = BoneCatalog.MakeKey(animal.Code, bone.Stem);
+                    // Animal-specific template slots are skipped for other animals unless such a model exists.
+                    if (!bone.AppliesTo(animal.Code) && !modelKeys.Contains(addrKey))
+                        continue;
+
                     boneList.Add(new BoneData
                     {
                         displayName    = bone.DisplayName,

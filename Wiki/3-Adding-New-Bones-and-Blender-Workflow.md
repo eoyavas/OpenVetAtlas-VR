@@ -45,19 +45,19 @@ Aşağıdaki kemiklerin menüde yeri hazırdır (model eklenene kadar kilitli `[
 | :--- | :--- |
 | *Ossa Membri Thoracici* | `Scapula`, `Humerus`, `Radius`, `Ulna`, `Carpal`, `Metacarpal`, `Phalanx` |
 | *Ossa Membri Pelvini* | `Coxae`, `Femur`, `Tibia`, `Fibula`, `Tarsal`, `Metatarsal`, `Pelvini_Phalanx` (→ *Phalanx*) |
-| *Columna Vertebralis* | `Cervical` (→ *Vertebrae cervicales*), `Thoracic` (→ *Vertebrae thoracicae*), `Lumbal` (→ *Vertebrae lumbales*), `Sacrum` (→ *Os sacrum*), `Caudal` (→ *Vertebrae caudales*) |
+| *Columna Vertebralis* | `Atlas` (dog only / yalnızca köpek, C1), `Cervical` (→ *Vertebrae cervicales*; other animals / diğer türler), `Thoracic` (→ *Vertebrae thoracicae*), `Lumbal` (→ *Vertebrae lumbales*), `Sacrum` (→ *Os sacrum*), `Caudal` (→ *Vertebrae caudales*) |
 | *Skeleton Thoracis* | `Costae`, `Sternum` |
 | *Skeleton Axiale* | `Cranium`, `Mandibula` |
 
-Any other name (e.g. `Dog_Atlas.fbx`, `Dog_OsPenis.fbx`) is also accepted: the **Add New Bone** window asks for its region and NAV menu name once and stores them in `Assets/Data/BoneCatalog.asset`.
+Any other name (e.g. `Dog_Axis.fbx`, `Dog_OsPenis.fbx`) is also accepted: the **Add New Bone** window asks for its region and NAV menu name once and stores them in `Assets/Data/BoneCatalog.asset`.
 
-Listede olmayan adlar da (ör. `Dog_Atlas.fbx`, `Dog_OsPenis.fbx`) kabul edilir: **Add New Bone** penceresi bölgeyi ve NAV menü adını bir kez sorar ve `Assets/Data/BoneCatalog.asset` dosyasına kaydeder.
+Listede olmayan adlar da (ör. `Dog_Axis.fbx`, `Dog_OsPenis.fbx`) kabul edilir: **Add New Bone** penceresi bölgeyi ve NAV menü adını bir kez sorar ve `Assets/Data/BoneCatalog.asset` dosyasına kaydeder.
 
 ---
 
 ## 🎨 2. Preparing the Model in Blender / Modelin Blender'da Hazırlanması
 
-1. **Mesh budget / Poligon bütçesi:** Keep one bone **below ~100,000 vertices** for Meta Quest (use *Decimate* if needed). Above 65,535 vertices the 32-bit index format is required (the window sets it). These limits use the **Unity** vertex count shown in *Add New Bone*: Unity splits vertices at UV and normal seams, so it is usually 1.0–2.3× the count Blender shows (e.g. *Dog_Cervical*: 149,572 in Blender, 341,780 in Unity, 299,160 triangles in both). / Meta Quest için bir kemik **~100.000 vertex altında** tutulmalıdır (gerekirse *Decimate*). 65.535 vertex üzerinde 32-bit index formatı gerekir (pencere bunu ayarlar). Bu sınırlar *Add New Bone* penceresindeki **Unity** vertex sayısına göredir: Unity UV ve normal dikişlerinde köşeleri böler, bu yüzden sayı genellikle Blender'dakinin 1,0–2,3 katıdır (ör. *Dog_Cervical*: Blender'da 149.572, Unity'de 341.780; üçgen sayısı ikisinde de 299.160).
+1. **Mesh budget / Poligon bütçesi:** Keep one bone **below ~100,000 vertices** for Meta Quest (use *Decimate* if needed). Above 65,535 vertices the 32-bit index format is required (the window sets it). These limits use the **Unity** vertex count shown in *Add New Bone*: Unity splits vertices at UV and normal seams, so it is usually 1.0–2.3× the count Blender shows (e.g. *Dog_Atlas*: 149,572 in Blender, 341,780 in Unity, 299,160 triangles in both). / Meta Quest için bir kemik **~100.000 vertex altında** tutulmalıdır (gerekirse *Decimate*). 65.535 vertex üzerinde 32-bit index formatı gerekir (pencere bunu ayarlar). Bu sınırlar *Add New Bone* penceresindeki **Unity** vertex sayısına göredir: Unity UV ve normal dikişlerinde köşeleri böler, bu yüzden sayı genellikle Blender'dakinin 1,0–2,3 katıdır (ör. *Dog_Atlas*: Blender'da 149.572, Unity'de 341.780; üçgen sayısı ikisinde de 299.160).
 2. **Anatomical landmarks (pins) / Anatomik noktalar (pinler):** For each landmark add an **Empty** (`Add -> Empty -> Plain Axes`), snap it onto the bone surface and name it with the prefix **`Pin_`** followed by the Latin (NAV) term. Underscores become spaces in the label: / Her anatomik oluşum için bir **Empty** ekleyin, kemik yüzeyine yapıştırın ve **`Pin_`** ön eki + Latince (NAV) terimle adlandırın. Alt çizgiler etikette boşluğa dönüşür:
    * `Pin_Caput_humeri` → *Caput humeri*
    * `Pin_Tuberculum majus` → *Tuberculum majus*
