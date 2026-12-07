@@ -7,17 +7,17 @@ using UnityEditor.AddressableAssets.Build;
 using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using UnityEngine.XR.OpenXR;
+using UnityEngine.XR.OpenXR.Features.MetaQuestSupport;
 
 namespace AnatomiVR.Editor
 {
     /// <summary>
     /// OpenVetAtlas VR Otomatik Versiyonlamalı APK Derleme Sistemi (Auto-Increment APK Builder).
-    /// Menü: Tools -> OpenVetAtlas -> Build APK (Auto-Version)
+    /// Menü: Tools -> Anatomi VR -> Quest VR APK Oluştur (AnatomySetupTool.BuildQuestApk)
     /// </summary>
     public static class AutoBuilder
     {
-        private const string MenuPath          = "Tools/OpenVetAtlas/Build APK (Auto-Version)";
-        private const string OutputDirectory   = @"C:\Users\Osteometri\Desktop\Anatomi VR";
         private const string ApkFilePrefix     = "OpenVetAtlas_VR_V";
         private const string BuildReqFilePath  = "Temp/TriggerQuestApkBuild.req";
         private const string BuildStatusPath   = "Temp/QuestApkBuildStatus.txt";
@@ -60,7 +60,6 @@ namespace AnatomiVR.Editor
             };
         }
 
-        [MenuItem(MenuPath, priority = 10)]
         public static void BuildApkAutoVersion()
         {
             try
@@ -103,8 +102,16 @@ namespace AnatomiVR.Editor
             }
         }
 
+        /// <summary>True when the Meta Quest Support OpenXR feature exists and is enabled for Android.</summary>
+        private static bool IsMetaQuestSupportEnabledForAndroid()
+        {
+            OpenXRSettings androidSettings = OpenXRSettings.GetSettingsForBuildTargetGroup(BuildTargetGroup.Android);
+            MetaQuestFeature questFeature = androidSettings != null ? androidSettings.GetFeature<MetaQuestFeature>() : null;
+            return questFeature != null && questFeature.enabled;
+        }
+
         /// <summary>
-        /// C:\Users\Osteometri\Desktop\Anatomi VR klasöründeki mevcut OpenVetAtlas_VR_V*.apk
+        /// APK çıktı klasöründeki (Preferences → Anatomi VR; varsayılan &lt;proje&gt;/Builds) mevcut OpenVetAtlas_VR_V*.apk
         /// dosyalarını tarar ve bir sonraki versiyon numarasını döner (örn. V1 varsa 2 döner).
         /// </summary>
         private static int DetermineNextApkVersion(string outputDir)
@@ -142,15 +149,30 @@ namespace AnatomiVR.Editor
                 // 1. Sahneyi, kemik prefab'larını, materyalleri ve Addressables kayıtlarını hazırla
                 AnatomySetupTool.PrepareSceneAndAddressablesForBuild();
 
-                // 2. Çıktı klasöründeki mevcut APK'ları tara ve yeni versiyonu belirle
-                if (!Directory.Exists(OutputDirectory))
+                // Stop before any version bump or build if Meta Quest Support is off for Android
+                // (Unity can clear it on a project's first open; an APK without it does not start on Quest).
+                if (!IsMetaQuestSupportEnabledForAndroid())
                 {
-                    Directory.CreateDirectory(OutputDirectory);
+                    const string err =
+                        "OpenXR Meta Quest özellikleri kapalı; Edit > Project Settings > XR Plug-in Management > OpenXR > Android'de yeniden etkinleştirin.\n" +
+                        "OpenXR Meta Quest features are disabled; re-enable them in Edit > Project Settings > XR Plug-in Management > OpenXR > Android.";
+                    File.WriteAllText(BuildStatusPath, $"FAILED|{err}");
+                    Debug.LogError($"{LogTag} {err}");
+                    if (!Application.isBatchMode)
+                        EditorUtility.DisplayDialog("Anatomi VR — APK", err, "Tamam / OK");
+                    return;
                 }
 
-                int nextVersion = DetermineNextApkVersion(OutputDirectory);
+                // 2. Çıktı klasöründeki mevcut APK'ları tara ve yeni versiyonu belirle
+                string outputDirectory = AnatomyVRSettings.ApkOutputDirectory;
+                if (!Directory.Exists(outputDirectory))
+                {
+                    Directory.CreateDirectory(outputDirectory);
+                }
+
+                int nextVersion = DetermineNextApkVersion(outputDirectory);
                 string versionedFileName = $"{ApkFilePrefix}{nextVersion}.apk";
-                string outputApkPath = Path.Combine(OutputDirectory, versionedFileName);
+                string outputApkPath = Path.Combine(outputDirectory, versionedFileName);
 
                 // Her yeni derlemede bundleVersionCode değerini 1 artır ve bundleVersion'ı senkronize et ("1.0.2", "1.0.3" vb.)
                 PlayerSettings.Android.bundleVersionCode += 1;

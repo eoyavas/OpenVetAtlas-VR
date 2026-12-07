@@ -1512,7 +1512,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5647361506612359926, guid: f62374f5fee30b2448e22a9060bc75c1, type: 3}
       propertyPath: m_text
-      value: '[ - ]   Equide'
+      value: '[ - ]   Equus'
       objectReference: {fileID: 0}
     - target: {fileID: 5647361506612359926, guid: f62374f5fee30b2448e22a9060bc75c1, type: 3}
       propertyPath: m_fontColor.a

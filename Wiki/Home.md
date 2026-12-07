@@ -22,10 +22,10 @@ Welcome to the official documentation and developer wiki for **OpenVetAtlas VR (
    * C# module structure, Addressables + 4-Bone FIFO memory management, Pre-Baked Normals, Fossa raycast hysteresis, and 90 FPS URP rendering pipeline.
    * C# modül mimarisi, Addressables + 4 Kemik FIFO bellek yönetimi, Pre-Baked Normals, Fossa seçimi algoritması ve 90 FPS URP optimizasyonları.
 4. **[🦴 3. Adding New Bones & Blender Workflow / Yeni Kemik ve Pin Ekleme Rehberi](3-Adding-New-Bones-and-Blender-Workflow)**
-   * How to add new scanned `.fbx` bones via the `Kemik/` folder hierarchy, Blender `Pin_` Empty workflow, and the Unity Click-to-Place Pin Editor Window.
-   * Klasör hiyerarşisi ile yeni `.fbx` kemik ekleme, Blender `Pin_` iş akışı ve Unity içi Yüzeye Tıklayarak Pin Yerleştirme aracı.
+   * How to add new scanned bones with the `{Animal}_{Bone}.fbx` naming convention and the `Add New Bone` window, the Blender `Pin_` Empty workflow, and the Unity Click-to-Place Pin Editor Window.
+   * `{Hayvan}_{Kemik}.fbx` adlandırma kuralı ve `Add New Bone` penceresi ile yeni kemik ekleme, Blender `Pin_` iş akışı ve Unity içi Yüzeye Tıklayarak Pin Yerleştirme aracı.
 5. **[📦 4. APK Build & Quest Installation / APK Derleme ve Gözlüğe Kurulum](4-APK-Build-and-Quest-Installation)**
-   * Using the `AutoBuilder` (`Tools -> OpenVetAtlas -> Build APK (Auto-Version)`) and installing the APK onto Meta Quest headsets via SideQuest / MQDH.
+   * Using the `AutoBuilder` (`Tools -> Anatomi VR -> Quest VR APK Oluştur`) and installing the APK onto Meta Quest headsets via SideQuest / MQDH.
    * Otomatik versiyonlamalı APK derleme sistemi ve Meta Quest gözlüğe kurulum adımları.
 
 ---
@@ -37,7 +37,7 @@ Welcome to the official documentation and developer wiki for **OpenVetAtlas VR (
 | **Canis** (Dog / Köpek) | *Systema Skeletale* | *Ossa Membri Thoracici* (*Scapula, Humerus, Radius, Ulna*) | ✅ **Active (v0.2.0-beta)** |
 | **Canis** (Dog / Köpek) | *Systema Skeletale* | *Ossa Membri Thoracici* (*Carpal, Metacarpal, Phalanx*) | 🔄 Scanning / In Progress |
 | **Canis** (Dog / Köpek) | *Systema Skeletale* | *Ossa Membri Pelvini, Columna Vertebralis, Skeleton Thoracis, Skeleton Axiale* | 📅 Planned |
-| **Equide** (Horse / At) | *Systema Skeletale* | All Regions | 📅 Planned |
+| **Equus** (Horse / At) | *Systema Skeletale* | All Regions | 📅 Planned |
 | **Ruminant** (Cattle / Sığır) | *Systema Skeletale* | All Regions | 📅 Planned |
 | **Sus** (Pig / Domuz) | *Systema Skeletale* | All Regions | 📅 Planned |
 

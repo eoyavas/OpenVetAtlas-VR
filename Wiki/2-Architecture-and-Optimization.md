@@ -16,10 +16,14 @@ Assets/Scripts/
 ├── Data/
 │   └── MenuData.cs                  # 4-Level ScriptableObject Data Model (Animal -> System -> Region -> Bone)
 ├── Editor/
+│   ├── AddNewBoneWindow.cs          # "Add New Bone" Window: Validate, Fix Import Settings & Register One Bone
 │   ├── AnatomicalPinEditorWindow.cs # Interactive SceneView Click-to-Place 3D Pin Editor Tool
 │   ├── AnatomySetupTool.cs          # One-Click Scene, Prefab, URP, Material & Addressables Setup Pipeline
+│   ├── AnatomyVRSettings.cs         # Per-Machine Preferences (Optional External Sync, APK Output Folder)
 │   ├── AutoBuilder.cs               # Auto-Incrementing APK Build Pipeline (V1 -> V2 -> V3...)
-│   └── BlenderAutoSyncPostprocessor.cs # Automatic FBX & Blender Pin_ Empty Synchronizer
+│   ├── BlenderAutoSyncPostprocessor.cs # Bone Model Import Notice (Rebuild Changed Bones / Add New Bone) & Optional Folder Sync
+│   ├── BoneCatalog.cs               # Skeletal Menu Template (NAV) + BoneCatalog.asset for Contributed Bones
+│   └── BoneModelDiscovery.cs        # {Animal}_{Bone}.fbx Naming Convention Discovery & Catalog Validation
 ├── Managers/
 │   ├── AnatomyManager.cs            # Addressables Async Loader & 4-Bone FIFO Queue Memory Manager
 │   └── BoneResetManager.cs          # Out-of-Bounds Safety Respawner

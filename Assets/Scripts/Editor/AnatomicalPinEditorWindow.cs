@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using AnatomiVR.Bones;
@@ -11,25 +12,13 @@ namespace AnatomiVR.Editor
     /// Unity Scene ekranında fare ile doğrudan kemik yüzeyine tıklayarak (Click-to-Place) veya
     /// 3B oklarla (PositionHandle) sürükleyerek manuel olarak yerleştirmeyi ve Prefab'a kaydetmeyi sağlayan araç.
     /// 
-    /// Menü: AnatomiVR → Anatomik Etiket (Pin) Düzenleyici
+    /// Menü: Tools → Anatomi VR → Anatomik Etiket (Pin) Düzenleyici
     /// </summary>
     public class AnatomicalPinEditorWindow : EditorWindow
     {
-        private static readonly string[] BonePrefabPaths =
-        {
-            "Assets/Prefabs/Bones/Dog_Humerus.prefab",
-            "Assets/Prefabs/Bones/Dog_Scapula.prefab",
-            "Assets/Prefabs/Bones/Dog_Radius.prefab",
-            "Assets/Prefabs/Bones/Dog_Ulna.prefab"
-        };
-
-        private static readonly string[] BoneDisplayNames =
-        {
-            "Dog_Humerus (Humerus)",
-            "Dog_Scapula (Scapula)",
-            "Dog_Radius (Radius)",
-            "Dog_Ulna (Ulna)"
-        };
+        // Every prefab in Assets/Prefabs/Bones (refreshed when the window opens or gains focus).
+        private string[] _bonePrefabPaths = Array.Empty<string>();
+        private string[] _boneDisplayNames = Array.Empty<string>();
 
         private int _selectedBoneIdx;
         private BoneAnatomicalLabels _activeTarget;
@@ -39,7 +28,7 @@ namespace AnatomiVR.Editor
         private float _defaultNormalOffset = 0.08f; // Dünya biriminde ~8 cm dışarı
         private Vector2 _scrollPos;
 
-        [MenuItem("AnatomiVR/Anatomik Etiket (Pin) Düzenleyici", priority = 5)]
+        [MenuItem("Tools/Anatomi VR/Anatomik Etiket (Pin) Düzenleyici", priority = 5)]
         public static void OpenWindow()
         {
             var win = GetWindow<AnatomicalPinEditorWindow>("Anatomik Pin Aracı");
@@ -47,8 +36,38 @@ namespace AnatomiVR.Editor
             win.Show();
         }
 
+        private void OnFocus()
+        {
+            RefreshBonePrefabList();
+        }
+
+        private void RefreshBonePrefabList()
+        {
+            string previous = _bonePrefabPaths.Length > 0 && _selectedBoneIdx < _bonePrefabPaths.Length
+                ? _bonePrefabPaths[_selectedBoneIdx]
+                : null;
+
+            _bonePrefabPaths = AssetDatabase.FindAssets("t:Prefab", new[] { BoneModelDiscovery.BonePrefabsFolder })
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Where(p => string.Equals(System.IO.Path.GetDirectoryName(p)?.Replace('\\', '/'),
+                                          BoneModelDiscovery.BonePrefabsFolder, StringComparison.Ordinal))
+                .OrderBy(p => p, StringComparer.Ordinal)
+                .ToArray();
+
+            _boneDisplayNames = _bonePrefabPaths.Select(p =>
+            {
+                var id = AssetDatabase.LoadAssetAtPath<BoneIdentifier>(p);
+                string key = System.IO.Path.GetFileNameWithoutExtension(p);
+                return id != null && !string.IsNullOrEmpty(id.DisplayNameTR) ? $"{key} ({id.DisplayNameTR})" : key;
+            }).ToArray();
+
+            int idx = previous != null ? Array.IndexOf(_bonePrefabPaths, previous) : -1;
+            _selectedBoneIdx = idx >= 0 ? idx : 0;
+        }
+
         private void OnEnable()
         {
+            RefreshBonePrefabList();
             SceneView.duringSceneGui -= OnSceneGUI;
             SceneView.duringSceneGui += OnSceneGUI;
             TryAutoDetectSelection();
@@ -99,7 +118,14 @@ namespace AnatomiVR.Editor
             // ─── 1. Kemik Seçimi ───
             EditorGUILayout.BeginVertical("box");
             EditorGUILayout.LabelField("1. Düzenlenecek Kemik Prefab'ı", EditorStyles.boldLabel);
-            _selectedBoneIdx = EditorGUILayout.Popup("Kemik Seçin:", _selectedBoneIdx, BoneDisplayNames);
+            if (_bonePrefabPaths.Length == 0)
+            {
+                EditorGUILayout.HelpBox($"'{BoneModelDiscovery.BonePrefabsFolder}' içinde prefab yok. Önce 'Tools/Anatomi VR/Add New Bone' ile kemik ekleyin.\n" +
+                                        "No bone prefabs yet. Add one with 'Tools/Anatomi VR/Add New Bone' first.", MessageType.Warning);
+                EditorGUILayout.EndVertical();
+                return;
+            }
+            _selectedBoneIdx = EditorGUILayout.Popup("Kemik Seçin:", _selectedBoneIdx, _boneDisplayNames);
 
             EditorGUILayout.BeginHorizontal();
             GUI.backgroundColor = new Color(0.20f, 0.68f, 0.95f);
@@ -347,7 +373,7 @@ namespace AnatomiVR.Editor
 
         private void SpawnOrFocusSelectedBoneInScene()
         {
-            string prefabPath = BonePrefabPaths[Mathf.Clamp(_selectedBoneIdx, 0, BonePrefabPaths.Length - 1)];
+            string prefabPath = _bonePrefabPaths[Mathf.Clamp(_selectedBoneIdx, 0, _bonePrefabPaths.Length - 1)];
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
             if (prefab == null)
             {
@@ -392,20 +418,21 @@ namespace AnatomiVR.Editor
 
             if (string.IsNullOrEmpty(prefabPath))
             {
-                // İsimden eşleştir
-                for (int i = 0; i < BonePrefabPaths.Length; i++)
-                {
-                    if (root.name.IndexOf( System.IO.Path.GetFileNameWithoutExtension(BonePrefabPaths[i]), StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        prefabPath = BonePrefabPaths[i];
-                        break;
-                    }
-                }
+                // İsimden eşleştir (en uzun eşleşme: Dog_Pelvini_Phalanx, Dog_Phalanx'tan önce gelir)
+                prefabPath = _bonePrefabPaths
+                    .OrderByDescending(p => System.IO.Path.GetFileNameWithoutExtension(p).Length)
+                    .FirstOrDefault(p => root.name.IndexOf(System.IO.Path.GetFileNameWithoutExtension(p), StringComparison.OrdinalIgnoreCase) >= 0);
+            }
+
+            if (string.IsNullOrEmpty(prefabPath) && _bonePrefabPaths.Length > 0)
+            {
+                prefabPath = _bonePrefabPaths[Mathf.Clamp(_selectedBoneIdx, 0, _bonePrefabPaths.Length - 1)];
             }
 
             if (string.IsNullOrEmpty(prefabPath))
             {
-                prefabPath = BonePrefabPaths[Mathf.Clamp(_selectedBoneIdx, 0, BonePrefabPaths.Length - 1)];
+                Debug.LogError("[AnatomicalPinEditor] Kaydedilecek kemik prefab'ı bulunamadı / no bone prefab to save to.");
+                return;
             }
 
             // Prefab asset'ini yükle ve landmarks listesini kopyala
