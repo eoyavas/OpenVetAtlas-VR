@@ -91,6 +91,9 @@ namespace AnatomiVR.UI
         /// <summary>Şu anki seçili bölge index'i</summary>
         private int _selectedRegionIndex;
 
+        /// <summary>Şu anki seçili alt grup (ör: "Vertebrae cervicales")</summary>
+        private string _selectedGroupName;
+
         private bool _isMainMenuOpen = true;
         private Button _closeMenuButton;
         private Button _openMenuButton;
@@ -172,7 +175,8 @@ namespace AnatomiVR.UI
             Animal,
             System,
             Region,
-            Bone
+            Bone,
+            Group
         }
 
         // ─────────────────────── Unity Lifecycle ─────────────────────────
@@ -375,7 +379,7 @@ namespace AnatomiVR.UI
                 if (animalPanel != null) animalPanel.SetActive(current == MenuLevel.Animal);
                 if (systemPanel != null) systemPanel.SetActive(current == MenuLevel.System);
                 if (regionPanel != null) regionPanel.SetActive(current == MenuLevel.Region);
-                if (bonePanel != null)   bonePanel.SetActive(current == MenuLevel.Bone);
+                if (bonePanel != null)   bonePanel.SetActive(current == MenuLevel.Bone || current == MenuLevel.Group);
             }
         }
 
@@ -1405,9 +1409,64 @@ namespace AnatomiVR.UI
             UpdateBackButton();
             ClearContainer(boneButtonContainer);
 
+            // Gruplu kemikler (ör: Vertebrae cervicales → Atlas, Axis, C3…) bölgede tek bir alt menü
+            // butonu olarak, grubun ilk kemiğinin sırasında gösterilir; grupsuz kemikler doğrudan listelenir.
+            var shownGroups = new HashSet<string>();
             for (int i = 0; i < region.bones.Count; i++)
             {
                 BoneData bone = region.bones[i];
+
+                if (!string.IsNullOrEmpty(bone.groupName))
+                {
+                    if (!shownGroups.Add(bone.groupName))
+                        continue;
+
+                    string groupName = bone.groupName;
+                    bool groupLocked = region.bones.TrueForAll(b => b.groupName != groupName || b.isLocked);
+                    CreateMenuButton(
+                        boneButtonContainer,
+                        groupName,
+                        groupLocked,
+                        null,
+                        () => OnGroupSelected(groupName)
+                    );
+                    continue;
+                }
+
+                CreateMenuButton(
+                    boneButtonContainer,
+                    bone.displayName,
+                    bone.isLocked,
+                    bone.thumbnail,
+                    () => OnBoneSelected(bone.addressableKey)
+                );
+            }
+        }
+
+        /// <summary>
+        /// Seçili bölgedeki bir alt grubun (ör: Vertebrae cervicales) kemiklerini gösterir.
+        /// Kemik panelini (bonePanel) kullanır.
+        /// </summary>
+        private void ShowGroupPanel(string groupName)
+        {
+            _selectedGroupName = groupName;
+            AnimalData animal = menuData.animals[_selectedAnimalIndex];
+            SystemData system = animal.systems[_selectedSystemIndex];
+            RegionData region = system.regions[_selectedRegionIndex];
+
+            HideAllPanels();
+            bonePanel.SetActive(true);
+            _navigationStack.Push(MenuLevel.Group);
+
+            UpdateHeader($"{animal.displayName.ToUpperInvariant()}  //  {groupName.ToUpperInvariant()}");
+            UpdateBackButton();
+            ClearContainer(boneButtonContainer);
+
+            for (int i = 0; i < region.bones.Count; i++)
+            {
+                BoneData bone = region.bones[i];
+                if (bone.groupName != groupName)
+                    continue;
 
                 CreateMenuButton(
                     boneButtonContainer,
@@ -1437,6 +1496,12 @@ namespace AnatomiVR.UI
         {
             Debug.Log($"[UIMenu] Bölge seçildi: {menuData.animals[_selectedAnimalIndex].systems[_selectedSystemIndex].regions[index].displayName}");
             ShowBonePanel(index);
+        }
+
+        private void OnGroupSelected(string groupName)
+        {
+            Debug.Log($"[UIMenu] Grup seçildi: {groupName}");
+            ShowGroupPanel(groupName);
         }
 
         /// <summary>
@@ -1493,6 +1558,9 @@ namespace AnatomiVR.UI
                     break;
                 case MenuLevel.Bone:
                     ShowBonePanel(_selectedRegionIndex);
+                    break;
+                case MenuLevel.Group:
+                    ShowGroupPanel(_selectedGroupName);
                     break;
             }
         }
@@ -1681,6 +1749,9 @@ namespace AnatomiVR.UI
                     break;
                 case MenuLevel.Bone:
                     ShowBonePanel(_selectedRegionIndex);
+                    break;
+                case MenuLevel.Group:
+                    ShowGroupPanel(_selectedGroupName);
                     break;
             }
         }

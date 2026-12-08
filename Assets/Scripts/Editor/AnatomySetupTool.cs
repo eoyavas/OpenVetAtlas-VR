@@ -14,7 +14,7 @@
 //        Rigidbody/Collider/XRGrabInteractable YOK ([BackgroundProps] altında)
 //      - Akıllı Ekran ('[SmartScreen]'): 'ekran' modeli üzerine (x=2.39, y=1.721)
 //        tam hizalı World-Space Canvas + TrackedDeviceGraphicRaycaster + Poke
-//      - Kemik Prefab'ları: Gerçekçi ölçek (0.18x), Convex MeshCollider, Rigidbody,
+//      - Kemik Prefab'ları: Standart ölçek (BoneDisplayScale = 2.5 × FBX gerçek boyutu), Convex MeshCollider, Rigidbody,
 //        XRGrabInteractable ve BakedUnlit materyal
 //   3. Sahnede "GameManagers" objesini oluşturur (varsa yenisini yaratmaz) ve
 //      AnatomyManager + UIMenuManager + BoneResetManager bileşenlerini bağlar.
@@ -80,8 +80,9 @@ namespace AnatomiVR.Editor
         private const string BakedRoomTexPath      = "Assets/Textures/Environment/bake_temiz_4k.png";
         private const string LogTag                = "[AnatomySetupTool]";
 
-        // Kemiklerin diseksiyon masasına (0.88m x 2.23m) uygun gerçekçi ölçeği (~25-33 cm)
-        private static readonly Vector3 BoneRealisticScale = new Vector3(0.18f, 0.18f, 0.18f);
+        // Kemik prefab ölçeği (standart): FBX'ler Blender'dan gerçek boyutta (metre) export edilir,
+        // uygulamada çalışma kolaylığı için gerçek boyutun 2.5 katı gösterilir.
+        private const float BoneDisplayScale = 2.5f;
 
         private const System.Reflection.BindingFlags BindingFlags_Instance =
             System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
@@ -127,6 +128,7 @@ namespace AnatomiVR.Editor
             EnsureBakedTexturesAndMaterials();
             UpgradeSampleMaterialsToURP();
             EnsureMenuButtonPrefab();
+            PruneOrphanBonePrefabs();
             EnsureBonePrefabs();
 
             // 1. Assets/Data altında ScriptableObject (.asset) üretimi
@@ -713,6 +715,111 @@ namespace AnatomiVR.Editor
                 Debug.LogError($"{LogTag} RenameBoneFromCommandLine başarısız / failed (oldKey={oldKey}, newKey={newKey}).");
             if (Application.isBatchMode)
                 EditorApplication.Exit(ok ? 0 : 1);
+        }
+
+        /// <summary>
+        /// Batch-mode entry for RegisterSingleBone: Unity -batchmode -quit -executeMethod
+        /// AnatomiVR.Editor.AnatomySetupTool.RegisterSingleBoneFromCommandLine
+        /// -modelPath Assets/Models/Bones/Dog_X.fbx -region "Region Name" [-displayName "Name"]
+        /// Logs the source model's empties and vertex count, and the built prefab's landmark count.
+        /// </summary>
+        public static void RegisterSingleBoneFromCommandLine()
+        {
+            string[] args = Environment.GetCommandLineArgs();
+            string Arg(string name)
+            {
+                int i = Array.IndexOf(args, name);
+                return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
+            }
+
+            string modelPath = Arg("-modelPath"), region = Arg("-region"), displayName = Arg("-displayName");
+            string key = !string.IsNullOrEmpty(modelPath) && !string.IsNullOrEmpty(region)
+                ? RegisterSingleBone(modelPath, region, displayName)
+                : null;
+            bool ok = key != null;
+
+            if (ok)
+            {
+                var sb = new System.Text.StringBuilder();
+                sb.AppendLine($"{LogTag} [RegisterReport] Key={key} | Region={BoneCatalog.FindRegionForStem(key.Substring(key.IndexOf('_') + 1))}");
+
+                GameObject model = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
+                if (model != null)
+                {
+                    int vertexTotal = 0;
+                    foreach (MeshFilter mf in model.GetComponentsInChildren<MeshFilter>(true))
+                        if (mf.sharedMesh != null)
+                        {
+                            vertexTotal += mf.sharedMesh.vertexCount;
+                            sb.AppendLine($"{LogTag} [RegisterReport] Mesh '{mf.name}': vertices={mf.sharedMesh.vertexCount}, triangles={mf.sharedMesh.triangles.Length / 3}");
+                        }
+                    sb.AppendLine($"{LogTag} [RegisterReport] Model vertex total={vertexTotal}");
+
+                    var empties = new List<string>();
+                    foreach (Transform t in model.GetComponentsInChildren<Transform>(true))
+                        if (t != model.transform && t.GetComponent<MeshFilter>() == null && t.GetComponent<MeshRenderer>() == null)
+                            empties.Add(t.name);
+                    sb.AppendLine($"{LogTag} [RegisterReport] Model empties={empties.Count}: {string.Join(", ", empties)}");
+                }
+
+                GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{BoneModelDiscovery.BonePrefabsFolder}/{key}.prefab");
+                BoneAnatomicalLabels labels = prefab != null ? prefab.GetComponent<BoneAnatomicalLabels>() : null;
+                int pinCount = labels != null && labels.landmarks != null ? labels.landmarks.Count : 0;
+                sb.AppendLine($"{LogTag} [RegisterReport] Prefab={(prefab != null ? "yes" : "no")} | landmarks={pinCount}" +
+                              (labels != null && labels.landmarks != null ? ": " + string.Join(", ", labels.landmarks.Select(l => l.labelText)) : ""));
+                Debug.Log(sb.ToString());
+            }
+            else
+            {
+                Debug.LogError($"{LogTag} RegisterSingleBoneFromCommandLine başarısız / failed (modelPath={modelPath}, region={region}).");
+            }
+
+            if (Application.isBatchMode)
+                EditorApplication.Exit(ok ? 0 : 1);
+        }
+
+        /// <summary>
+        /// Read-only diagnostic: for every bone model, logs the imported hierarchy (local position/rotation/scale,
+        /// lossy scale), mesh bounds and the renderer's world size in cm as the FBX imports it. Writes no assets.
+        /// Unity -batchmode -quit -executeMethod AnatomiVR.Editor.AnatomySetupTool.LogBoneModelTransforms
+        /// </summary>
+        public static void LogBoneModelTransforms()
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (BoneModelDiscovery.BoneModel m in BoneModelDiscovery.DiscoverModels())
+            {
+                GameObject asset = AssetDatabase.LoadAssetAtPath<GameObject>(m.ModelPath);
+                if (asset == null) { sb.AppendLine($"[ModelDiag] {m.Key}: model yüklenemedi / not loaded ({m.ModelPath})"); continue; }
+
+                var importer = AssetImporter.GetAtPath(m.ModelPath) as ModelImporter;
+                sb.AppendLine($"[ModelDiag] ===== {m.Key} ({m.ModelPath}) fileScale={(importer != null ? importer.fileScale : -1f):G6} " +
+                              $"globalScale={(importer != null ? importer.globalScale : -1f):G6} useFileScale={importer?.useFileScale}");
+
+                GameObject inst = UnityEngine.Object.Instantiate(asset);
+                try
+                {
+                    foreach (Transform t in inst.GetComponentsInChildren<Transform>(true))
+                    {
+                        var mf = t.GetComponent<MeshFilter>();
+                        if (t != inst.transform && mf == null) continue; // skip pin empties
+                        string meshInfo = "";
+                        if (mf != null && mf.sharedMesh != null)
+                        {
+                            Vector3 b = mf.sharedMesh.bounds.size;
+                            Vector3 w = t.GetComponent<Renderer>() != null ? t.GetComponent<Renderer>().bounds.size * 100f : Vector3.zero;
+                            meshInfo = $" | mesh='{mf.sharedMesh.name}' meshBounds=({b.x:G4}, {b.y:G4}, {b.z:G4}) " +
+                                       $"| worldSizeCm=({w.x:F2}, {w.y:F2}, {w.z:F2})";
+                        }
+                        sb.AppendLine($"[ModelDiag]   '{t.name}'{(t == inst.transform ? " (root)" : "")} localPos={t.localPosition:G4} " +
+                                      $"localRot={t.localEulerAngles:F1} localScale={t.localScale:G6} lossyScale={t.lossyScale:G6}{meshInfo}");
+                    }
+                }
+                finally
+                {
+                    UnityEngine.Object.DestroyImmediate(inst);
+                }
+            }
+            Debug.Log(sb.ToString());
         }
 
         /// <summary>
@@ -1367,6 +1474,11 @@ namespace AnatomiVR.Editor
             bool foundBlenderPins = labels.SyncFromBlenderChildPinsIfPresent(replaceExistingIfFound: true);
 
             var childMeshFilter = tempInstance.GetComponentInChildren<MeshFilter>(true);
+
+            // FBX import ölçeği (Blender export'unda dosya birimi dönüşümü transform'a yazılır, örn. 100 veya 0.1).
+            // Mesh köke taşınırken bu ölçek korunmalı; aksi halde gerçek boyut kaybolur.
+            Vector3 meshImportScale = childMeshFilter != null ? childMeshFilter.transform.lossyScale : Vector3.one;
+
             if (childMeshFilter != null && childMeshFilter.gameObject != tempInstance)
             {
                 Mesh boneMesh = childMeshFilter.sharedMesh;
@@ -1443,20 +1555,20 @@ namespace AnatomiVR.Editor
                 bc.sharedMaterial = bonePhysMat;
             }
 
-            // Yeni taranan FBX modellerinin ham birim ölçeği ne olursa olsun (mm, cm, m),
-            // masada gerçekçi anatomik kemik boyutunda (~25-32 cm) görünmesini garanti altına al:
-            float maxMeshDim = Mathf.Max(localMeshBounds.size.x, localMeshBounds.size.y, localMeshBounds.size.z);
-            Vector3 computedScale = BoneRealisticScale;
-            if (maxMeshDim > 0.0001f)
-            {
-                float defaultWorldLen = maxMeshDim * BoneRealisticScale.x;
-                if (defaultWorldLen < 0.16f || defaultWorldLen > 0.38f)
-                {
-                    float uniformScale = 0.27f / maxMeshDim;
-                    computedScale = new Vector3(uniformScale, uniformScale, uniformScale);
-                }
-            }
+            // FBX modelleri Blender'dan 3B tarama orijinal boyutlarında (metre) export edilir:
+            // kök ölçeği = mesh'in FBX import ölçeği × BoneDisplayScale.
+            Vector3 computedScale = meshImportScale * BoneDisplayScale;
             tempInstance.transform.localScale = computedScale;
+            foreach (Renderer sizeRenderer in tempInstance.GetComponentsInChildren<Renderer>(true))
+            {
+                Vector3 cm = sizeRenderer.bounds.size * 100f;
+                Mesh sizeMesh = sizeRenderer.GetComponent<MeshFilter>()?.sharedMesh;
+                string polyInfo = sizeMesh != null
+                    ? $" | vertices={sizeMesh.vertexCount} | triangles={sizeMesh.triangles.Length / 3}"
+                    : "";
+                Debug.Log($"{LogTag} [BoneSize] {cfg.Key} | renderer='{sizeRenderer.name}' | importScale={meshImportScale:G4} x BoneDisplayScale={BoneDisplayScale} | " +
+                          $"world size cm = {cm.x:F1} x {cm.y:F1} x {cm.z:F1} | max={Mathf.Max(cm.x, cm.y, cm.z):F1} cm{polyInfo}");
+            }
 
             var grab = tempInstance.GetComponent<XRGrabInteractable>();
             if (grab == null) grab = tempInstance.AddComponent<XRGrabInteractable>();
@@ -2232,6 +2344,7 @@ namespace AnatomiVR.Editor
                     {
                         displayName    = bone.DisplayName,
                         addressableKey = addrKey,
+                        groupName      = bone.Group ?? string.Empty,
                         isLocked       = !modelKeys.Contains(addrKey)
                     });
                 }
@@ -2661,6 +2774,66 @@ namespace AnatomiVR.Editor
             {
                 Debug.LogWarning($"{LogTag} {manualHint} ({ex.Message})");
             }
+        }
+
+        /// <summary>
+        /// Removes bones whose model (Assets/Models/Bones/{Key}.fbx|obj) no longer exists: their Addressable
+        /// entry is removed and their prefab is moved to the OS trash (recoverable from the Recycle Bin).
+        /// Runs as part of the full setup, so every APK build (which runs the full setup) prunes them too.
+        /// Does nothing when no bone model is found at all, so a missing/empty folder never wipes every prefab.
+        /// </summary>
+        private static void PruneOrphanBonePrefabs()
+        {
+            var modelKeys = new HashSet<string>(
+                BoneModelDiscovery.DiscoverModels().Select(m => m.Key), StringComparer.OrdinalIgnoreCase);
+            if (modelKeys.Count == 0)
+            {
+                Debug.LogWarning($"{LogTag} {BoneModelDiscovery.BonesFolder} içinde hiç kemik modeli yok; yetim prefab temizliği atlandı / " +
+                                 "no bone models found; orphan prefab cleanup skipped.");
+                return;
+            }
+
+            string prefabDir = Path.Combine(AnatomyVRSettings.ProjectRoot, BoneModelDiscovery.BonePrefabsFolder);
+            if (!Directory.Exists(prefabDir))
+                return;
+
+            AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.GetSettings(false);
+            var removed = new List<string>();
+
+            foreach (string file in Directory.GetFiles(prefabDir, "*.prefab"))
+            {
+                string key = Path.GetFileNameWithoutExtension(file);
+                if (modelKeys.Contains(key))
+                    continue;
+
+                string prefabPath = $"{BoneModelDiscovery.BonePrefabsFolder}/{Path.GetFileName(file)}";
+                string guid = AssetDatabase.AssetPathToGUID(prefabPath);
+                if (settings != null && !string.IsNullOrEmpty(guid) && settings.FindAssetEntry(guid) != null)
+                {
+                    settings.RemoveAssetEntry(guid, false);
+                    Debug.Log($"{LogTag} Addressable girdisi kaldırıldı / entry removed: '{key}' (modeli yok / model missing).");
+                }
+
+                if (AssetDatabase.MoveAssetToTrash(prefabPath))
+                {
+                    removed.Add(key);
+                    Debug.Log($"{LogTag} Modeli bulunamayan kemik prefab'ı çöp kutusuna taşındı / orphan bone prefab moved to trash: {prefabPath}");
+                }
+                else
+                {
+                    Debug.LogWarning($"{LogTag} Prefab çöp kutusuna taşınamadı / could not move to trash: {prefabPath}");
+                }
+            }
+
+            if (settings != null)
+            {
+                settings.SetDirty(AddressableAssetSettings.ModificationEvent.BatchModification, null, true, true);
+                EditorUtility.SetDirty(settings);
+            }
+            AssetDatabase.SaveAssets();
+
+            if (removed.Count > 0)
+                Debug.Log($"{LogTag} Yetim kemik temizliği / orphan bone cleanup: {string.Join(", ", removed)}");
         }
 
         // ───────────────────────── Yardımcılar ──────────────────────────

@@ -6,7 +6,7 @@ namespace AnatomiVR.Data
 {
     /// <summary>
     /// Menü hiyerarşisi için ScriptableObject veri yapısı.
-    /// Inspector'dan düzenlenebilir. Hayvan → Sistem → Bölge → Kemik ağacını tanımlar.
+    /// Inspector'dan düzenlenebilir. Hayvan → Sistem → Bölge → (Alt grup) → Kemik ağacını tanımlar.
     /// 
     /// Oluşturma:
     ///   Project panelinde sağ tık → Create → AnatomiVR → Menu Data
@@ -83,6 +83,10 @@ namespace AnatomiVR.Data
 
         [Tooltip("Addressables key'i (ör: Dog_Humerus). Format: {HayvanKodu}_{KemikAdı}")]
         public string addressableKey = "Dog_Humerus";
+
+        [Tooltip("Bölge içindeki alt grup (ör: 'Vertebrae cervicales'). Boşsa kemik doğrudan bölgede listelenir; " +
+                 "doluysa aynı gruptaki kemikler bölgede tek bir alt menü butonunda toplanır.")]
+        public string groupName = "";
 
         [Tooltip("Bu kemik başlangıçta kilitli mi?")]
         public bool isLocked = false;

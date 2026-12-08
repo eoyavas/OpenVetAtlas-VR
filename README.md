@@ -86,9 +86,11 @@ The development process of this project utilized the **DijiLab** infrastructure,
 | **Left / Right Thumbstick** | Walk in the laboratory (Left) / Turn camera view (Right) |
 
 ### 🛠️ Build & Auto-Versioning
+> **New here?** Follow the step-by-step **[TUTORIAL.md](TUTORIAL.md)** — from installing Unity Hub to running the APK on Meta Quest (including Blender bone preparation).
+
 1. Open the project in **Unity 6 (`6000.0+`)** with Android Build Support installed.
 2. For automatic scene & prefab setup: **`Tools -> Anatomi VR -> Otomatik Sistem Kurulumu`**
-3. For building an auto-versioned Meta Quest APK (`OpenVetAtlas_VR_V2.apk`, `V3`, ... with automatic Addressables compilation and `bundleVersionCode` increment):
+3. For building an auto-versioned Meta Quest APK (`OpenVetAtlasVR_V2.apk`, `V3`, ... with automatic Addressables compilation and `bundleVersionCode` increment):
    **`Tools -> Anatomi VR -> Quest VR APK Oluştur`**
 4. To add a new bone: **`Tools -> Anatomi VR -> Add New Bone`** — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -133,9 +135,11 @@ Bu projenin geliştirme sürecinde, **ADÜ-BAP** tarafından desteklenen ve **Ve
 | **Sol / Sağ Joystick (Thumbstick)** | Laboratuvarda yürüme (Sol) ve bakış açısını döndürme (Sağ) |
 
 ### 🛠️ Kurulum ve Otomatik Versiyonlu APK Derleme
+> **Yeni misiniz?** Unity Hub kurulumundan APK'nın Meta Quest'te çalışmasına kadar (Blender'da kemik hazırlama dahil) adım adım **[TUTORIAL.md](TUTORIAL.md)** rehberini izleyin.
+
 1. Projeyi **Unity 6 (`6000.0+`)** ile açın.
 2. Sahne, prefab ve materyalleri otomatik yapılandırmak için: **`Tools -> Anatomi VR -> Otomatik Sistem Kurulumu`**
-3. Otomatik versiyonlamalı Meta Quest APK üretmek için (`OpenVetAtlas_VR_V2.apk`, `V3`...):
+3. Otomatik versiyonlamalı Meta Quest APK üretmek için (`OpenVetAtlasVR_V2.apk`, `V3`...):
    **`Tools -> Anatomi VR -> Quest VR APK Oluştur`**
 4. Yeni kemik eklemek için: **`Tools -> Anatomi VR -> Add New Bone`** — bkz. [CONTRIBUTING.md](CONTRIBUTING.md).
 

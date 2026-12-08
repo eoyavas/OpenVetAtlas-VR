@@ -18,8 +18,8 @@ This page covers how to build a new auto-versioned APK from Unity and how to ins
 ### What `AutoBuilder` Does Automatically / Otomatik Yapılan İşlemler:
 1. **Scene & Prefab Sync:** Runs `AnatomySetupTool.PrepareSceneAndAddressablesForBuild()` to ensure all bone prefabs, pre-baked collision meshes, pre-baked pin normals, and URP materials are up to date.
 2. **Auto-Increment Versioning:**
-   * Scans the APK output folder for existing `OpenVetAtlas_VR_V*.apk` files. The default is `<project>/Builds` (gitignored); change it per machine under **Preferences -> Anatomi VR -> APK output folder**. / Varsayılan çıktı klasörü `<proje>/Builds`'dir; **Preferences -> Anatomi VR** altından değiştirilebilir.
-   * If `OpenVetAtlas_VR_V1.apk` exists, the new build is automatically named **`OpenVetAtlas_VR_V2.apk`** (then `V3`, `V4`, etc. on subsequent builds).
+   * Scans the APK output folder for existing `OpenVetAtlasVR_V*.apk` files. The default is `<project>/Builds` (gitignored); change it per machine under **Preferences -> Anatomi VR -> APK output folder**. / Varsayılan çıktı klasörü `<proje>/Builds`'dir; **Preferences -> Anatomi VR** altından değiştirilebilir.
+   * If `OpenVetAtlasVR_V1.apk` exists, the new build is automatically named **`OpenVetAtlasVR_V2.apk`** (then `V3`, `V4`, etc. on subsequent builds).
    * Increments `PlayerSettings.Android.bundleVersionCode` by `+1` and synchronizes `PlayerSettings.bundleVersion` with the filename (`"1.0.2"`, `"1.0.3"`, etc.).
 3. **Addressables Clean Build:** Cleans and rebuilds all Addressables bone bundles (`AddressableAssetSettings.BuildPlayerContent()`).
 4. **IL2CPP ARM64 APK Compilation:** Produces the final standalone Meta Quest `.apk`.
@@ -28,16 +28,16 @@ This page covers how to build a new auto-versioned APK from Unity and how to ins
 
 ## 🥽 2. Installing the APK onto Meta Quest / Gözlüğe APK Kurulumu (Sideloading)
 
-You can install `OpenVetAtlas_VR_V2.apk` onto your Meta Quest 3 / 3S / 2 headset using **Meta Quest Developer Hub (MQDH)**, **SideQuest**, or **ADB**:
+You can install `OpenVetAtlasVR_V2.apk` onto your Meta Quest 3 / 3S / 2 headset using **Meta Quest Developer Hub (MQDH)**, **SideQuest**, or **ADB**:
 
 ### Method A: Using SideQuest or Meta Quest Developer Hub (Recommended)
 1. Enable **Developer Mode** on your Meta Quest headset via the Meta Horizon mobile app (*Menu -> Devices -> Headset Settings -> Developer Mode*).
 2. Connect the headset to your PC via a USB-C cable and click **"Allow"** on the USB debugging prompt inside the headset.
-3. Open **SideQuest** (or **Meta Quest Developer Hub**) and drag-and-drop **`OpenVetAtlas_VR_V2.apk`** onto the window.
+3. Open **SideQuest** (or **Meta Quest Developer Hub**) and drag-and-drop **`OpenVetAtlasVR_V2.apk`** onto the window.
 
 ### Method B: Command Line (ADB)
 ```bash
-adb install -r OpenVetAtlas_VR_V2.apk
+adb install -r OpenVetAtlasVR_V2.apk
 ```
 
 ### Launching the App Inside Meta Quest / Gözlük İçinde Uygulamayı Açma

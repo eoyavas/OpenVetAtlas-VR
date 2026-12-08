@@ -18,13 +18,13 @@ namespace AnatomiVR.Editor
     /// </summary>
     public static class AutoBuilder
     {
-        private const string ApkFilePrefix     = "OpenVetAtlas_VR_V";
+        private const string ApkFilePrefix     = "OpenVetAtlasVR_V";
         private const string BuildReqFilePath  = "Temp/TriggerQuestApkBuild.req";
         private const string BuildStatusPath   = "Temp/QuestApkBuildStatus.txt";
         private const string LogTag            = "[AutoBuilder]";
 
         private static readonly Regex VersionApkRegex = new Regex(
-            @"^OpenVetAtlas_VR_V(\d+)\.apk$",
+            @"^OpenVetAtlasVR_V(\d+)\.apk$",
             RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         [InitializeOnLoadMethod]
@@ -111,7 +111,7 @@ namespace AnatomiVR.Editor
         }
 
         /// <summary>
-        /// APK çıktı klasöründeki (Preferences → Anatomi VR; varsayılan &lt;proje&gt;/Builds) mevcut OpenVetAtlas_VR_V*.apk
+        /// APK çıktı klasöründeki (Preferences → Anatomi VR; varsayılan &lt;proje&gt;/Builds) mevcut OpenVetAtlasVR_V*.apk
         /// dosyalarını tarar ve bir sonraki versiyon numarasını döner (örn. V1 varsa 2 döner).
         /// </summary>
         private static int DetermineNextApkVersion(string outputDir)

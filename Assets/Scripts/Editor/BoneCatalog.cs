@@ -45,6 +45,9 @@ namespace AnatomiVR.Editor
 
             [Tooltip("Menu display name (NAV Latin), e.g. 'Atlas' or 'Os penis'.")]
             public string displayName;
+
+            [Tooltip("Optional sub-group inside the region (e.g. 'Vertebrae cervicales'). Empty = listed directly in the region.")]
+            public string groupName;
         }
 
         [Tooltip("Bones added by contributors in addition to the built-in template.")]
@@ -83,13 +86,15 @@ namespace AnatomiVR.Editor
             public readonly string DisplayName;
             public readonly string[] OnlyAnimals;    // null = every animal
             public readonly string[] ExceptAnimals;  // null = none
+            public readonly string Group;            // null/empty = listed directly in the region
 
-            public TemplateBone(string stem, string displayName, string[] onlyAnimals = null, string[] exceptAnimals = null)
+            public TemplateBone(string stem, string displayName, string[] onlyAnimals = null, string[] exceptAnimals = null, string group = null)
             {
                 Stem = stem;
                 DisplayName = displayName;
                 OnlyAnimals = onlyAnimals;
                 ExceptAnimals = exceptAnimals;
+                Group = group;
             }
 
             /// <summary>True when this template slot is shown for the animal (independent of whether a model exists).</summary>
@@ -100,8 +105,10 @@ namespace AnatomiVR.Editor
                 return true;
             }
 
-            public TemplateBone Only(params string[] animalCodes) => new TemplateBone(Stem, DisplayName, animalCodes, ExceptAnimals);
-            public TemplateBone Except(params string[] animalCodes) => new TemplateBone(Stem, DisplayName, OnlyAnimals, animalCodes);
+            public TemplateBone Only(params string[] animalCodes) => new TemplateBone(Stem, DisplayName, animalCodes, ExceptAnimals, Group);
+            public TemplateBone Except(params string[] animalCodes) => new TemplateBone(Stem, DisplayName, OnlyAnimals, animalCodes, Group);
+            /// <summary>Places the bone in a sub-group of its region (e.g. "Vertebrae cervicales").</summary>
+            public TemplateBone In(string group) => new TemplateBone(Stem, DisplayName, OnlyAnimals, ExceptAnimals, group);
         }
 
         public readonly struct TemplateRegion
@@ -117,9 +124,16 @@ namespace AnatomiVR.Editor
         /// Built-in skeletal template. Stems are part of the addressable keys and must not change
         /// for bones that already have prefabs (Dog_Scapula, Dog_Humerus, Dog_Radius, Dog_Ulna,
         /// Dog_Coxae, Dog_Femur, Dog_Tibia, Dog_Atlas). Display names may follow NAV.
-        /// The dog's first vertebra model is the atlas (C1), so the dog shows "Atlas" where the
-        /// other animals keep the "Vertebrae cervicales" placeholder.
+        /// Bones marked .In("…") are shown inside that sub-group of the region, in template order
+        /// (Columna Vertebralis → Vertebrae cervicales → Atlas, Axis, C3–C7).
+        /// The thoracic, lumbar and caudal groups hold one placeholder each until their single
+        /// vertebra models (e.g. T1…, L1…) are added here.
         /// </summary>
+        public const string GroupCervical = "Vertebrae cervicales";
+        public const string GroupThoracic = "Vertebrae thoracicae";
+        public const string GroupLumbar   = "Vertebrae lumbales";
+        public const string GroupCaudal   = "Vertebrae caudales";
+
         public static readonly TemplateRegion[] SkeletalTemplate =
         {
             new TemplateRegion("Ossa Membri Thoracici",
@@ -127,12 +141,17 @@ namespace AnatomiVR.Editor
             new TemplateRegion("Ossa Membri Pelvini",
                 B("Coxae"), B("Femur"), B("Tibia"), B("Fibula"), B("Tarsal"), B("Metatarsal"), B("Pelvini_Phalanx", "Phalanx")),
             new TemplateRegion("Columna Vertebralis",
-                B("Cervical", "Vertebrae cervicales").Except("Dog"),
-                B("Atlas",    "Atlas").Only("Dog"),
-                B("Thoracic", "Vertebrae thoracicae"),
-                B("Lumbal",   "Vertebrae lumbales"),
+                B("Atlas").In(GroupCervical),
+                B("Axis").In(GroupCervical),
+                B("C3").In(GroupCervical),
+                B("C4").In(GroupCervical),
+                B("C5").In(GroupCervical),
+                B("C6").In(GroupCervical),
+                B("C7").In(GroupCervical),
+                B("Thoracic", "Vertebrae thoracicae").In(GroupThoracic),
+                B("Lumbal",   "Vertebrae lumbales").In(GroupLumbar),
                 B("Sacrum",   "Os sacrum"),
-                B("Caudal",   "Vertebrae caudales")),
+                B("Caudal",   "Vertebrae caudales").In(GroupCaudal)),
             new TemplateRegion("Skeleton Thoracis",
                 B("Costae"), B("Sternum")),
             new TemplateRegion("Skeleton Axiale",
@@ -201,7 +220,17 @@ namespace AnatomiVR.Editor
                 }
 
                 string display = string.IsNullOrWhiteSpace(extra.displayName) ? StemToDisplayName(extra.boneStem) : extra.displayName;
-                merged[idx].bones.Add(new TemplateBone(extra.boneStem, display));
+                string group = string.IsNullOrWhiteSpace(extra.groupName) ? null : extra.groupName.Trim();
+                var extraBone = new TemplateBone(extra.boneStem, display, group: group);
+
+                // Keep a grouped extra bone next to the other bones of its group (after the last one).
+                int insertAt = group == null
+                    ? -1
+                    : merged[idx].bones.FindLastIndex(b => string.Equals(b.Group, group, StringComparison.Ordinal));
+                if (insertAt >= 0)
+                    merged[idx].bones.Insert(insertAt + 1, extraBone);
+                else
+                    merged[idx].bones.Add(extraBone);
             }
 
             return merged;
