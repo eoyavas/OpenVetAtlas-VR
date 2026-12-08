@@ -26,10 +26,41 @@ namespace AnatomiVR.Editor
         private static readonly HashSet<string> PendingChangedModels = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static bool _promptScheduled;
 
+        // Bekleyen modeller SessionState'te tutulur: Play moduna geçiş gibi domain reload'lar statik listeyi
+        // ve delayCall'u siler, böylece içe aktarma sonrası diyalog kaybolmaz.
+        // Pending models are kept in SessionState so a domain reload (e.g. entering Play mode right after an
+        // import) does not drop the static list and the scheduled delayCall.
+        private const string PendingSessionKey = "AnatomiVR.PendingChangedBoneModels";
+
         static BlenderAutoSyncPostprocessor()
         {
             EditorApplication.update -= PollDesktopFbxChanges;
             EditorApplication.update += PollDesktopFbxChanges;
+
+            string saved = SessionState.GetString(PendingSessionKey, string.Empty);
+            if (!string.IsNullOrEmpty(saved))
+            {
+                foreach (string p in saved.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    if (File.Exists(p)) // skip models deleted or renamed meanwhile
+                        PendingChangedModels.Add(p);
+                }
+
+                if (PendingChangedModels.Count > 0)
+                {
+                    _promptScheduled = true;
+                    EditorApplication.delayCall += ShowRebuildNotice;
+                }
+                else
+                {
+                    SessionState.EraseString(PendingSessionKey);
+                }
+            }
+        }
+
+        private static void SavePendingModels()
+        {
+            SessionState.SetString(PendingSessionKey, string.Join("\n", PendingChangedModels));
         }
 
         /// <summary>
@@ -73,6 +104,9 @@ namespace AnatomiVR.Editor
                 if (IsBoneModelPath(path) && NeedsPrompt(path))
                     PendingChangedModels.Add(path);
             }
+
+            if (PendingChangedModels.Count > 0)
+                SavePendingModels();
 
             if (PendingChangedModels.Count > 0 && !_promptScheduled)
             {
@@ -122,6 +156,7 @@ namespace AnatomiVR.Editor
 
             List<string> changed = PendingChangedModels.OrderBy(p => p, StringComparer.Ordinal).ToList();
             PendingChangedModels.Clear();
+            SessionState.EraseString(PendingSessionKey);
 
             string list = string.Join("\n", changed.Select(p => "  • " + Path.GetFileName(p)));
             Debug.Log($"{LogTag} Kemik modeli değişti; prefab'lar henüz güncellenmedi. / Bone model changed; prefabs not rebuilt yet:\n{list}\n" +
@@ -134,6 +169,7 @@ namespace AnatomiVR.Editor
             {
                 // Try again once the editor is idle.
                 foreach (string p in changed) PendingChangedModels.Add(p);
+                SavePendingModels();
                 _promptScheduled = true;
                 EditorApplication.delayCall += ShowRebuildNotice;
                 return;
