@@ -4,6 +4,8 @@
 
 **OpenVetAtlas VR (oVa)**, kemik modellerini Unity projesi içindeki **dosya adından** tanır. Her katkıcı, işletim sistemi fark etmeksizin yeni bir kemik ekleyebilir: modeli `Assets/Models/Bones/` klasörüne kopyalayın, **`Tools -> Anatomi VR -> Add New Bone`** penceresini açın, raporu kontrol edin ve **Kaydet (Register)** butonuna basın. C# kodu değiştirmek veya harici bir klasör kullanmak gerekmez.
 
+> **New to Unity or Blender? / Unity veya Blender'da yeni misiniz?** The full step-by-step guide (installation, Blender units, export settings, APK) is [TUTORIAL.md](../TUTORIAL.md); this page is the short reference. / Kurulumdan Blender ayarlarına ve APK'ya kadar adım adım rehber [TUTORIAL.md](../TUTORIAL.md) dosyasındadır; bu sayfa kısa başvuru kaynağıdır.
+
 > **Requirements / Gereksinimler:** Unity `6000.6.12f1` **with the Android Build Support module** (Unity Hub → *Installs* → *Add modules*). / Unity `6000.6.12f1` **ve Android Build Support modülü** kurulu olmalıdır (Unity Hub → *Installs* → *Add modules*).
 >
 > **First open after cloning / Klonladıktan sonra ilk açılış:** After cloning, Unity's first open of the project may switch off four OpenXR features for Android. Open **Edit > Project Settings > XR Plug-in Management > OpenXR**, select the **Android** tab and re-enable: **Meta Quest Support** (*OpenXR Feature Groups* list), and the **Oculus Touch**, **Meta Quest Touch Pro** and **Meta Quest Touch Plus** controller profiles (add any that are missing to the *Enabled Interaction Profiles* list at the top with the **+** button). Later opens do not change them again. Do not commit `Assets/XR/Settings/OpenXR Package Settings.asset` or `ProjectSettings/BuildProfileUtilityOpenXR.asset`. / Klonladıktan sonra Unity projeyi ilk açtığında Android için dört OpenXR özelliğini kapatabilir. **Edit > Project Settings > XR Plug-in Management > OpenXR** altında **Android** sekmesini seçin ve şunları yeniden etkinleştirin: **Meta Quest Support** (*OpenXR Feature Groups* listesi) ile **Oculus Touch**, **Meta Quest Touch Pro** ve **Meta Quest Touch Plus** kontrolcü profilleri (eksik olanları üstteki *Enabled Interaction Profiles* listesine **+** düğmesiyle ekleyin). Sonraki açılışlarda tekrar değişmezler. `Assets/XR/Settings/OpenXR Package Settings.asset` ve `ProjectSettings/BuildProfileUtilityOpenXR.asset` dosyalarını commit etmeyin.
@@ -41,33 +43,40 @@ These bones already have a menu slot (shown locked `[ - ]` until a model exists)
 
 Aşağıdaki kemiklerin menüde yeri hazırdır (model eklenene kadar kilitli `[ - ]` görünür). Bu `{Bone}` adlarını aynen kullanırsanız kemik otomatik olarak ilgili bölgeye yerleşir:
 
-| Region / Bölge | `{Bone}` → menu name / menü adı |
-| :--- | :--- |
-| *Ossa Membri Thoracici* | `Scapula`, `Humerus`, `Radius`, `Ulna`, `Carpal`, `Metacarpal`, `Phalanx` |
-| *Ossa Membri Pelvini* | `Coxae`, `Femur`, `Tibia`, `Fibula`, `Tarsal`, `Metatarsal`, `Pelvini_Phalanx` (→ *Phalanx*) |
-| *Columna Vertebralis* | `Atlas` (dog only / yalnızca köpek, C1), `Cervical` (→ *Vertebrae cervicales*; other animals / diğer türler), `Thoracic` (→ *Vertebrae thoracicae*), `Lumbal` (→ *Vertebrae lumbales*), `Sacrum` (→ *Os sacrum*), `Caudal` (→ *Vertebrae caudales*) |
-| *Skeleton Thoracis* | `Costae`, `Sternum` |
-| *Skeleton Axiale* | `Cranium`, `Mandibula` |
+| Region / Bölge | Group / Grup | `{Bone}` names / adları |
+| :--- | :--- | :--- |
+| *Ossa Membri Thoracici* | — | `Scapula`, `Humerus`, `Radius`, `Ulna`, `Carpal`, `Metacarpal`, `Phalanx` |
+| *Ossa Membri Pelvini* | — | `Coxae`, `Femur`, `Tibia`, `Fibula`, `Tarsal`, `Metatarsal`, `Pelvini_Phalanx` (→ *Phalanx*) |
+| *Columna Vertebralis* | *Vertebrae cervicales* | `Atlas`, `Axis`, `C3`, `C4`, `C5`, `C6`, `C7` |
+| *Columna Vertebralis* | *Vertebrae thoracicae* | `Thoracic` *(placeholder until single vertebrae are defined / tek tek omurlar tanımlanana kadar yer tutucu)* |
+| *Columna Vertebralis* | *Vertebrae lumbales* | `Lumbal` *(placeholder / yer tutucu)* |
+| *Columna Vertebralis* | — | `Sacrum` (→ *Os sacrum*) |
+| *Columna Vertebralis* | *Vertebrae caudales* | `Caudal` *(placeholder / yer tutucu)* |
+| *Skeleton Thoracis* | — | `Costae`, `Sternum` |
+| *Skeleton Axiale* | — | `Cranium`, `Mandibula` |
 
-Any other name (e.g. `Dog_Axis.fbx`, `Dog_OsPenis.fbx`) is also accepted: the **Add New Bone** window asks for its region and NAV menu name once and stores them in `Assets/Data/BoneCatalog.asset`.
+The menu path is **Animal → System → Region → Group → Bone**, e.g. *Canis → Systema Skeletale → Columna Vertebralis → Vertebrae cervicales → Atlas*. The same names apply to every animal (`Horse_Atlas.fbx`, `Cow_C3.fbx`). / Menü yolu **Hayvan → Sistem → Bölge → Grup → Kemik** şeklindedir (ör. *Canis → Systema Skeletale → Columna Vertebralis → Vertebrae cervicales → Atlas*). Aynı adlar tüm hayvanlar için geçerlidir.
 
-Listede olmayan adlar da (ör. `Dog_Axis.fbx`, `Dog_OsPenis.fbx`) kabul edilir: **Add New Bone** penceresi bölgeyi ve NAV menü adını bir kez sorar ve `Assets/Data/BoneCatalog.asset` dosyasına kaydeder.
+Any other name (e.g. `Dog_OsPenis.fbx`) is also accepted: the **Add New Bone** window asks for its region and NAV menu name once and stores them in `Assets/Data/BoneCatalog.asset`.
+
+Listede olmayan adlar da (ör. `Dog_OsPenis.fbx`) kabul edilir: **Add New Bone** penceresi bölgeyi ve NAV menü adını bir kez sorar ve `Assets/Data/BoneCatalog.asset` dosyasına kaydeder.
 
 ---
 
 ## 🎨 2. Preparing the Model in Blender / Modelin Blender'da Hazırlanması
 
-1. **Mesh budget / Poligon bütçesi:** Keep one bone **below ~100,000 vertices** for Meta Quest (use *Decimate* if needed). Above 65,535 vertices the 32-bit index format is required (the window sets it). These limits use the **Unity** vertex count shown in *Add New Bone*: Unity splits vertices at UV and normal seams, so it is usually 1.0–2.3× the count Blender shows (e.g. *Dog_Atlas*: 149,572 in Blender, 341,780 in Unity, 299,160 triangles in both). / Meta Quest için bir kemik **~100.000 vertex altında** tutulmalıdır (gerekirse *Decimate*). 65.535 vertex üzerinde 32-bit index formatı gerekir (pencere bunu ayarlar). Bu sınırlar *Add New Bone* penceresindeki **Unity** vertex sayısına göredir: Unity UV ve normal dikişlerinde köşeleri böler, bu yüzden sayı genellikle Blender'dakinin 1,0–2,3 katıdır (ör. *Dog_Atlas*: Blender'da 149.572, Unity'de 341.780; üçgen sayısı ikisinde de 299.160).
-2. **Anatomical landmarks (pins) / Anatomik noktalar (pinler):** For each landmark add an **Empty** (`Add -> Empty -> Plain Axes`), snap it onto the bone surface and name it with the prefix **`Pin_`** followed by the Latin (NAV) term. Underscores become spaces in the label: / Her anatomik oluşum için bir **Empty** ekleyin, kemik yüzeyine yapıştırın ve **`Pin_`** ön eki + Latince (NAV) terimle adlandırın. Alt çizgiler etikette boşluğa dönüşür:
+1. **Real size / Gerçek boyut:** Export every bone at its **real size in meters** (*Scene Properties → Units*: Metric, Unit Scale `1.0`; apply scale with **Ctrl+A → Scale**). Do not enlarge it: the app shows every bone at **2.5× real size** automatically (`BoneDisplayScale` in `AnatomySetupTool.cs`). See [TUTORIAL §8.1](../TUTORIAL.md). / Her kemiği **metre cinsinden gerçek boyutunda** dışa aktarın (*Scene Properties → Units*: Metric, Unit Scale `1.0`; ölçeği **Ctrl+A → Scale** ile uygulayın). Büyütmeyin: uygulama her kemiği otomatik olarak **gerçek boyutun 2,5 katı** gösterir.
+2. **Mesh budget / Poligon bütçesi:** Keep one bone **below ~100,000 vertices** for Meta Quest (in practice about ≤ 60,000 triangles; use *Decimate* if needed). Above 65,535 vertices the 32-bit index format is required (the window sets it). These limits use the **Unity** vertex count shown in *Add New Bone* and in the `[BoneSize]` Console line: Unity splits vertices at UV and normal seams, so it is usually 1.0–2.3× the count Blender shows. Example: the original *Dog_Atlas* scan had 299,160 triangles (341,780 Unity vertices) and made the app stutter; decimated to ~44,900 triangles it has 74,032 Unity vertices. / Meta Quest için bir kemik **~100.000 vertex altında** tutulmalıdır (pratikte ≤ 60.000 üçgen; gerekirse *Decimate*). 65.535 vertex üzerinde 32-bit index formatı gerekir (pencere bunu ayarlar). Bu sınırlar *Add New Bone* penceresindeki ve Console'daki `[BoneSize]` satırındaki **Unity** vertex sayısına göredir: Unity UV ve normal dikişlerinde köşeleri böler, bu yüzden sayı genellikle Blender'dakinin 1,0–2,3 katıdır. Örnek: orijinal *Dog_Atlas* taraması 299.160 üçgendi (Unity'de 341.780 vertex) ve uygulamayı takıltıyordu; ~44.900 üçgene düşürülünce Unity'de 74.032 vertex oldu.
+3. **Anatomical landmarks (pins) / Anatomik noktalar (pinler):** For each landmark add an **Empty** (`Add -> Empty -> Plain Axes`), snap it onto the bone surface and name it with the prefix **`Pin_`** followed by the Latin (NAV) term. Underscores become spaces in the label: / Her anatomik oluşum için bir **Empty** ekleyin, kemik yüzeyine yapıştırın ve **`Pin_`** ön eki + Latince (NAV) terimle adlandırın. Alt çizgiler etikette boşluğa dönüşür:
    * `Pin_Caput_humeri` → *Caput humeri*
    * `Pin_Tuberculum majus` → *Tuberculum majus*
    * `Pin_Fossa_olecrani` → *Fossa olecrani*
 
-   The `Pin_` prefix is **recommended for new bones**. Empties without the prefix also become pins (childless Empties whose name is not on the importer's skip list such as `Camera`, `Light`, `Root`); the 8 built-in dog bones use unprefixed Empties like `Caput_humeri`, which is why *Add New Bone* lists them as information, not as an error. / **Yeni kemiklerde `Pin_` ön eki önerilir.** Ön eki olmayan Empty'ler de pin olur (alt objesi olmayan ve `Camera`, `Light`, `Root` gibi atlanan adlardan olmayan Empty'ler); hazır 8 köpek kemiği `Caput_humeri` gibi öneksiz Empty'ler kullanır, bu yüzden *Add New Bone* bunları hata değil bilgi olarak listeler.
-3. **Keep the scene clean / Sahneyi temiz tutun:**
+   The `Pin_` prefix is **recommended for new bones**. Empties without the prefix also become pins (childless Empties whose name is not on the importer's skip list such as `Camera`, `Light`, `Root`); some of the existing dog bones use unprefixed Empties like `Caput_humeri`, which is why *Add New Bone* lists them as information, not as an error. Use **English letters only** in pin names (no `ı, ş, ğ, ç, ö, ü`). / **Yeni kemiklerde `Pin_` ön eki önerilir.** Ön eki olmayan Empty'ler de pin olur (alt objesi olmayan ve `Camera`, `Light`, `Root` gibi atlanan adlardan olmayan Empty'ler); pin adlarında **yalnızca İngilizce harf** kullanın (`ı, ş, ğ, ç, ö, ü` olmasın). Mevcut köpek kemiklerinin bir kısmı `Caput_humeri` gibi öneksiz Empty'ler kullanır, bu yüzden *Add New Bone* bunları hata değil bilgi olarak listeler.
+4. **Keep the scene clean / Sahneyi temiz tutun:**
    * Every pin name must be **unique** (Blender's automatic `.001` suffix would end up in the label). / Her pin adı **benzersiz** olmalıdır (Blender'ın eklediği `.001` etikete yansır).
    * Delete cameras, lights and any Empty that is not a landmark before exporting — every unprefixed, childless Empty becomes a pin. *Add New Bone* **warns** about Empties that still have a Blender default name (`Empty`, `Empty.001`, `Cube.002` …). / Dışa aktarmadan önce kamera, ışık ve anatomik nokta olmayan Empty'leri silin — ön eksiz ve alt objesi olmayan her Empty pin olur. *Add New Bone*, Blender varsayılan adını taşıyan Empty'ler (`Empty`, `Empty.001`, `Cube.002` …) için **uyarı** verir.
-4. **Export / Dışa aktarma:** `File -> Export -> FBX`, include *Mesh* and *Empty*, apply transforms, and save directly as `Assets/Models/Bones/{Animal}_{Bone}.fbx`. / *Mesh* ve *Empty* dahil edilerek doğrudan `Assets/Models/Bones/{Animal}_{Bone}.fbx` olarak kaydedin.
+5. **Export / Dışa aktarma:** select the bone and its pins, `File -> Export -> FBX`: *Limit to Selected Objects*, *Object Types* **Empty + Mesh**, *Scale* `1.00`, *Apply Scalings* **All Local**, **-Z Forward / Y Up**, ☑ *Apply Unit*, ☑ *Use Space Transform*, ☐ *Apply Transform*, ☑ *Apply Modifiers*, animation off. Save directly as `Assets/Models/Bones/{Animal}_{Bone}.fbx` (full table: [TUTORIAL §8.6](../TUTORIAL.md)). / Kemiği ve pinlerini seçip yukarıdaki ayarlarla dışa aktarın ve doğrudan `Assets/Models/Bones/{Animal}_{Bone}.fbx` olarak kaydedin.
 
 ---
 
@@ -87,7 +96,7 @@ Click **"Kaydet: Prefab + Menü + Addressables / Register"**. The tool:
 
 **"Kaydet / Register"** butonuna basın. Araç şunları yapar:
 
-1. Builds `Assets/Prefabs/Bones/{Key}.prefab` (realistic scale, convex `MeshCollider`, `Rigidbody`, `XRGrabInteractable`, pre-baked collision mesh and pin normals). / Prefab'ı oluşturur (gerçekçi ölçek, collider, fizik, tutma ve önceden pişirilmiş pin normalleri).
+1. Builds `Assets/Prefabs/Bones/{Key}.prefab` at **2.5× real size** (FBX import scale × `BoneDisplayScale`), with convex `MeshCollider`, `Rigidbody`, `XRGrabInteractable`, pre-baked collision mesh and pin normals. The Console prints a `[BoneSize]` line with the size in cm and the Unity vertex/triangle count. / Prefab'ı **gerçek boyutun 2,5 katı** ölçekte collider, fizik, tutma ve önceden pişirilmiş pin normalleriyle oluşturur; Console'a boyutu (cm) ve vertex/üçgen sayısını gösteren `[BoneSize]` satırı yazar.
 2. Uses `Assets/Materials/Bones/{Key}_Unlit.mat` if it exists, otherwise `Bone_Default_Unlit.mat`. / Varsa kemiğe özel materyali, yoksa varsayılan materyali kullanır.
 3. Regenerates the menu data (`Assets/Data/*_MenuData.asset`, `AnatomyMenu_All.asset`) — the bone is now **unlocked** in the Smart Screen. / Menü verisini yeniden üretir — kemik Akıllı Ekran'da **açılır**.
 4. Adds/updates the Addressable entry `{Key}` in *Default Local Group*. / *Default Local Group* içine `{Key}` Addressable kaydını ekler.
@@ -97,6 +106,8 @@ The open scene is **not** modified. Edit-mode preview buttons in `MainLab` refre
 Açık sahne **değiştirilmez**. `MainLab` içindeki düzenleme modu önizleme butonları bir sonraki **Otomatik Sistem Kurulumu** çalıştırıldığında güncellenir.
 
 **Files to commit / Commit edilecek dosyalar:** the model (+ `.meta`), `Assets/Prefabs/Bones/{Key}.prefab` (+ `.meta`), `Assets/Data/*.asset` (incl. `BoneCatalog.asset` for non-built-in bones) and `Assets/AddressableAssetsData/AssetGroups/Default Local Group.asset`.
+
+> Always commit each file **together with its `.meta`**. The `.meta` holds the GUID that prefabs, the scene and Addressables use to find the bone, plus its import settings; without it every clone gets new GUIDs and opens with missing references. Never delete `.meta` files to "clean up" ([TUTORIAL §9.5](../TUTORIAL.md)). / Her dosyayı **`.meta`'sıyla birlikte** commit edin. `.meta`, prefab'ların, sahnenin ve Addressables'ın kemiği bulduğu GUID'i ve içe aktarma ayarlarını taşır; olmazsa her klonda yeni GUID oluşur ve proje kırık referanslarla açılır. "Temizlik" için `.meta` silmeyin.
 
 ---
 
@@ -118,6 +129,8 @@ To turn these dialogs off, untick the option under *Preferences -> Anatomi VR*. 
 Landmarks: if the new FBX contains `Pin_*` empties they replace the prefab's landmarks; otherwise landmarks saved with the Pin Editor are kept.
 
 Etiketler: yeni FBX `Pin_*` içeriyorsa prefab'daki etiketlerin yerine geçer; içermiyorsa Pin Düzenleyici ile kaydedilen etiketler korunur.
+
+**Removing a bone / Kemiği kaldırma:** delete the `.fbx` (and its `.meta`) from `Assets/Models/Bones/`. The next **Otomatik Sistem Kurulumu** or APK build moves the orphan prefab to the Recycle Bin, removes its Addressable entry and shows the bone locked `[ - ]` in the menu. / `.fbx` dosyasını (ve `.meta`'sını) silin. Bir sonraki **Otomatik Sistem Kurulumu** veya APK derlemesi sahipsiz prefab'ı Geri Dönüşüm Kutusu'na taşır, Addressables kaydını kaldırır ve kemik menüde kilitli `[ - ]` görünür.
 
 ---
 
@@ -164,7 +177,7 @@ Enable it under / Açmak için: **`Unity -> Settings (macOS) / Edit -> Preferenc
 
 | Menu / Menü | Purpose / Amaç |
 | :--- | :--- |
-| `Tools -> Anatomi VR -> Otomatik Sistem Kurulumu` | Full setup: URP, materials, all bone prefabs, menu data, scene (rebuilt and saved), Addressables. / Tam kurulum (sahne yeniden oluşturulur ve kaydedilir). |
+| `Tools -> Anatomi VR -> Otomatik Sistem Kurulumu` | Full setup: URP, materials, removes prefabs whose model was deleted, all bone prefabs, menu data, scene (rebuilt and saved), Addressables. / Tam kurulum: modeli silinmiş prefab'ları kaldırır, sahne yeniden oluşturulur ve kaydedilir. |
 | `Tools -> Anatomi VR -> Add New Bone` | Validate and register one bone (scene untouched). / Tek kemiği doğrula ve kaydet. |
 | `Tools -> Anatomi VR -> Tüm Kemikleri Yeniden Üret (Rebuild All Bones)` | Rebuild every bone prefab, menu data and Addressables (scene untouched). / Tüm kemik prefab'larını, menü verisini ve Addressables'ı yeniden üretir (sahne değişmez). |
 | `Tools -> Anatomi VR -> Anatomik Etiket (Pin) Düzenleyici` | Click-to-place landmark editor. / Yüzeye tıklayarak pin düzenleyici. |
@@ -176,6 +189,7 @@ Enable it under / Açmak için: **`Unity -> Settings (macOS) / Edit -> Preferenc
 | *"name must be '{Animal}_{Bone}'"* / *"invalid animal code"* | Rename the file in the Project window (keeps the `.meta` GUID). / Dosyayı Project penceresinde yeniden adlandırın. |
 | Bone does not appear in the menu / Kemik menüde görünmüyor | Run *Validate Bone Catalog*; a bone without a region must be registered with *Add New Bone*. / Bölgesi olmayan kemik *Add New Bone* ile kaydedilmelidir. |
 | Mesh looks split or broken / Mesh parçalı görünüyor | Section 2 → *Fix import settings* (32-bit index format). |
-| Unexpected pins (e.g. "Empty.001") / Beklenmeyen pinler | Remove extra Empties/cameras/lights in Blender and re-export (section 2.3). |
-| Low FPS on Quest / Quest'te düşük FPS | Decimate the mesh below ~100,000 Unity vertices (section 2.1). / Mesh'i ~100.000 Unity vertex altına indirin (bölüm 2.1). |
+| Unexpected pins (e.g. "Empty.001") / Beklenmeyen pinler | Remove extra Empties/cameras/lights in Blender and re-export (section 2.4). |
+| Bone far too small or huge / Kemik çok küçük veya devasa | Check the `[BoneSize]` line: the size should be 2.5× real size. Otherwise re-export at real size in meters (section 2.1). / `[BoneSize]` satırındaki boyut gerçek boyutun 2,5 katı olmalı; değilse modeli metre cinsinden gerçek boyutta yeniden dışa aktarın (bölüm 2.1). |
+| Low FPS or stutter on spawn / Düşük FPS veya çağırınca takılma | Decimate the mesh below ~100,000 Unity vertices (section 2.2). / Mesh'i ~100.000 Unity vertex altına indirin (bölüm 2.2). |
 | `git status` shows `OpenXR Package Settings.asset` / `BuildProfileUtilityOpenXR.asset` | `git restore` both files; do not commit them. / İki dosyayı `git restore` ile geri alın; commit etmeyin. |
