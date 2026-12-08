@@ -39,13 +39,23 @@ namespace AnatomiVR.Managers
 
         private readonly Queue<SpawnedBoneEntry> _boneQueue = new Queue<SpawnedBoneEntry>();
         private readonly HashSet<string> _loadingKeys = new HashSet<string>();
+        private readonly Dictionary<long, PendingSpawnEntry> _pendingSpawns = new Dictionary<long, PendingSpawnEntry>();
         private int _spawnCounter;
+        private long _nextSpawnId;
+        private int _loadGeneration;
 
         private struct SpawnedBoneEntry
         {
             public GameObject Instance;
             public AsyncOperationHandle<GameObject> Handle;
             public string Key;
+        }
+
+        private struct PendingSpawnEntry
+        {
+            public string Key;
+            public int Generation;
+            public Vector3 Position;
         }
 
         // ─────────────────────────── Unity Lifecycle ─────────────────────
@@ -87,6 +97,8 @@ namespace AnatomiVR.Managers
 
         private void OnDestroy()
         {
+            _loadGeneration++;
+            _loadingKeys.Clear();
             ReleaseAllBones();
 
             if (Instance == this)
@@ -115,8 +127,9 @@ namespace AnatomiVR.Managers
         /// <summary>
         /// UI butonları tarafından çağrılır.
         /// Verilen Addressables key ("Hayvan_Kemik", örn. "Dog_Scapula", "Horse_Scapula")
-        /// masada zaten varsa ikinci kez oluşturmaz. Yoksa yükler ve kuyruk doluysa
-        /// (>= maxBonesOnTable) en eski kemiği FIFO ile siler.
+        /// masada veya yükleniyor durumdaysa ikinci kez oluşturmaz. Yüklenmekte olanlar
+        /// kapasiteye dahildir; kuyruk doluysa en eski kemiği FIFO ile siler. Tüm kapasite
+        /// hâlâ yüklenen kemiklerle doluysa yeni istek başlatılmaz.
         /// </summary>
         public void SpawnBone(string addressableKey)
         {
@@ -134,32 +147,58 @@ namespace AnatomiVR.Managers
                 return;
             }
 
-            EnsureSpawnPoint();
-            _loadingKeys.Add(addressableKey);
-
-            // FIFO: Kuyruk doluysa en eski kemiği sil
-            if (_boneQueue.Count >= maxBonesOnTable)
+            // Yüklenenler de yer ayırır. Yeni işlem başlatmadan önce toplam sınırı koru.
+            if (_boneQueue.Count + _pendingSpawns.Count >= maxBonesOnTable)
             {
+                if (_boneQueue.Count == 0)
+                {
+                    Debug.LogWarning($"[AnatomyManager] Kapasite dolu; '{addressableKey}' isteği başlatılmadı. Bekleyen yüklemeler tamamlanana kadar tekrar deneyin.");
+                    return;
+                }
+
                 DequeuAndRelease();
             }
 
+            EnsureSpawnPoint();
             Quaternion spawnRot = spawnPoint != null ? spawnPoint.rotation : Quaternion.Euler(0f, 90f, 0f);
+            Vector3 spawnPosition = GetNextSpawnPosition();
+            long spawnId = ++_nextSpawnId;
+            int generation = _loadGeneration;
+            _loadingKeys.Add(addressableKey);
+            _pendingSpawns.Add(spawnId, new PendingSpawnEntry
+            {
+                Key = addressableKey,
+                Generation = generation,
+                Position = spawnPosition
+            });
 
-            AsyncOperationHandle<GameObject> handle = Addressables.InstantiateAsync(
-                addressableKey,
-                GetNextSpawnPosition(),
-                spawnRot,
-                parent: null,
-                trackHandle: true
-            );
+            AsyncOperationHandle<GameObject> handle;
+            try
+            {
+                handle = Addressables.InstantiateAsync(
+                    addressableKey,
+                    spawnPosition,
+                    spawnRot,
+                    parent: null,
+                    trackHandle: true
+                );
+            }
+            catch
+            {
+                _pendingSpawns.Remove(spawnId);
+                if (generation == _loadGeneration)
+                    _loadingKeys.Remove(addressableKey);
+                throw;
+            }
 
-            handle.Completed += op => OnBoneLoaded(op, addressableKey);
+            handle.Completed += op => OnBoneLoaded(op, spawnId);
         }
 
         public void ClearAllBones()
         {
-            ReleaseAllBones();
+            _loadGeneration++;
             _loadingKeys.Clear();
+            ReleaseAllBones();
             NotifyBoneCountChanged();
             Debug.Log("[AnatomyManager] Tüm kemikler temizlendi.");
         }
@@ -234,8 +273,22 @@ namespace AnatomiVR.Managers
 
         // ─────────────────────── Addressables Callback ───────────────────
 
-        private void OnBoneLoaded(AsyncOperationHandle<GameObject> handle, string key)
+        private void OnBoneLoaded(AsyncOperationHandle<GameObject> handle, long spawnId)
         {
+            if (!_pendingSpawns.TryGetValue(spawnId, out PendingSpawnEntry pendingSpawn))
+            {
+                ReleaseLoadResult(handle);
+                return;
+            }
+            _pendingSpawns.Remove(spawnId);
+
+            if (pendingSpawn.Generation != _loadGeneration)
+            {
+                ReleaseLoadResult(handle);
+                return;
+            }
+
+            string key = pendingSpawn.Key;
             _loadingKeys.Remove(key);
 
             if (handle.Status != AsyncOperationStatus.Succeeded)
@@ -279,6 +332,21 @@ namespace AnatomiVR.Managers
 
             NotifyBoneCountChanged();
             Debug.Log($"[AnatomyManager] Kemik spawn edildi: {key} | Masadaki toplam: {_boneQueue.Count}/{maxBonesOnTable}");
+        }
+
+        private static void ReleaseLoadResult(AsyncOperationHandle<GameObject> handle)
+        {
+            if (!handle.IsValid())
+                return;
+
+            if (handle.Status == AsyncOperationStatus.Succeeded && handle.Result != null)
+            {
+                Addressables.ReleaseInstance(handle.Result);
+            }
+            else
+            {
+                Addressables.Release(handle);
+            }
         }
 
         private static void ConfigureAntiJitterPhysics(GameObject boneInstance)
@@ -349,14 +417,12 @@ namespace AnatomiVR.Managers
 
         private Vector3 GetNextSpawnPosition()
         {
-            if (spawnPoint == null)
-            {
-                return new Vector3(0f, 1.24f, 0f);
-            }
-
             // 4 yuva arasında mevcut kemiklerden en uzak/boş olan yuvayı seç
             int slots = Mathf.Max(1, maxBonesOnTable);
-            Vector3 rightAxis = spawnPoint.right.sqrMagnitude > 0.01f ? spawnPoint.right : Vector3.forward;
+            Vector3 spawnOrigin = spawnPoint != null ? spawnPoint.position : new Vector3(0f, 1.24f, 0f);
+            Vector3 spawnAxis = spawnPoint != null && spawnPoint.right.sqrMagnitude > 0.01f
+                ? spawnPoint.right
+                : Vector3.forward;
 
             int bestSlot = _spawnCounter % slots;
             float bestMinDist = -1f;
@@ -364,13 +430,22 @@ namespace AnatomiVR.Managers
             for (int s = 0; s < slots; s++)
             {
                 float centered = s - (slots - 1) * 0.5f;
-                Vector3 candidatePos = spawnPoint.position + rightAxis * (centered * spawnOffsetX);
+                Vector3 candidatePos = spawnOrigin + spawnAxis * (centered * spawnOffsetX);
 
                 float minDistToExisting = float.MaxValue;
                 foreach (var entry in _boneQueue)
                 {
                     if (entry.Instance == null) continue;
                     float d = Vector3.Distance(candidatePos, entry.Instance.transform.position);
+                    if (d < minDistToExisting)
+                        minDistToExisting = d;
+                }
+
+                foreach (var pending in _pendingSpawns.Values)
+                {
+                    if (pending.Generation != _loadGeneration) continue;
+
+                    float d = Vector3.Distance(candidatePos, pending.Position);
                     if (d < minDistToExisting)
                         minDistToExisting = d;
                 }
@@ -383,7 +458,7 @@ namespace AnatomiVR.Managers
             }
 
             float finalCentered = bestSlot - (slots - 1) * 0.5f;
-            return spawnPoint.position + rightAxis * (finalCentered * spawnOffsetX);
+            return spawnOrigin + spawnAxis * (finalCentered * spawnOffsetX);
         }
 
         private void OnValidate()
