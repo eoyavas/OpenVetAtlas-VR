@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: 0de28d66d12140e4e9baaa2298eeb357
   m_SerializeEntries:
+  - m_GUID: 02b3222f4d6a91149b5fe8e5f7ccf973
+    m_Address: Dog_Axis
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 091454f5d261a6f4aa0345001cd695d4
     m_Address: Dog_Radius
     m_ReadOnly: 0

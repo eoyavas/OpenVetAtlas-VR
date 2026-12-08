@@ -24,9 +24,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 954858889624447051}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.058520135, y: -0.28501552, z: 0.16567557, w: 0.9422808}
-  m_LocalPosition: {x: -0.5442721, y: 0.04016694, z: -0.084986955}
-  m_LocalScale: {x: 1.0000002, y: 1.0000005, z: 1.0000001}
+  m_LocalRotation: {x: -0.50329924, y: 0.25273103, z: 0.81500524, w: -0.13632083}
+  m_LocalPosition: {x: -0.0000055437813, y: 0.00010592078, z: 0.00053833483}
+  m_LocalScale: {x: 0.0010000003, y: 0.0010000005, z: 0.0010000003}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8472411708084770099}
@@ -63,9 +63,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1218003940984896967}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.019659191, y: -0.08416705, z: -0.025322845, w: 0.99593586}
-  m_LocalPosition: {x: -31.719896, y: 27.896906, z: -17.79081}
-  m_LocalScale: {x: 0.18, y: 0.18, z: 0.18}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalScale: {x: 250, y: 249.99997, z: 249.99997}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3751015031401538561}
@@ -150,41 +150,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnatomiVR.Bones.BoneAnatomicalLabels
   landmarks:
   - labelText: circumferantia  articularis
-    anchorLocalPos: {x: 1.0669463, y: -0.3184033, z: 0.25838447}
-    labelLocalPos: {x: 1.3538013, y: -0.4344067, z: 0.33997732}
-    prebakedOutwardNormal: {x: 0.07560037, y: 0.2864615, z: 0.9551044}
+    anchorLocalPos: {x: -0.000029038172, y: 0.000024581552, z: -0.0011455099}
+    labelLocalPos: {x: 0.31997097, y: 0.000024581552, z: -0.0011455099}
+    prebakedOutwardNormal: {x: -0.88677233, y: -0.45041603, z: -0.10373144}
   - labelText: incusura radialis
-    anchorLocalPos: {x: -0.37274963, y: 0.041054945, z: -0.059628718}
-    labelLocalPos: {x: -0.689178, y: 0.058200594, z: -0.10411623}
-    prebakedOutwardNormal: {x: -0.1818525, y: -0.9645666, z: -0.19115692}
+    anchorLocalPos: {x: -0.00000509243, y: 0.000058687812, z: 0.00037150356}
+    labelLocalPos: {x: 0.3199949, y: 0.000058687812, z: 0.00037150356}
+    prebakedOutwardNormal: {x: 0.4797464, y: 0.8772817, z: 0.014837849}
   - labelText: incusura trochlearis
-    anchorLocalPos: {x: -0.45939153, y: 0.092493124, z: -0.09430267}
-    labelLocalPos: {x: -0.7726333, y: 0.12972663, z: -0.14809144}
-    prebakedOutwardNormal: {x: 0.023964344, y: -0.9932195, z: 0.11375739}
+    anchorLocalPos: {x: 0.0000053727626, y: 0.000030239373, z: 0.00047366097}
+    labelLocalPos: {x: 0.32000536, y: 0.000030239373, z: 0.00047366097}
+    prebakedOutwardNormal: {x: 0.21472035, y: 0.97549015, z: -0.0481049}
   - labelText: olecranon
-    anchorLocalPos: {x: -0.49232608, y: 0.24875008, z: -0.11107658}
-    labelLocalPos: {x: -0.7923677, y: 0.34490648, z: -0.1670136}
-    prebakedOutwardNormal: {x: 0.08264824, y: 0.18325686, z: 0.9795847}
+    anchorLocalPos: {x: -0.000014777807, y: -0.00011015415, z: 0.00054893305}
+    labelLocalPos: {x: 0.3199852, y: -0.00011015415, z: 0.00054893305}
+    prebakedOutwardNormal: {x: -0.98192585, y: -0.1555216, z: -0.10786403}
   - labelText: processus anconeus
-    anchorLocalPos: {x: -0.5442721, y: 0.040166937, z: -0.08498697}
-    labelLocalPos: {x: -0.86081994, y: 0.053327974, z: -0.12997869}
-    prebakedOutwardNormal: {x: -0.7680514, y: -0.5669198, z: 0.29782373}
+    anchorLocalPos: {x: -0.0000055437813, y: 0.0001059208, z: 0.0005383348}
+    labelLocalPos: {x: 0.31999445, y: 0.0001059208, z: 0.0005383348}
+    prebakedOutwardNormal: {x: -0.15831904, y: 0.9605562, z: 0.22861928}
   - labelText: processus coronoideus lateralis
-    anchorLocalPos: {x: -0.35063225, y: 0.026784642, z: -0.13476737}
-    labelLocalPos: {x: -0.659565, y: 0.03694628, z: -0.21757612}
-    prebakedOutwardNormal: {x: -0.28604242, y: -0.9060104, z: -0.31196955}
+    anchorLocalPos: {x: 0.000073795796, y: 0.00005422335, z: 0.00036173858}
+    labelLocalPos: {x: 0.32007378, y: 0.00005422335, z: 0.00036173858}
+    prebakedOutwardNormal: {x: 0.7863736, y: 0.6157599, z: 0.04956081}
   - labelText: processus coronoideus medialis
-    anchorLocalPos: {x: -0.3728682, y: -0.0013644265, z: 0.02233784}
-    labelLocalPos: {x: -0.6928212, y: -0.0053654835, z: 0.01858754}
-    prebakedOutwardNormal: {x: 0.06219029, y: -0.9561105, z: 0.28633064}
+    anchorLocalPos: {x: -0.000075913194, y: 0.000111254936, z: 0.00034431802}
+    labelLocalPos: {x: 0.3199241, y: 0.000111254936, z: 0.00034431802}
+    prebakedOutwardNormal: {x: -0.35870507, y: 0.92502403, z: -0.1251448}
   - labelText: processus styloideus lateralis
-    anchorLocalPos: {x: 1.190898, y: -0.31413397, z: 0.25418973}
-    labelLocalPos: {x: 1.4857234, y: -0.41607183, z: 0.32551056}
-    prebakedOutwardNormal: {x: 0.97280556, y: -0.028950457, z: 0.22980705}
+    anchorLocalPos: {x: -0.000007637944, y: -0.000016408265, z: -0.0012606692}
+    labelLocalPos: {x: 0.31999236, y: -0.000016408265, z: -0.0012606692}
+    prebakedOutwardNormal: {x: -0.3322563, y: -0.50000274, z: -0.7997518}
   - labelText: tuber olecrani
-    anchorLocalPos: {x: -0.59547395, y: 0.34521025, z: -0.18187287}
-    labelLocalPos: {x: -0.88563704, y: 0.45962378, z: -0.2533916}
-    prebakedOutwardNormal: {x: -0.8488016, y: 0.44398612, z: -0.2870752}
+    anchorLocalPos: {x: 0.000019149351, y: -0.00018176711, z: 0.0006855958}
+    labelLocalPos: {x: 0.32001916, y: -0.00018176711, z: 0.0006855958}
+    prebakedOutwardNormal: {x: -0.13411301, y: 0.1827182, z: 0.97397524}
   lineWidth: 0.0022
   pinDotSize: 0.0085
   labelWorldScale: 0.00042
@@ -261,8 +261,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.593912, y: 0.23227146, z: 0.15801689}
-  m_Center: {x: 0.26329535, y: 0.006590888, z: 0.029794574}
+  m_Size: {x: 0.00006271938, y: 0.00010525698, z: 0.0006298607}
+  m_Center: {x: -0.000011075637, y: -0.00005161416, z: -0.00027779004}
 --- !u!114 &4031787802965219875
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -435,9 +435,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1445293503925020210}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.058520135, y: -0.28501552, z: 0.16567557, w: 0.9422808}
-  m_LocalPosition: {x: -0.35063225, y: 0.026784644, z: -0.13476738}
-  m_LocalScale: {x: 1.0000002, y: 1.0000005, z: 1.0000001}
+  m_LocalRotation: {x: -0.50329924, y: 0.25273103, z: 0.81500524, w: -0.13632083}
+  m_LocalPosition: {x: 0.000073795796, y: 0.00005422337, z: 0.00036173864}
+  m_LocalScale: {x: 0.0010000003, y: 0.0010000005, z: 0.0010000003}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8472411708084770099}
@@ -466,9 +466,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4298060379814897127}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.058520135, y: -0.28501552, z: 0.16567557, w: 0.9422808}
-  m_LocalPosition: {x: -0.49232605, y: 0.24875008, z: -0.11107656}
-  m_LocalScale: {x: 1.0000002, y: 1.0000005, z: 1.0000001}
+  m_LocalRotation: {x: -0.50329924, y: 0.25273103, z: 0.81500524, w: -0.13632083}
+  m_LocalPosition: {x: -0.000014777807, y: -0.00011015421, z: 0.00054893317}
+  m_LocalScale: {x: 0.0010000003, y: 0.0010000005, z: 0.0010000003}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8472411708084770099}
@@ -497,9 +497,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5200896655281050994}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.058520135, y: -0.28501552, z: 0.16567557, w: 0.9422808}
-  m_LocalPosition: {x: -0.45939147, y: 0.0924931, z: -0.09430266}
-  m_LocalScale: {x: 1.0000002, y: 1.0000005, z: 1.0000001}
+  m_LocalRotation: {x: -0.50329924, y: 0.25273103, z: 0.81500524, w: -0.13632083}
+  m_LocalPosition: {x: 0.0000053727626, y: 0.00003023939, z: 0.0004736611}
+  m_LocalScale: {x: 0.0010000003, y: 0.0010000005, z: 0.0010000003}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8472411708084770099}
@@ -528,9 +528,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5461160998594672874}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.058520135, y: -0.28501552, z: 0.16567557, w: 0.9422808}
-  m_LocalPosition: {x: 1.190898, y: -0.31413397, z: 0.2541897}
-  m_LocalScale: {x: 1.0000002, y: 1.0000005, z: 1.0000001}
+  m_LocalRotation: {x: -0.50329924, y: 0.25273103, z: 0.81500524, w: -0.13632083}
+  m_LocalPosition: {x: -0.000007637944, y: -0.00001640822, z: -0.0012606696}
+  m_LocalScale: {x: 0.0010000003, y: 0.0010000005, z: 0.0010000003}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8472411708084770099}
@@ -559,9 +559,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5599717172539842155}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.058520135, y: -0.28501552, z: 0.16567557, w: 0.9422808}
-  m_LocalPosition: {x: -0.37286818, y: -0.0013644266, z: 0.022337837}
-  m_LocalScale: {x: 1.0000002, y: 1.0000005, z: 1.0000001}
+  m_LocalRotation: {x: -0.50329924, y: 0.25273103, z: 0.81500524, w: -0.13632083}
+  m_LocalPosition: {x: -0.000075913194, y: 0.00011125494, z: 0.0003443181}
+  m_LocalScale: {x: 0.0010000003, y: 0.0010000005, z: 0.0010000003}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8472411708084770099}
@@ -590,9 +590,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6740558746969592196}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.058520135, y: -0.28501552, z: 0.16567557, w: 0.9422808}
-  m_LocalPosition: {x: -0.595474, y: 0.34521025, z: -0.18187286}
-  m_LocalScale: {x: 1.0000002, y: 1.0000005, z: 1.0000001}
+  m_LocalRotation: {x: -0.50329924, y: 0.25273103, z: 0.81500524, w: -0.13632083}
+  m_LocalPosition: {x: 0.000019149351, y: -0.00018176716, z: 0.0006855959}
+  m_LocalScale: {x: 0.0010000003, y: 0.0010000005, z: 0.0010000003}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8472411708084770099}
@@ -621,9 +621,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8067714524161788478}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.058520135, y: -0.28501552, z: 0.16567557, w: 0.9422808}
-  m_LocalPosition: {x: -0.37274963, y: 0.04105495, z: -0.059628725}
-  m_LocalScale: {x: 1.0000002, y: 1.0000005, z: 1.0000001}
+  m_LocalRotation: {x: -0.50329924, y: 0.25273103, z: 0.81500524, w: -0.13632083}
+  m_LocalPosition: {x: -0.00000509243, y: 0.000058687812, z: 0.00037150364}
+  m_LocalScale: {x: 0.0010000003, y: 0.0010000005, z: 0.0010000003}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8472411708084770099}
@@ -652,9 +652,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8376926568385778881}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.058520135, y: -0.28501552, z: 0.16567557, w: 0.9422808}
-  m_LocalPosition: {x: 1.0669463, y: -0.3184033, z: 0.25838447}
-  m_LocalScale: {x: 1.0000002, y: 1.0000005, z: 1.0000001}
+  m_LocalRotation: {x: -0.50329924, y: 0.25273103, z: 0.81500524, w: -0.13632083}
+  m_LocalPosition: {x: -0.000029038172, y: 0.000024581588, z: -0.00114551}
+  m_LocalScale: {x: 0.0010000003, y: 0.0010000005, z: 0.0010000003}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8472411708084770099}

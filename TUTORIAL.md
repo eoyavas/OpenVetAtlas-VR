@@ -471,6 +471,20 @@ Examples / Örnekler: `Dog_Femur.fbx`, `Dog_Axis.fbx`, `Dog_C3.fbx`, `Horse_Atla
 * **Kaldırma:** `.fbx` dosyasını (ve `.meta`'sını) `Assets/Models/Bones/` içinden silin. Bir sonraki **Otomatik Sistem Kurulumu** veya APK derlemesi prefab'ı Geri Dönüşüm Kutusu'na taşır, Addressables kaydını kaldırır ve kemik menüde kilitli görünür.
 * **Pinleri Blender'sız Unity'de düzenleme:** **`Tools → Anatomi VR → Anatomik Etiket (Pin) Düzenleyici`** (bkz. Wiki 3, bölüm 5).
 
+### 9.5 Share the bone on GitHub / Kemiği GitHub'da paylaşma
+
+**EN** — Always commit each file **together with its `.meta`** file: the `.fbx` and `.fbx.meta`, the `.prefab` and `.prefab.meta`. The `.meta` file holds the bone's ID (GUID), which the prefab, the scene and Addressables use to find it, and its import settings. Without it, Unity gives the file a new ID on every computer, and the project opens with missing references for everyone who downloads it. Never delete `.meta` files to "clean up". Files to commit:
+* `Assets/Models/Bones/{Key}.fbx` + `.meta`
+* `Assets/Prefabs/Bones/{Key}.prefab` + `.meta`
+* `Assets/Data/*.asset` (menus; `BoneCatalog.asset` for bones not in the built-in table)
+* `Assets/AddressableAssetsData/AssetGroups/Default Local Group.asset`
+
+**TR** — Her dosyayı **`.meta` dosyasıyla birlikte** commit edin: `.fbx` ile `.fbx.meta`, `.prefab` ile `.prefab.meta`. `.meta` dosyası kemiğin kimliğini (GUID) ve içe aktarma ayarlarını taşır; prefab, sahne ve Addressables kemiği bu kimlikle bulur. `.meta` olmazsa Unity her bilgisayarda dosyaya yeni bir kimlik verir ve projeyi indiren herkes için kırık referanslarla açılır. "Temizlik" için `.meta` dosyalarını silmeyin. Commit edilecek dosyalar:
+* `Assets/Models/Bones/{Key}.fbx` + `.meta`
+* `Assets/Prefabs/Bones/{Key}.prefab` + `.meta`
+* `Assets/Data/*.asset` (menüler; hazır tabloda olmayan kemikler için `BoneCatalog.asset`)
+* `Assets/AddressableAssetsData/AssetGroups/Default Local Group.asset`
+
 ---
 
 ## 10. Build the Quest APK / Quest APK'sını üretme

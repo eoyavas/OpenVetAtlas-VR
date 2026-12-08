@@ -26,30 +26,37 @@ MonoBehaviour:
         bones:
         - displayName: Scapula
           addressableKey: Dog_Scapula
+          groupName: 
           isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Humerus
           addressableKey: Dog_Humerus
+          groupName: 
           isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Radius
           addressableKey: Dog_Radius
+          groupName: 
           isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Ulna
           addressableKey: Dog_Ulna
+          groupName: 
           isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Carpal
           addressableKey: Dog_Carpal
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Metacarpal
           addressableKey: Dog_Metacarpal
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Phalanx
           addressableKey: Dog_Phalanx
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
       - displayName: Ossa Membri Pelvini
@@ -57,30 +64,37 @@ MonoBehaviour:
         bones:
         - displayName: Coxae
           addressableKey: Dog_Coxae
+          groupName: 
           isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Femur
           addressableKey: Dog_Femur
+          groupName: 
           isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Tibia
           addressableKey: Dog_Tibia
+          groupName: 
           isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Fibula
           addressableKey: Dog_Fibula
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Tarsal
           addressableKey: Dog_Tarsal
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Metatarsal
           addressableKey: Dog_Metatarsal
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Phalanx
           addressableKey: Dog_Pelvini_Phalanx
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
       - displayName: Columna Vertebralis
@@ -88,22 +102,57 @@ MonoBehaviour:
         bones:
         - displayName: Atlas
           addressableKey: Dog_Atlas
+          groupName: Vertebrae cervicales
           isLocked: 0
+          thumbnail: {fileID: 0}
+        - displayName: Axis
+          addressableKey: Dog_Axis
+          groupName: Vertebrae cervicales
+          isLocked: 0
+          thumbnail: {fileID: 0}
+        - displayName: C3
+          addressableKey: Dog_C3
+          groupName: Vertebrae cervicales
+          isLocked: 1
+          thumbnail: {fileID: 0}
+        - displayName: C4
+          addressableKey: Dog_C4
+          groupName: Vertebrae cervicales
+          isLocked: 1
+          thumbnail: {fileID: 0}
+        - displayName: C5
+          addressableKey: Dog_C5
+          groupName: Vertebrae cervicales
+          isLocked: 1
+          thumbnail: {fileID: 0}
+        - displayName: C6
+          addressableKey: Dog_C6
+          groupName: Vertebrae cervicales
+          isLocked: 1
+          thumbnail: {fileID: 0}
+        - displayName: C7
+          addressableKey: Dog_C7
+          groupName: Vertebrae cervicales
+          isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Vertebrae thoracicae
           addressableKey: Dog_Thoracic
+          groupName: Vertebrae thoracicae
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Vertebrae lumbales
           addressableKey: Dog_Lumbal
+          groupName: Vertebrae lumbales
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Os sacrum
           addressableKey: Dog_Sacrum
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Vertebrae caudales
           addressableKey: Dog_Caudal
+          groupName: Vertebrae caudales
           isLocked: 1
           thumbnail: {fileID: 0}
       - displayName: Skeleton Thoracis
@@ -111,10 +160,12 @@ MonoBehaviour:
         bones:
         - displayName: Costae
           addressableKey: Dog_Costae
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Sternum
           addressableKey: Dog_Sternum
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
       - displayName: Skeleton Axiale
@@ -122,10 +173,12 @@ MonoBehaviour:
         bones:
         - displayName: Cranium
           addressableKey: Dog_Cranium
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Mandibula
           addressableKey: Dog_Mandibula
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
     - displayName: Systema Musculare

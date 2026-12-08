@@ -2,10 +2,7 @@ fileFormatVersion: 2
 guid: a7118c42b9d04e159c8371f42e10c201
 ModelImporter:
   serializedVersion: 24600
-  internalIDToNameTable:
-  - first:
-      43: 4300000
-    second: Dog_Coxae
+  internalIDToNameTable: []
   externalObjects: {}
   materials:
     materialImportMode: 2
@@ -50,7 +47,7 @@ ModelImporter:
     importCameras: 1
     importLights: 1
     nodeNameCollisionStrategy: 1
-    fileIdsGeneration: 1
+    fileIdsGeneration: 2
     swapUVChannels: 0
     generateSecondaryUV: 0
     useFileUnits: 1

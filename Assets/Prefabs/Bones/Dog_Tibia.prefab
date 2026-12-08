@@ -1,5 +1,67 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &260315878133584349
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1344861721721025894}
+  m_Layer: 0
+  m_Name: Tuberculum intercondylare med.
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1344861721721025894
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 260315878133584349}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: -0.00003953355, y: 0.000079382626, z: 0.0007662261}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1000000000000000002}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &460621426638421138
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5410153161339541587}
+  m_Layer: 0
+  m_Name: area intercondylaris centralis
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5410153161339541587
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 460621426638421138}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: -0.000007913778, y: 0.000077560435, z: 0.0007630822}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1000000000000000002}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1000000000000000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -32,25 +94,25 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1000000000000000001}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.18, y: 0.18, z: 0.18}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalScale: {x: 250, y: 249.99997, z: 249.99997}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2000000000000000002}
-  - {fileID: 2000000000000000012}
-  - {fileID: 2000000000000000022}
-  - {fileID: 2000000000000000032}
-  - {fileID: 2000000000000000042}
-  - {fileID: 2000000000000000052}
-  - {fileID: 2000000000000000062}
-  - {fileID: 2000000000000000072}
-  - {fileID: 2000000000000000082}
-  - {fileID: 2000000000000000092}
-  - {fileID: 2000000000000000102}
-  - {fileID: 2000000000000000112}
-  - {fileID: 2000000000000000122}
-  - {fileID: 2000000000000000132}
+  - {fileID: 8786950523828159535}
+  - {fileID: 5410153161339541587}
+  - {fileID: 2061541335266609196}
+  - {fileID: 5680399694182775859}
+  - {fileID: 9146185150190439653}
+  - {fileID: 1149002768368376849}
+  - {fileID: 1832639409478281725}
+  - {fileID: 5290873047695275920}
+  - {fileID: 7162442162328571129}
+  - {fileID: 5011165146647984042}
+  - {fileID: 6963583512183889366}
+  - {fileID: 5248349442912162979}
+  - {fileID: 1344861721721025894}
+  - {fileID: 6398480819266383517}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1000000000000000003
@@ -60,7 +122,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1000000000000000001}
-  m_Mesh: {fileID: 4300000, guid: a7118c42b9d04e159c8371f42e10c401, type: 3}
+  m_Mesh: {fileID: -3335348017087713237, guid: a7118c42b9d04e159c8371f42e10c401, type: 3}
 --- !u!23 &1000000000000000004
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -124,61 +186,61 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnatomiVR.Bones.BoneAnatomicalLabels
   landmarks:
   - labelText: area intercondylaris caudalis
-    anchorLocalPos: {x: 0.1103895, y: -0.005158968, z: 0.7421633}
-    labelLocalPos: {x: 0.1552643, y: -0.001485236, z: 1.05898}
-    prebakedOutwardNormal: {x: 0.8343924, y: 0.4493904, z: 0.3191201}
+    anchorLocalPos: {x: -0.000008226503, y: 0.0001102034, z: 0.0007421632}
+    labelLocalPos: {x: 0.31999177, y: 0.0001102034, z: 0.0007421632}
+    prebakedOutwardNormal: {x: -0.51877177, y: 0.85379034, z: 0.043794952}
   - labelText: area intercondylaris centralis
-    anchorLocalPos: {x: 0.07794826, y: -0.001522452, z: 0.7630822}
-    labelLocalPos: {x: 0.1105434, y: 0.003365723, z: 1.08138}
-    prebakedOutwardNormal: {x: -0.05387625, y: 0.2751383, z: 0.9598939}
+    anchorLocalPos: {x: -0.000007913778, y: 0.00007756047, z: 0.00076308206}
+    labelLocalPos: {x: 0.31999207, y: 0.00007756047, z: 0.00076308206}
+    prebakedOutwardNormal: {x: -0.2575946, y: -0.21014842, z: 0.9431239}
   - labelText: area intercondylaris cranialis
-    anchorLocalPos: {x: -0.0595418, y: 0.0017111, z: 0.7462684}
-    labelLocalPos: {x: -0.07581285, y: 0.007878147, z: 1.065795}
-    prebakedOutwardNormal: {x: 0.1609469, y: 0.1786063, z: 0.9706677}
+    anchorLocalPos: {x: 0.0000055006944, y: -0.000059311835, z: 0.00074626826}
+    labelLocalPos: {x: 0.3200055, y: -0.000059311835, z: 0.00074626826}
+    prebakedOutwardNormal: {x: -0.14951938, y: 0.12877746, z: 0.98033684}
   - labelText: Condylus lateralis
-    anchorLocalPos: {x: 0.06975467, y: -0.1075998, z: 0.7512742}
-    labelLocalPos: {x: 0.09972102, y: -0.1404185, z: 1.068173}
-    prebakedOutwardNormal: {x: 0.3225989, y: -0.2223924, z: 0.9200389}
+    anchorLocalPos: {x: 0.00009837605, y: 0.000082253064, z: 0.00075127406}
+    labelLocalPos: {x: 0.32009837, y: 0.000082253064, z: 0.00075127406}
+    prebakedOutwardNormal: {x: 0.075814866, y: 0.1765348, z: 0.9813703}
   - labelText: Condylus medialis
-    anchorLocalPos: {x: 0.0602047, y: 0.09864638, z: 0.7554041}
-    labelLocalPos: {x: 0.08660402, y: 0.1389675, z: 1.071754}
-    prebakedOutwardNormal: {x: 0.3176589, y: -0.09223885, z: 0.943708}
+    anchorLocalPos: {x: -0.00010520227, y: 0.000047835336, z: 0.00075540395}
+    labelLocalPos: {x: 0.3198948, y: 0.000047835336, z: 0.00075540395}
+    prebakedOutwardNormal: {x: 0.036520813, y: 0.2039534, z: 0.97829914}
   - labelText: facies articularis fibularis
-    anchorLocalPos: {x: 0.1122431, y: -0.1329281, z: 0.6528625}
-    labelLocalPos: {x: 0.1622511, y: -0.1793264, z: 0.9655067}
-    prebakedOutwardNormal: {x: -0.1208798, y: -0.02619489, z: -0.9923215}
+    anchorLocalPos: {x: 0.00011838109, y: 0.00012749224, z: 0.0006528623}
+    labelLocalPos: {x: 0.32011837, y: 0.00012749224, z: 0.0006528623}
+    prebakedOutwardNormal: {x: 0.11228551, y: -0.122350685, z: -0.98611474}
   - labelText: incisura fibularis
-    anchorLocalPos: {x: -0.01017951, y: -0.09775689, z: -0.9404879}
-    labelLocalPos: {x: -0.008482617, y: -0.1304826, z: -1.258806}
-    prebakedOutwardNormal: {x: 0.539887, y: -0.841105, z: -0.03262866}
+    anchorLocalPos: {x: 0.00009827064, y: 0.0000017152727, z: -0.00094048784}
+    labelLocalPos: {x: 0.32009825, y: 0.0000017152727, z: -0.00094048784}
+    prebakedOutwardNormal: {x: 0.6667351, y: 0.73781633, z: -0.10531511}
   - labelText: Incisura poplitea
-    anchorLocalPos: {x: 0.1232872, y: -0.0008985074, z: 0.6978239}
-    labelLocalPos: {x: 0.1752383, y: 0.004563216, z: 1.013531}
-    prebakedOutwardNormal: {x: 0.9393272, y: -0.2104498, z: 0.2708785}
+    anchorLocalPos: {x: -0.000014015195, y: 0.00012249134, z: 0.00069782377}
+    labelLocalPos: {x: 0.319986, y: 0.00012249134, z: 0.00069782377}
+    prebakedOutwardNormal: {x: 0.19280872, y: 0.97738725, z: 0.0868276}
   - labelText: Linea m. poplitei
-    anchorLocalPos: {x: 0.0565591, y: -0.008761534, z: 0.407813}
-    labelLocalPos: {x: 0.09775002, y: -0.004922807, z: 0.7251276}
-    prebakedOutwardNormal: {x: 0.9504989, y: -0.3080627, z: 0.04060885}
+    anchorLocalPos: {x: 0.0000018584709, y: 0.000057203506, z: 0.0004078129}
+    labelLocalPos: {x: 0.32000184, y: 0.000057203506, z: 0.0004078129}
+    prebakedOutwardNormal: {x: 0.07798668, y: 0.99693567, z: -0.006117664}
   - labelText: Malleolus medialis
-    anchorLocalPos: {x: -0.01776642, y: 0.08559623, z: -1.061087}
-    labelLocalPos: {x: -0.01891044, y: 0.1204382, z: -1.379182}
-    prebakedOutwardNormal: {x: 0.3540973, y: 0.1237178, z: -0.9269893}
+    anchorLocalPos: {x: -0.00008281988, y: -0.000027985721, z: -0.0010610867}
+    labelLocalPos: {x: 0.31991717, y: -0.000027985721, z: -0.0010610867}
+    prebakedOutwardNormal: {x: 0.039482538, y: 0.49444255, z: -0.86831313}
   - labelText: Sulcus extensorius
-    anchorLocalPos: {x: -0.009536011, y: -0.108087, z: 0.7151753}
-    labelLocalPos: {x: -0.007705955, y: -0.1426062, z: 1.033303}
-    prebakedOutwardNormal: {x: -0.9021931, y: -0.4182917, z: -0.1052601}
+    anchorLocalPos: {x: 0.00010844686, y: 0.0000036030262, z: 0.0007151751}
+    labelLocalPos: {x: 0.32010844, y: 0.0000036030262, z: 0.0007151751}
+    prebakedOutwardNormal: {x: 0.59189916, y: -0.8051877, z: -0.036444835}
   - labelText: Tuberculum intercondylare lat.
-    anchorLocalPos: {x: 0.09096991, y: -0.02759936, z: 0.7764421}
-    labelLocalPos: {x: 0.127567, y: -0.03184161, z: 1.094314}
-    prebakedOutwardNormal: {x: 0.1216786, y: 0.0618051, z: 0.9906435}
+    anchorLocalPos: {x: 0.000016397322, y: 0.000093639566, z: 0.0007764419}
+    labelLocalPos: {x: 0.32001638, y: 0.000093639566, z: 0.0007764419}
+    prebakedOutwardNormal: {x: 0.03699736, y: -0.01749495, z: 0.9991622}
   - labelText: Tuberculum intercondylare med.
-    anchorLocalPos: {x: 0.08358032, y: 0.029645, z: 0.7662261}
-    labelLocalPos: {x: 0.1179832, y: 0.04544568, z: 1.083979}
-    prebakedOutwardNormal: {x: 0.2755436, y: 0.05709279, z: 0.9595916}
+    anchorLocalPos: {x: -0.00003953355, y: 0.00007938258, z: 0.0007662259}
+    labelLocalPos: {x: 0.31996045, y: 0.00007938258, z: 0.0007662259}
+    prebakedOutwardNormal: {x: -0.51817465, y: 0.287093, z: 0.8056505}
   - labelText: Tuberositas tibiae
-    anchorLocalPos: {x: -0.2028686, y: 0.01750308, z: 0.6322768}
-    labelLocalPos: {x: -0.2787243, y: 0.03074128, z: 0.942874}
-    prebakedOutwardNormal: {x: -0.9588112, y: 0.1489307, z: 0.2418693}
+    anchorLocalPos: {x: 0.0000071546306, y: -0.00020349651, z: 0.0006322766}
+    labelLocalPos: {x: 0.32000715, y: -0.00020349651, z: 0.0006322766}
+    prebakedOutwardNormal: {x: 0.051151212, y: -0.9894689, z: 0.1354064}
   lineWidth: 0.0022
   pinDotSize: 0.0085
   labelWorldScale: 0.00042
@@ -235,7 +297,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: a7118c42b9d04e159c8371f42e10c401, type: 3}
+  m_Mesh: {fileID: -3335348017087713237, guid: a7118c42b9d04e159c8371f42e10c401, type: 3}
 --- !u!65 &1000000000000000008
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -255,8 +317,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.1218268, y: 0.1125642, z: 0.5914391}
-  m_Center: {x: -0.01445096, y: -0.01537921, z: -0.1392137}
+  m_Size: {x: 0.00011187667, y: 0.000118628916, z: 0.0005914391}
+  m_Center: {x: 0.00000609993, y: -0.000019175714, z: -0.00013921363}
 --- !u!114 &1000000000000000009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -405,7 +467,7 @@ MonoBehaviour:
   displayNameTR: Tibia
   joystickRotateSpeed: 135
   buttonRotateSpeed: 90
---- !u!1 &2000000000000000001
+--- !u!1 &2000754453475735735
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -413,30 +475,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000002}
+  - component: {fileID: 5680399694182775859}
   m_Layer: 0
-  m_Name: Pin_area intercondylaris caudalis
+  m_Name: Condylus lateralis
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000002
+--- !u!4 &5680399694182775859
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000001}
+  m_GameObject: {fileID: 2000754453475735735}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.1103895, y: -0.005158968, z: 0.7421633}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: 0.000098376055, y: 0.000082253064, z: 0.00075127423}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000011
+--- !u!1 &2005604523102954386
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -444,30 +506,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000012}
+  - component: {fileID: 8786950523828159535}
   m_Layer: 0
-  m_Name: Pin_area intercondylaris centralis
+  m_Name: area intercondylaris caudalis
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000012
+--- !u!4 &8786950523828159535
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000011}
+  m_GameObject: {fileID: 2005604523102954386}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.07794826, y: -0.001522452, z: 0.7630822}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: -0.000008226503, y: 0.000110203386, z: 0.00074216333}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000021
+--- !u!1 &3374643570076749132
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -475,30 +537,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000022}
+  - component: {fileID: 6398480819266383517}
   m_Layer: 0
-  m_Name: Pin_area intercondylaris cranialis
+  m_Name: Tuberositas tibiae
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000022
+--- !u!4 &6398480819266383517
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000021}
+  m_GameObject: {fileID: 3374643570076749132}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0595418, y: 0.0017111, z: 0.7462684}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: 0.0000071546306, y: -0.00020349653, z: 0.00063227676}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000031
+--- !u!1 &4153417694138992352
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -506,30 +568,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000032}
+  - component: {fileID: 9146185150190439653}
   m_Layer: 0
-  m_Name: Pin_Condylus lateralis
+  m_Name: Condylus medialis
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000032
+--- !u!4 &9146185150190439653
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000031}
+  m_GameObject: {fileID: 4153417694138992352}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.06975467, y: -0.1075998, z: 0.7512742}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: -0.00010520227, y: 0.000047835365, z: 0.0007554041}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000041
+--- !u!1 &4187372644714613331
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -537,30 +599,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000042}
+  - component: {fileID: 5011165146647984042}
   m_Layer: 0
-  m_Name: Pin_Condylus medialis
+  m_Name: Malleolus medialis
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000042
+--- !u!4 &5011165146647984042
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000041}
+  m_GameObject: {fileID: 4187372644714613331}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0602047, y: 0.09864638, z: 0.7554041}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: -0.00008281988, y: -0.000027985729, z: -0.0010610869}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000051
+--- !u!1 &5071923614175153777
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -568,30 +630,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000052}
+  - component: {fileID: 5290873047695275920}
   m_Layer: 0
-  m_Name: Pin_facies articularis fibularis
+  m_Name: Incisura poplitea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000052
+--- !u!4 &5290873047695275920
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000051}
+  m_GameObject: {fileID: 5071923614175153777}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.1122431, y: -0.1329281, z: 0.6528625}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: -0.000014015195, y: 0.00012249133, z: 0.0006978239}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000061
+--- !u!1 &5966805958982494207
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -599,30 +661,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000062}
+  - component: {fileID: 6963583512183889366}
   m_Layer: 0
-  m_Name: Pin_incisura fibularis
+  m_Name: Sulcus extensorius
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000062
+--- !u!4 &6963583512183889366
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000061}
+  m_GameObject: {fileID: 5966805958982494207}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.01017951, y: -0.09775689, z: -0.9404879}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: 0.00010844686, y: 0.0000036030285, z: 0.00071517524}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000071
+--- !u!1 &6427662066453607512
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -630,30 +692,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000072}
+  - component: {fileID: 1149002768368376849}
   m_Layer: 0
-  m_Name: Pin_Incisura poplitea
+  m_Name: facies articularis fibularis
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000072
+--- !u!4 &1149002768368376849
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000071}
+  m_GameObject: {fileID: 6427662066453607512}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.1232872, y: -0.0008985074, z: 0.6978239}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: 0.00011838109, y: 0.00012749225, z: 0.0006528625}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000081
+--- !u!1 &6546804753037052299
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -661,30 +723,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000082}
+  - component: {fileID: 1832639409478281725}
   m_Layer: 0
-  m_Name: Pin_Linea m. poplitei
+  m_Name: incisura fibularis
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000082
+--- !u!4 &1832639409478281725
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000081}
+  m_GameObject: {fileID: 6546804753037052299}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0565591, y: -0.008761534, z: 0.407813}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: 0.00009827065, y: 0.0000017152446, z: -0.00094048795}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000091
+--- !u!1 &7476444034114274084
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -692,30 +754,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000092}
+  - component: {fileID: 5248349442912162979}
   m_Layer: 0
-  m_Name: Pin_Malleolus medialis
+  m_Name: Tuberculum intercondylare lat.
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000092
+--- !u!4 &5248349442912162979
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000091}
+  m_GameObject: {fileID: 7476444034114274084}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.01776642, y: 0.08559623, z: -1.061087}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: 0.000016397322, y: 0.00009363958, z: 0.00077644206}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000101
+--- !u!1 &8183115198673730415
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -723,30 +785,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000102}
+  - component: {fileID: 7162442162328571129}
   m_Layer: 0
-  m_Name: Pin_Sulcus extensorius
+  m_Name: Linea m. poplitei
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000102
+--- !u!4 &7162442162328571129
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000101}
+  m_GameObject: {fileID: 8183115198673730415}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.009536011, y: -0.108087, z: 0.7151753}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: 0.0000018584709, y: 0.000057203506, z: 0.000407813}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000111
+--- !u!1 &8610265815904386738
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -754,87 +816,25 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000112}
+  - component: {fileID: 2061541335266609196}
   m_Layer: 0
-  m_Name: Pin_Tuberculum intercondylare lat.
+  m_Name: area intercondylaris cranialis
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000112
+--- !u!4 &2061541335266609196
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000111}
+  m_GameObject: {fileID: 8610265815904386738}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.09096991, y: -0.02759936, z: 0.7764421}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1000000000000000002}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000121
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2000000000000000122}
-  m_Layer: 0
-  m_Name: Pin_Tuberculum intercondylare med.
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2000000000000000122
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000121}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.08358032, y: 0.029645, z: 0.7662261}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1000000000000000002}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000131
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2000000000000000132}
-  m_Layer: 0
-  m_Name: Pin_Tuberositas tibiae
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2000000000000000132
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000131}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.2028686, y: 0.01750308, z: 0.6322768}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.000000054006637, y: -0.000000060984185, z: 0.74863636, w: 0.66298085}
+  m_LocalPosition: {x: 0.0000055006944, y: -0.00005931186, z: 0.0007462684}
+  m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}

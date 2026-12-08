@@ -1,5 +1,98 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &425902972325944130
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1925526445889474041}
+  m_Layer: 0
+  m_Name: Fossa acetabuli
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1925526445889474041
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425902972325944130}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.0002846925, y: 0.00004333213, z: -0.00012296018}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1000000000000000002}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &692212910730051267
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5882975904521862050}
+  m_Layer: 0
+  m_Name: Incirura acetabuli
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5882975904521862050
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692212910730051267}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00034232202, y: 0.00020037768, z: -0.0002043057}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1000000000000000002}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &809121211155346328
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7976345600477347881}
+  m_Layer: 0
+  m_Name: Crista iliaca
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7976345600477347881
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 809121211155346328}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00046581138, y: -0.00059719384, z: 0.00053156004}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1000000000000000002}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1000000000000000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -32,32 +125,32 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1000000000000000001}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.18, y: 0.18, z: 0.18}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalScale: {x: 250, y: 249.99997, z: 249.99997}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2000000000000000002}
-  - {fileID: 2000000000000000012}
-  - {fileID: 2000000000000000022}
-  - {fileID: 2000000000000000032}
-  - {fileID: 2000000000000000042}
-  - {fileID: 2000000000000000052}
-  - {fileID: 2000000000000000062}
-  - {fileID: 2000000000000000072}
-  - {fileID: 2000000000000000082}
-  - {fileID: 2000000000000000092}
-  - {fileID: 2000000000000000102}
-  - {fileID: 2000000000000000112}
-  - {fileID: 2000000000000000122}
-  - {fileID: 2000000000000000132}
-  - {fileID: 2000000000000000142}
-  - {fileID: 2000000000000000152}
-  - {fileID: 2000000000000000162}
-  - {fileID: 2000000000000000172}
-  - {fileID: 2000000000000000182}
-  - {fileID: 2000000000000000192}
-  - {fileID: 2000000000000000202}
+  - {fileID: 3347973905466145134}
+  - {fileID: 5352803200996796232}
+  - {fileID: 7976345600477347881}
+  - {fileID: 6488043436745984193}
+  - {fileID: 392158401610740498}
+  - {fileID: 700221626726904859}
+  - {fileID: 1925526445889474041}
+  - {fileID: 5882975904521862050}
+  - {fileID: 6681031880571425542}
+  - {fileID: 1061782041433934550}
+  - {fileID: 7705164700588130377}
+  - {fileID: 9163604606483088242}
+  - {fileID: 971262408799443341}
+  - {fileID: 3477144064243898798}
+  - {fileID: 5895992544870856326}
+  - {fileID: 3298763880668829629}
+  - {fileID: 2410496027108584625}
+  - {fileID: 2751270106513469509}
+  - {fileID: 5165202398626110559}
+  - {fileID: 5834862633479851714}
+  - {fileID: 1154706457162398203}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1000000000000000003
@@ -67,7 +160,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1000000000000000001}
-  m_Mesh: {fileID: 4300000, guid: a7118c42b9d04e159c8371f42e10c201, type: 3}
+  m_Mesh: {fileID: 1527450147046232132, guid: a7118c42b9d04e159c8371f42e10c201, type: 3}
 --- !u!23 &1000000000000000004
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -131,89 +224,89 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnatomiVR.Bones.BoneAnatomicalLabels
   landmarks:
   - labelText: Acetabulum
-    anchorLocalPos: {x: 0.38458, y: 0.05552575, z: -0.1677811}
-    labelLocalPos: {x: 0.6392038, y: 0.09050983, z: -0.358419}
-    prebakedOutwardNormal: {x: 0.8388519, y: 0.4470302, z: 0.3106308}
+    anchorLocalPos: {x: 0.00038457848, y: 0.00005552575, z: -0.00016778105}
+    labelLocalPos: {x: 0.32038456, y: 0.00005552575, z: -0.00016778105}
+    prebakedOutwardNormal: {x: 0.927353, y: 0.17056453, z: 0.33305272}
   - labelText: Area medialis m. recti femoris
-    anchorLocalPos: {x: 0.4059235, y: -0.1036371, z: -0.03671061}
-    labelLocalPos: {x: 0.6963116, y: -0.1880851, z: -0.1413207}
-    prebakedOutwardNormal: {x: 0.789488, y: -0.1925426, z: 0.5827829}
+    anchorLocalPos: {x: 0.00040592186, y: -0.00010363703, z: -0.000036710604}
+    labelLocalPos: {x: 0.3204059, y: -0.00010363703, z: -0.000036710604}
+    prebakedOutwardNormal: {x: 0.9048914, y: -0.05724141, z: 0.42177597}
   - labelText: Crista iliaca
-    anchorLocalPos: {x: 0.4658132, y: -0.5971938, z: 0.53156}
-    labelLocalPos: {x: 0.6285619, y: -0.8212678, z: 0.6918838}
-    prebakedOutwardNormal: {x: 0.5731564, y: -0.3746204, z: 0.7288013}
+    anchorLocalPos: {x: 0.00046581138, y: -0.0005971937, z: 0.0005315599}
+    labelLocalPos: {x: 0.3204658, y: -0.0005971937, z: 0.0005315599}
+    prebakedOutwardNormal: {x: 0.92996544, y: 0.36758858, z: 0.0065506455}
   - labelText: Eminentia iliopubica
-    anchorLocalPos: {x: 0.1157423, y: 0.0137994, z: -0.3549233}
-    labelLocalPos: {x: 0.1767951, y: 0.01887869, z: -0.6690041}
-    prebakedOutwardNormal: {x: -0.2701429, y: -0.9416182, z: 0.2009432}
+    anchorLocalPos: {x: 0.00011574188, y: 0.000013799407, z: -0.00035492322}
+    labelLocalPos: {x: 0.32011575, y: 0.000013799407, z: -0.00035492322}
+    prebakedOutwardNormal: {x: 0.46983773, y: -0.11175139, z: -0.87565064}
   - labelText: Facies lunata
-    anchorLocalPos: {x: 0.3750992, y: 0.0425619, z: -0.06655486}
-    labelLocalPos: {x: 0.6625517, y: 0.07241642, z: -0.2039585}
-    prebakedOutwardNormal: {x: 0.5169846, y: 0.0454962, z: -0.8547848}
+    anchorLocalPos: {x: 0.00037509768, y: 0.00004256189, z: -0.00006655485}
+    labelLocalPos: {x: 0.32037508, y: 0.00004256189, z: -0.00006655485}
+    prebakedOutwardNormal: {x: 0.5175136, y: -0.16082138, z: -0.8404262}
   - labelText: Foramen obturatum
-    anchorLocalPos: {x: 0.1907345, y: 0.2246176, z: -0.2934422}
-    labelLocalPos: {x: 0.3000162, y: 0.3705683, z: -0.5564173}
-    prebakedOutwardNormal: {x: 0.8351279, y: 0.5233664, z: 0.1692599}
+    anchorLocalPos: {x: 0.00019073373, y: 0.00022461757, z: -0.00029344222}
+    labelLocalPos: {x: 0.32019073, y: 0.00022461757, z: -0.00029344222}
+    prebakedOutwardNormal: {x: 0.8548136, y: 0.5004331, z: 0.1373337}
   - labelText: Fossa acetabuli
-    anchorLocalPos: {x: 0.2846937, y: 0.04333213, z: -0.1229602}
-    labelLocalPos: {x: 0.5252856, y: 0.07781914, z: -0.3311095}
-    prebakedOutwardNormal: {x: 0.9733375, y: 0.07749761, z: -0.2158894}
+    anchorLocalPos: {x: 0.00028469248, y: 0.00004333213, z: -0.00012296015}
+    labelLocalPos: {x: 0.3202847, y: 0.00004333213, z: -0.00012296015}
+    prebakedOutwardNormal: {x: 0.97127664, y: -0.07034598, z: -0.22731708}
   - labelText: Incirura acetabuli
-    anchorLocalPos: {x: 0.3423234, y: 0.2003777, z: -0.2043057}
-    labelLocalPos: {x: 0.552839, y: 0.3300042, z: -0.4074808}
-    prebakedOutwardNormal: {x: -0.3623347, y: 0.2657541, z: -0.8933579}
+    anchorLocalPos: {x: 0.00034232202, y: 0.00020037765, z: -0.00020430566}
+    labelLocalPos: {x: 0.3203423, y: 0.00020037765, z: -0.00020430566}
+    prebakedOutwardNormal: {x: -0.7235987, y: 0.4222253, z: -0.54601353}
   - labelText: Incisura ischiadica major
-    anchorLocalPos: {x: 0.3127884, y: -0.09349275, z: 0.1289889}
-    labelLocalPos: {x: 0.6133968, y: -0.1987554, z: 0.1598823}
-    prebakedOutwardNormal: {x: 0.3862284, y: 0.5737852, z: 0.7222176}
+    anchorLocalPos: {x: 0.00031278713, y: -0.000093492745, z: 0.00012898886}
+    labelLocalPos: {x: 0.32031277, y: -0.000093492745, z: 0.00012898886}
+    prebakedOutwardNormal: {x: 0.3222088, y: 0.5866391, z: 0.74299127}
   - labelText: Incisura ischiadica minor
-    anchorLocalPos: {x: 0.3929041, y: 0.4395768, z: -0.08238994}
-    labelLocalPos: {x: 0.589399, y: 0.6724129, z: -0.1802527}
-    prebakedOutwardNormal: {x: 0.06182779, y: 0.2927233, z: 0.9541962}
+    anchorLocalPos: {x: 0.00039290253, y: 0.0004395767, z: -0.00008238993}
+    labelLocalPos: {x: 0.3203929, y: 0.0004395767, z: -0.00008238993}
+    prebakedOutwardNormal: {x: -0.07813226, y: 0.30796292, z: 0.94818467}
   - labelText: Linea arcuata
-    anchorLocalPos: {x: 0.2849875, y: -0.2751662, z: 0.04321083}
-    labelLocalPos: {x: 0.4986504, y: -0.5087392, z: -0.003606342}
-    prebakedOutwardNormal: {x: -0.7296846, y: -0.3997498, z: -0.5547616}
+    anchorLocalPos: {x: 0.00028498634, y: -0.0002751662, z: 0.000043210814}
+    labelLocalPos: {x: 0.320285, y: -0.0002751662, z: 0.000043210814}
+    prebakedOutwardNormal: {x: -0.6308255, y: -0.37734324, z: -0.6779906}
   - labelText: Margo acetabuli
-    anchorLocalPos: {x: 0.4356791, y: 0.06413563, z: -0.0191142}
-    labelLocalPos: {x: 0.7401538, y: 0.107154, z: -0.1076836}
-    prebakedOutwardNormal: {x: 0.959533, y: 0.2807027, z: -0.02241392}
+    anchorLocalPos: {x: 0.00043567727, y: 0.000064135624, z: -0.000019114199}
+    labelLocalPos: {x: 0.32043567, y: 0.000064135624, z: -0.000019114199}
+    prebakedOutwardNormal: {x: 0.7976921, y: 0.037603013, z: -0.60189134}
   - labelText: Spina ischadica
-    anchorLocalPos: {x: 0.3208092, y: 0.2437468, z: 0.004901132}
-    labelLocalPos: {x: 0.5621359, y: 0.4389089, z: -0.07302938}
-    prebakedOutwardNormal: {x: 0.2145357, y: -0.02366807, z: 0.9764294}
+    anchorLocalPos: {x: 0.00032080789, y: 0.0002437468, z: 0.0000049011223}
+    labelLocalPos: {x: 0.3203208, y: 0.0002437468, z: 0.0000049011223}
+    prebakedOutwardNormal: {x: 0.2261463, y: 0.36733112, z: 0.9021783}
   - labelText: Sulcus obturatorius
-    anchorLocalPos: {x: 0.2913701, y: 0.1440139, z: -0.1889247}
-    labelLocalPos: {x: 0.4951249, y: 0.2501904, z: -0.4116589}
-    prebakedOutwardNormal: {x: -0.9904237, y: 0.1233672, z: -0.06197849}
+    anchorLocalPos: {x: 0.00029136892, y: 0.00014401383, z: -0.00018892463}
+    labelLocalPos: {x: 0.32029137, y: 0.00014401383, z: -0.00018892463}
+    prebakedOutwardNormal: {x: -0.9997778, y: 0.020512722, z: -0.0048535606}
   - labelText: Symphysis pelvina
-    anchorLocalPos: {x: 0.01611627, y: 0.2424919, z: -0.3302313}
-    labelLocalPos: {x: 0.008769754, y: 0.3964674, z: -0.6106552}
-    prebakedOutwardNormal: {x: 0.01030838, y: 0.1506341, z: 0.9885359}
+    anchorLocalPos: {x: 0.0000161162, y: 0.0002424918, z: -0.00033023127}
+    labelLocalPos: {x: 0.32001612, y: 0.0002424918, z: -0.00033023127}
+    prebakedOutwardNormal: {x: 0.3560577, y: 0.1633558, z: 0.9200749}
   - labelText: Tuber coxae
-    anchorLocalPos: {x: 0.4517358, y: -0.6437566, z: 0.2338084}
-    labelLocalPos: {x: 0.6240779, y: -0.9078208, z: 0.2882905}
-    prebakedOutwardNormal: {x: 0.577862, y: -0.02096798, z: -0.8158651}
+    anchorLocalPos: {x: 0.00045173394, y: -0.0006437565, z: 0.00023380846}
+    labelLocalPos: {x: 0.32045174, y: -0.0006437565, z: 0.00023380846}
+    prebakedOutwardNormal: {x: 0.9251146, y: 0.039266378, z: -0.37765208}
   - labelText: Tuber iscihadicum
-    anchorLocalPos: {x: 0.534358, y: 0.5228558, z: -0.1211208}
-    labelLocalPos: {x: 0.7487814, y: 0.7412668, z: -0.2144974}
-    prebakedOutwardNormal: {x: 0.5450326, y: 0.3001657, z: 0.7828411}
+    anchorLocalPos: {x: 0.0005343559, y: 0.0005228558, z: -0.000121120844}
+    labelLocalPos: {x: 0.32053435, y: 0.0005228558, z: -0.000121120844}
+    prebakedOutwardNormal: {x: 0.5247656, y: 0.31729338, z: 0.7899025}
   - labelText: Tuber sacrale
-    anchorLocalPos: {x: 0.3785598, y: -0.4728486, z: 0.601928}
-    labelLocalPos: {x: 0.5229991, y: -0.6699812, z: 0.8085097}
-    prebakedOutwardNormal: {x: -0.08385015, y: -0.1048255, z: 0.9909494}
+    anchorLocalPos: {x: 0.0003785582, y: -0.00047284857, z: 0.00060192787}
+    labelLocalPos: {x: 0.32037854, y: -0.00047284857, z: 0.00060192787}
+    prebakedOutwardNormal: {x: 0.08433088, y: 0.14335002, z: 0.98607254}
   - labelText: Tuberculi m. psoas minor
-    anchorLocalPos: {x: 0.2814163, y: 0.1200596, z: -0.1411048}
-    labelLocalPos: {x: 0.5023308, y: 0.2188578, z: -0.3504745}
-    prebakedOutwardNormal: {x: -0.9906366, y: 0.1299931, z: -0.04172349}
+    anchorLocalPos: {x: 0.00028141512, y: 0.00012005961, z: -0.00014110476}
+    labelLocalPos: {x: 0.32028142, y: 0.00012005961, z: -0.00014110476}
+    prebakedOutwardNormal: {x: -0.9914755, y: 0.051549472, z: 0.119662315}
   - labelText: Tuberculum pubicum dorsale
-    anchorLocalPos: {x: 0.0132859, y: 0.1843933, z: -0.3233671}
-    labelLocalPos: {x: 0.003464113, y: 0.3084123, z: -0.6181939}
-    prebakedOutwardNormal: {x: -0.1467711, y: -0.04047923, z: 0.9883419}
+    anchorLocalPos: {x: 0.0000132858495, y: 0.0001843933, z: -0.00032336704}
+    labelLocalPos: {x: 0.32001328, y: 0.0001843933, z: -0.00032336704}
+    prebakedOutwardNormal: {x: -0.16509286, y: -0.01462113, z: 0.98616964}
   - labelText: Tuberculum pubicum ventrale
-    anchorLocalPos: {x: -0.003490401, y: 0.1538268, z: -0.4060149}
-    labelLocalPos: {x: -0.02221243, y: 0.2432124, z: -0.7127064}
-    prebakedOutwardNormal: {x: -0.6303654, y: 0.004093776, z: -0.7762878}
+    anchorLocalPos: {x: -0.0000034903871, y: 0.00015382674, z: -0.00040601485}
+    labelLocalPos: {x: 0.3199965, y: 0.00015382674, z: -0.00040601485}
+    prebakedOutwardNormal: {x: -0.33066994, y: 0.14443098, z: -0.9326291}
   lineWidth: 0.0022
   pinDotSize: 0.0085
   labelWorldScale: 0.00042
@@ -270,7 +363,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: a7118c42b9d04e159c8371f42e10c201, type: 3}
+  m_Mesh: {fileID: 1527450147046232132, guid: a7118c42b9d04e159c8371f42e10c201, type: 3}
 --- !u!65 &1000000000000000008
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -290,8 +383,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.3445422, y: 0.4442552, z: 0.3239816}
-  m_Center: {x: 0.02737844, y: 0.006447971, z: 0.09965736}
+  m_Size: {x: 0.00034454078, y: 0.00044425516, z: 0.0003239816}
+  m_Center: {x: 0.000023712171, y: -0.0000005006441, z: 0.00010926055}
 --- !u!114 &1000000000000000009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -440,7 +533,7 @@ MonoBehaviour:
   displayNameTR: Coxae
   joystickRotateSpeed: 135
   buttonRotateSpeed: 90
---- !u!1 &2000000000000000001
+--- !u!1 &1174662171306063108
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -448,30 +541,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000002}
+  - component: {fileID: 5895992544870856326}
   m_Layer: 0
-  m_Name: Pin_Acetabulum
+  m_Name: Symphysis pelvina
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000002
+--- !u!4 &5895992544870856326
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000001}
+  m_GameObject: {fileID: 1174662171306063108}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.38458, y: 0.05552575, z: -0.1677811}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.0000161162, y: 0.00024249186, z: -0.00033023133}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000011
+--- !u!1 &1194369779835098844
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -479,30 +572,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000012}
+  - component: {fileID: 2751270106513469509}
   m_Layer: 0
-  m_Name: Pin_Area medialis m. recti femoris
+  m_Name: Tuber sacrale
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000012
+--- !u!4 &2751270106513469509
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000011}
+  m_GameObject: {fileID: 1194369779835098844}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.4059235, y: -0.1036371, z: -0.03671061}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.0003785582, y: -0.00047284862, z: 0.000601928}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000021
+--- !u!1 &1843605694821251657
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -510,30 +603,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000022}
+  - component: {fileID: 3347973905466145134}
   m_Layer: 0
-  m_Name: Pin_Crista iliaca
+  m_Name: Acetabulum
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000022
+--- !u!4 &3347973905466145134
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000021}
+  m_GameObject: {fileID: 1843605694821251657}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.4658132, y: -0.5971938, z: 0.53156}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00038457848, y: 0.000055525754, z: -0.00016778108}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000031
+--- !u!1 &2425354035545368363
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -541,30 +634,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000032}
+  - component: {fileID: 971262408799443341}
   m_Layer: 0
-  m_Name: Pin_Eminentia iliopubica
+  m_Name: Spina ischadica
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000032
+--- !u!4 &971262408799443341
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000031}
+  m_GameObject: {fileID: 2425354035545368363}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.1157423, y: 0.0137994, z: -0.3549233}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00032080789, y: 0.00024374684, z: 0.0000049011314}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000041
+--- !u!1 &2531448289675286159
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -572,30 +665,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000042}
+  - component: {fileID: 6681031880571425542}
   m_Layer: 0
-  m_Name: Pin_Facies lunata
+  m_Name: Incisura ischiadica major
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000042
+--- !u!4 &6681031880571425542
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000041}
+  m_GameObject: {fileID: 2531448289675286159}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.3750992, y: 0.0425619, z: -0.06655486}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00031278713, y: -0.00009349276, z: 0.00012898888}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000051
+--- !u!1 &2998789229224514744
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -603,30 +696,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000052}
+  - component: {fileID: 1061782041433934550}
   m_Layer: 0
-  m_Name: Pin_Foramen obturatum
+  m_Name: Incisura ischiadica minor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000052
+--- !u!4 &1061782041433934550
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000051}
+  m_GameObject: {fileID: 2998789229224514744}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.1907345, y: 0.2246176, z: -0.2934422}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00039290253, y: 0.0004395768, z: -0.00008238995}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000061
+--- !u!1 &3014846675225304509
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -634,30 +727,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000062}
+  - component: {fileID: 3477144064243898798}
   m_Layer: 0
-  m_Name: Pin_Fossa acetabuli
+  m_Name: Sulcus obturatorius
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000062
+--- !u!4 &3477144064243898798
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000061}
+  m_GameObject: {fileID: 3014846675225304509}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.2846937, y: 0.04333213, z: -0.1229602}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00029136892, y: 0.00014401387, z: -0.00018892468}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000071
+--- !u!1 &3545652267823081140
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -665,30 +758,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000072}
+  - component: {fileID: 2410496027108584625}
   m_Layer: 0
-  m_Name: Pin_Incirura acetabuli
+  m_Name: Tuber iscihadicum
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000072
+--- !u!4 &2410496027108584625
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000071}
+  m_GameObject: {fileID: 3545652267823081140}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.3423234, y: 0.2003777, z: -0.2043057}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.0005343559, y: 0.00052285584, z: -0.00012112083}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000081
+--- !u!1 &4371365409287442389
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -696,30 +789,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000082}
+  - component: {fileID: 5834862633479851714}
   m_Layer: 0
-  m_Name: Pin_Incisura ischiadica major
+  m_Name: Tuberculum pubicum dorsale
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000082
+--- !u!4 &5834862633479851714
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000081}
+  m_GameObject: {fileID: 4371365409287442389}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.3127884, y: -0.09349275, z: 0.1289889}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.0000132858495, y: 0.00018439331, z: -0.00032336716}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000091
+--- !u!1 &4677792324932949701
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -727,30 +820,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000092}
+  - component: {fileID: 9163604606483088242}
   m_Layer: 0
-  m_Name: Pin_Incisura ischiadica minor
+  m_Name: Margo acetabuli
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000092
+--- !u!4 &9163604606483088242
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000091}
+  m_GameObject: {fileID: 4677792324932949701}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.3929041, y: 0.4395768, z: -0.08238994}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.0004356773, y: 0.00006413564, z: -0.000019114203}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000101
+--- !u!1 &4695348223349735488
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -758,30 +851,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000102}
+  - component: {fileID: 700221626726904859}
   m_Layer: 0
-  m_Name: Pin_Linea arcuata
+  m_Name: Foramen obturatum
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000102
+--- !u!4 &700221626726904859
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000101}
+  m_GameObject: {fileID: 4695348223349735488}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.2849875, y: -0.2751662, z: 0.04321083}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00019073373, y: 0.0002246176, z: -0.00029344225}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000111
+--- !u!1 &5331378387700768048
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -789,30 +882,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000112}
+  - component: {fileID: 5165202398626110559}
   m_Layer: 0
-  m_Name: Pin_Margo acetabuli
+  m_Name: Tuberculi m. psoas minor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000112
+--- !u!4 &5165202398626110559
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000111}
+  m_GameObject: {fileID: 5331378387700768048}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.4356791, y: 0.06413563, z: -0.0191142}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00028141512, y: 0.00012005963, z: -0.00014110477}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000121
+--- !u!1 &5385250698709270012
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -820,30 +913,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000122}
+  - component: {fileID: 3298763880668829629}
   m_Layer: 0
-  m_Name: Pin_Spina ischadica
+  m_Name: Tuber coxae
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000122
+--- !u!4 &3298763880668829629
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000121}
+  m_GameObject: {fileID: 5385250698709270012}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.3208092, y: 0.2437468, z: 0.004901132}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00045173397, y: -0.00064375665, z: 0.00023380843}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000131
+--- !u!1 &7449695589032541931
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -851,30 +944,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000132}
+  - component: {fileID: 7705164700588130377}
   m_Layer: 0
-  m_Name: Pin_Sulcus obturatorius
+  m_Name: Linea arcuata
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000132
+--- !u!4 &7705164700588130377
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000131}
+  m_GameObject: {fileID: 7449695589032541931}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.2913701, y: 0.1440139, z: -0.1889247}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00028498634, y: -0.00027516624, z: 0.00004321084}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000141
+--- !u!1 &8059445304938196493
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -882,30 +975,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000142}
+  - component: {fileID: 5352803200996796232}
   m_Layer: 0
-  m_Name: Pin_Symphysis pelvina
+  m_Name: Area medialis m. recti femoris
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000142
+--- !u!4 &5352803200996796232
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000141}
+  m_GameObject: {fileID: 8059445304938196493}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.01611627, y: 0.2424919, z: -0.3302313}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00040592186, y: -0.00010363706, z: -0.000036710608}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000151
+--- !u!1 &8207781937838377514
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -913,30 +1006,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000152}
+  - component: {fileID: 392158401610740498}
   m_Layer: 0
-  m_Name: Pin_Tuber coxae
+  m_Name: Facies lunata
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000152
+--- !u!4 &392158401610740498
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000151}
+  m_GameObject: {fileID: 8207781937838377514}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.4517358, y: -0.6437566, z: 0.2338084}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00037509768, y: 0.000042561896, z: -0.000066554865}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000161
+--- !u!1 &8488536702933586746
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -944,30 +1037,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000162}
+  - component: {fileID: 6488043436745984193}
   m_Layer: 0
-  m_Name: Pin_Tuber iscihadicum
+  m_Name: Eminentia iliopubica
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000162
+--- !u!4 &6488043436745984193
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000161}
+  m_GameObject: {fileID: 8488536702933586746}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.534358, y: 0.5228558, z: -0.1211208}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.00011574188, y: 0.000013799403, z: -0.0003549233}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000171
+--- !u!1 &8659866325615039229
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -975,118 +1068,25 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2000000000000000172}
+  - component: {fileID: 1154706457162398203}
   m_Layer: 0
-  m_Name: Pin_Tuber sacrale
+  m_Name: Tuberculum pubicum ventrale
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2000000000000000172
+--- !u!4 &1154706457162398203
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000171}
+  m_GameObject: {fileID: 8659866325615039229}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.3785598, y: -0.4728486, z: 0.601928}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1000000000000000002}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000181
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2000000000000000182}
-  m_Layer: 0
-  m_Name: Pin_Tuberculi m. psoas minor
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2000000000000000182
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000181}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.2814163, y: 0.1200596, z: -0.1411048}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1000000000000000002}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000191
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2000000000000000192}
-  m_Layer: 0
-  m_Name: Pin_Tuberculum pubicum dorsale
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2000000000000000192
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000191}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0132859, y: 0.1843933, z: -0.3233671}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1000000000000000002}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2000000000000000201
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2000000000000000202}
-  m_Layer: 0
-  m_Name: Pin_Tuberculum pubicum ventrale
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2000000000000000202
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2000000000000000201}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.003490401, y: 0.1538268, z: -0.4060149}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.0000034903871, y: 0.00015382675, z: -0.00040601494}
+  m_LocalScale: {x: 0.000999996, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1000000000000000002}

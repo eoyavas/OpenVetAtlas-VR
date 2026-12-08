@@ -26,30 +26,37 @@ MonoBehaviour:
         bones:
         - displayName: Scapula
           addressableKey: Cow_Scapula
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Humerus
           addressableKey: Cow_Humerus
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Radius
           addressableKey: Cow_Radius
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Ulna
           addressableKey: Cow_Ulna
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Carpal
           addressableKey: Cow_Carpal
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Metacarpal
           addressableKey: Cow_Metacarpal
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Phalanx
           addressableKey: Cow_Phalanx
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
       - displayName: Ossa Membri Pelvini
@@ -57,53 +64,95 @@ MonoBehaviour:
         bones:
         - displayName: Coxae
           addressableKey: Cow_Coxae
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Femur
           addressableKey: Cow_Femur
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Tibia
           addressableKey: Cow_Tibia
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Fibula
           addressableKey: Cow_Fibula
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Tarsal
           addressableKey: Cow_Tarsal
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Metatarsal
           addressableKey: Cow_Metatarsal
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Phalanx
           addressableKey: Cow_Pelvini_Phalanx
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
       - displayName: Columna Vertebralis
         isLocked: 1
         bones:
-        - displayName: Vertebrae cervicales
-          addressableKey: Cow_Cervical
+        - displayName: Atlas
+          addressableKey: Cow_Atlas
+          groupName: Vertebrae cervicales
+          isLocked: 1
+          thumbnail: {fileID: 0}
+        - displayName: Axis
+          addressableKey: Cow_Axis
+          groupName: Vertebrae cervicales
+          isLocked: 1
+          thumbnail: {fileID: 0}
+        - displayName: C3
+          addressableKey: Cow_C3
+          groupName: Vertebrae cervicales
+          isLocked: 1
+          thumbnail: {fileID: 0}
+        - displayName: C4
+          addressableKey: Cow_C4
+          groupName: Vertebrae cervicales
+          isLocked: 1
+          thumbnail: {fileID: 0}
+        - displayName: C5
+          addressableKey: Cow_C5
+          groupName: Vertebrae cervicales
+          isLocked: 1
+          thumbnail: {fileID: 0}
+        - displayName: C6
+          addressableKey: Cow_C6
+          groupName: Vertebrae cervicales
+          isLocked: 1
+          thumbnail: {fileID: 0}
+        - displayName: C7
+          addressableKey: Cow_C7
+          groupName: Vertebrae cervicales
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Vertebrae thoracicae
           addressableKey: Cow_Thoracic
+          groupName: Vertebrae thoracicae
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Vertebrae lumbales
           addressableKey: Cow_Lumbal
+          groupName: Vertebrae lumbales
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Os sacrum
           addressableKey: Cow_Sacrum
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Vertebrae caudales
           addressableKey: Cow_Caudal
+          groupName: Vertebrae caudales
           isLocked: 1
           thumbnail: {fileID: 0}
       - displayName: Skeleton Thoracis
@@ -111,10 +160,12 @@ MonoBehaviour:
         bones:
         - displayName: Costae
           addressableKey: Cow_Costae
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Sternum
           addressableKey: Cow_Sternum
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
       - displayName: Skeleton Axiale
@@ -122,10 +173,12 @@ MonoBehaviour:
         bones:
         - displayName: Cranium
           addressableKey: Cow_Cranium
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
         - displayName: Mandibula
           addressableKey: Cow_Mandibula
+          groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
     - displayName: Systema Musculare
