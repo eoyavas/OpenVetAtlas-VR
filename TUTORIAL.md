@@ -332,12 +332,12 @@ Meta Quest bir mobil cihazdır. Çok ağır mesh'ler, kemik çağrıldığında 
 **EN**
 * Target: **below ~100,000 Unity vertices per bone** (in practice about **≤ 60,000 triangles**). Unity's vertex count is usually 1–2.3× the count Blender shows, because it splits vertices at UV and normal seams. *Add New Bone* and the `[BoneSize]` Console line show the Unity numbers.
 * Reduce with **Modifier Properties (wrench) → Add Modifier → Generate → Decimate**, mode **Collapse**, lower **Ratio** until the triangle count in the status bar is in budget, check that the shape still looks right, then **Ctrl+A → Apply** the modifier (or keep *Apply Modifiers* ticked at export).
-* Example: the dog atlas scan has **299,160 triangles** — it should be decimated to roughly `Ratio ≈ 0.15–0.2`.
+* Example: the original dog atlas scan had **299,160 triangles** and made the app stutter when spawned. Decimated to about **44,900 triangles** (`Ratio ≈ 0.15`), it shows **74,032 Unity vertices**, within budget, with the same size and pins.
 
 **TR**
 * Hedef: **kemik başına ~100.000 Unity vertex altı** (pratikte yaklaşık **≤ 60.000 üçgen**). Unity UV ve normal dikişlerinde vertex'leri böldüğü için sayısı genelde Blender'daki sayının 1–2,3 katıdır. Unity sayılarını *Add New Bone* penceresi ve Console'daki `[BoneSize]` satırı gösterir.
 * Azaltmak için **Modifier Properties (anahtar) → Add Modifier → Generate → Decimate**, mod **Collapse**; durum çubuğundaki üçgen sayısı bütçeye girene kadar **Ratio**'yu düşürün, şeklin bozulmadığını kontrol edin, ardından modifier'ı **Ctrl+A → Apply** ile uygulayın (veya export'ta *Apply Modifiers* işaretli kalsın).
-* Örnek: köpek atlas taraması **299.160 üçgen** — yaklaşık `Ratio ≈ 0,15–0,2` ile azaltılmalıdır.
+* Örnek: köpek atlasının orijinal taraması **299.160 üçgendi** ve çağrıldığında uygulamayı takıltıyordu. Yaklaşık **44.900 üçgene** (`Ratio ≈ 0,15`) düşürüldüğünde Unity'de **74.032 vertex** gösteriyor; bütçe içinde, boyut ve pinler aynı.
 
 ### 8.4 Anatomical pins (landmarks) / Anatomik pinler (oluşum noktaları)
 
