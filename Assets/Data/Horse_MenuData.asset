@@ -59,6 +59,11 @@ MonoBehaviour:
           groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
+        - displayName: Costa
+          addressableKey: Horse_Costa
+          groupName: 
+          isLocked: 1
+          thumbnail: {fileID: 0}
       - displayName: Ossa Membri Pelvini
         isLocked: 1
         bones:

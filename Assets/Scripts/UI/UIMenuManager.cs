@@ -98,6 +98,7 @@ namespace AnatomiVR.UI
         private Button _closeMenuButton;
         private Button _openMenuButton;
         private Button _clearTableButton;
+        private BoneScaleBar _boneScaleBar;
         private Button _openTutorialHelpButton;
         private Canvas _rootCanvas;
         private CanvasGroup _rootCanvasGroup;
@@ -366,6 +367,13 @@ namespace AnatomiVR.UI
                 if (child.name == "BoneCountText")
                 {
                     child.gameObject.SetActive(false);
+                    continue;
+                }
+
+                // Kemik ölçeği barı menü kapalıyken de görünür kalır / The bone scale bar stays visible when the menu is closed
+                if (child.name == BoneScaleBar.ObjectName)
+                {
+                    child.gameObject.SetActive(true);
                     continue;
                 }
 
@@ -653,7 +661,13 @@ namespace AnatomiVR.UI
                 _clearTableButton.gameObject.SetActive(_isMainMenuOpen && currentCount > 0);
             }
 
-            // 5. Havada Asılı Kalabilen, Grip Tuşuyla Taşınabilen Bağımsız 3B Rehber Tableti ([TutorialTablet])
+            // 5. Ekranın altında her zaman görünen kemik ölçeği barı (0.5× – 3.0×)
+            // Always-visible bone scale bar under the screen (0.5x - 3.0x)
+            _boneScaleBar = BoneScaleBar.Ensure(_rootCanvas, font);
+            if (_boneScaleBar != null)
+                _boneScaleBar.SetEnglish(_isTutorialEnglish);
+
+            // 6. Havada Asılı Kalabilen, Grip Tuşuyla Taşınabilen Bağımsız 3B Rehber Tableti ([TutorialTablet])
             EnsureTutorialOverlay(font);
         }
 
@@ -1203,6 +1217,9 @@ namespace AnatomiVR.UI
                     clearTmp.text = _isTutorialEnglish ? "[ X ]   CLEAR TABLE" : "[ X ]   MASAYI TEMİZLE";
                 }
             }
+
+            if (_boneScaleBar != null)
+                _boneScaleBar.SetEnglish(_isTutorialEnglish);
 
             if (_tutorialOverlayGO == null || TutorialPages.Length == 0)
                 return;

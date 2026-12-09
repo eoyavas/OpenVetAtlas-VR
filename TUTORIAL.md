@@ -290,6 +290,9 @@ Console ayrıca her kemik için cm cinsinden boyutu ve vertex/üçgen sayısın�
 | **[G]** | Zero-G mid-air suspension / Havada sabitle |
 | **[X]** or **[L]** | Show / hide anatomical pins / Pinleri göster-gizle |
 | **Left-click** on a pin | Open / close its Latin label / Latince etiketi aç-kapat |
+| **[B]** | Colored bone regions on / off (VR: hold X / A) / Renkli kemik bölgelerini aç-kapat (VR'da X / A basılı tut) |
+| **Mouse over** a colored region | Shows the region name (e.g. *Os frontale*) / Bölgenin adını gösterir |
+| **Scale bar** under the screen (0.5× … 3.0×) | Resizes every bone on the table; 1.0× = real size, 2.5× = default. Pins shrink and grow with the bone / Ekranın altındaki ölçek barı tüm kemikleri boyutlandırır; 1.0× = gerçek boyut, 2.5× = varsayılan. Pinler kemikle birlikte küçülüp büyür |
 
 Press **▶ Play** again to stop. / Durdurmak için tekrar **▶ Play**'e basın.
 
@@ -412,6 +415,44 @@ Examples / Örnekler: `Dog_Femur.fbx`, `Dog_Axis.fbx`, `Dog_C3.fbx`, `Horse_Atla
 **EN** — Save the file directly into the project as `Assets\Models\Bones\{Animal}_{Bone}.fbx` (e.g. `C:\Projects\OpenVetAtlas-VR\Assets\Models\Bones\Dog_Axis.fbx`). Tip: save these settings as an **Operator Preset** (the **+** next to *Operator Presets* at the top of the export window) so every bone is exported the same way.
 
 **TR** — Dosyayı doğrudan projeye `Assets\Models\Bones\{Animal}_{Bone}.fbx` olarak kaydedin (ör. `C:\Projects\OpenVetAtlas-VR\Assets\Models\Bones\Dog_Axis.fbx`). İpucu: bu ayarları bir **Operator Preset** olarak kaydedin (export penceresinin üstündeki *Operator Presets* yanındaki **+**), böylece her kemik aynı şekilde dışa aktarılır.
+
+### 8.7 Colored bone regions (optional) / Renkli kemik bölgeleri (isteğe bağlı)
+
+Use this when one model contains several bones or parts, e.g. the skull (*Os frontale*, *Os parietale* …). **Pins** stay for anatomical features (foramina, processes …); **regions** are painted with materials and need no pins.
+
+Tek modelde birden fazla kemik veya kısım varsa kullanın, ör. kafatası (*Os frontale*, *Os parietale* …). **Pinler** anatomik oluşumlar (foramen, processus …) için kalır; **bölgeler** materyalle boyanır ve pin gerektirmez.
+
+**EN**
+1. Select the mesh → **Material Properties** (red sphere icon) → add one material slot per region with **+**.
+2. In **Edit Mode** (Tab) select the faces of a region, choose its slot and click **Assign**. Set the slot's **Base Color**.
+3. Name the materials:
+
+| Material name | In the app |
+| :--- | :--- |
+| `Bone` (or no material) | Ivory like every other bone, no label |
+| `os_frontale` | Its Blender color; pointing at it shows *Os frontale* (underscore → space, first letter capital) |
+| `bosluk` / `cavitas` | Black (cavities, openings), no label |
+| `_anything` (leading underscore) | Its Blender color, no label |
+
+4. Use English letters only and correct NAV spelling — the material name **is** the label.
+5. Export as in 8.6. During setup the Console prints one `[BoneRegions] Dog_X` line listing every slot and its label.
+
+**TR**
+1. Mesh'i seçin → **Material Properties** (kırmızı küre simgesi) → **+** ile her bölge için bir materyal yuvası ekleyin.
+2. **Edit Mode**'da (Tab) bölgenin yüzeylerini seçin, yuvasını seçip **Assign**'a tıklayın. Yuvanın **Base Color**'ını ayarlayın.
+3. Materyalleri adlandırın:
+
+| Materyal adı | Uygulamada |
+| :--- | :--- |
+| `Bone` (veya materyal yok) | Diğer kemikler gibi fildişi, etiket yok |
+| `os_frontale` | Blender rengi; üzerine gelince *Os frontale* yazar (alt çizgi → boşluk, ilk harf büyük) |
+| `bosluk` / `cavitas` | Siyah (boşluklar, açıklıklar), etiket yok |
+| `_herhangi` (alt çizgiyle başlayan) | Blender rengi, etiket yok |
+
+4. Yalnızca İngilizce harf ve doğru NAV yazımı kullanın — materyal adı **etiketin kendisidir**.
+5. 8.6'daki gibi dışa aktarın. Kurulumda Console her yuvayı ve etiketini listeleyen bir `[BoneRegions] Dog_X` satırı yazar.
+
+In the app, **[B]** (VR: **hold X / A**) turns the region colors off and on; a short **X / A** press still toggles the pins. / Uygulamada **[B]** (VR'da **X / A basılı tut**) bölge renklerini kapatıp açar; kısa **X / A** basışı pinleri açıp kapatmaya devam eder.
 
 ---
 

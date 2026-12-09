@@ -59,6 +59,11 @@ MonoBehaviour:
           groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
+        - displayName: Costa
+          addressableKey: Dog_Costa
+          groupName: 
+          isLocked: 0
+          thumbnail: {fileID: 0}
       - displayName: Ossa Membri Pelvini
         isLocked: 0
         bones:
@@ -169,12 +174,12 @@ MonoBehaviour:
           isLocked: 1
           thumbnail: {fileID: 0}
       - displayName: Skeleton Axiale
-        isLocked: 1
+        isLocked: 0
         bones:
         - displayName: Cranium
           addressableKey: Dog_Cranium
           groupName: 
-          isLocked: 1
+          isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Mandibula
           addressableKey: Dog_Mandibula

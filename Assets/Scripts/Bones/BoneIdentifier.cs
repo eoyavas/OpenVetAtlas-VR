@@ -1,10 +1,11 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using AnatomiVR.Managers;
 
 namespace AnatomiVR.Bones
 {
@@ -119,6 +120,8 @@ namespace AnatomiVR.Bones
         private XRGrabInteractable _grab;
         private Collider[] _colliders;
         private Vector3 _localMeshCenter = Vector3.zero;
+        private Vector3 _standardLocalScale = Vector3.one;
+        private Transform _meshTransform;
         private bool _wasAboveDissectionTable = true;
 
         // Havada asılı kalma (Float) durumu
@@ -138,11 +141,19 @@ namespace AnatomiVR.Bones
         {
             _rb = GetComponent<Rigidbody>();
             _grab = GetComponent<XRGrabInteractable>();
+
+            // Prefab ölçeği = standart (gerçek boyutun 2.5 katı); kullanıcı ölçeği buna göre uygulanır.
+            // The prefab scale is the standard (2.5x real size); the user's bone scale is applied relative to it.
+            _standardLocalScale = transform.localScale;
+            if (Application.isPlaying)
+                transform.localScale = _standardLocalScale * BoneScaleManager.RelativeToStandard;
+
             RefreshOwnColliders();
 
             MeshFilter mf = GetComponentInChildren<MeshFilter>(true);
             if (mf != null && mf.sharedMesh != null)
             {
+                _meshTransform = mf.transform;
                 _localMeshCenter = mf.sharedMesh.bounds.center;
 
                 // Kemiğin çukur (fossa) bölgelerinin BoxCollider tarafından havada kapatılmasını önle:
@@ -168,17 +179,85 @@ namespace AnatomiVR.Bones
                 _grab.selectEntered.AddListener(OnGrabbedInVR);
                 _grab.selectExited.AddListener(OnReleasedInVR);
             }
+
+            BoneScaleManager.ScaleChanged -= OnBoneScaleChanged;
+            BoneScaleManager.ScaleChanged += OnBoneScaleChanged;
         }
 
         private void OnDisable()
         {
             ActiveBones.Remove(this);
+            BoneScaleManager.ScaleChanged -= OnBoneScaleChanged;
 
             if (_grab != null)
             {
                 _grab.selectEntered.RemoveListener(OnGrabbedInVR);
                 _grab.selectExited.RemoveListener(OnReleasedInVR);
             }
+        }
+
+        private void OnBoneScaleChanged(float newScale)
+        {
+            ApplyDisplayScale();
+        }
+
+        private Vector3 GetScaleAnchorCenter()
+        {
+            return _meshTransform != null
+                ? _meshTransform.TransformPoint(_localMeshCenter)
+                : transform.position;
+        }
+
+        /// <summary>
+        /// Kullanıcının seçtiği kemik ölçeğini uygular. Kemik kendi merkezi etrafında büyür/küçülür;
+        /// masada duran kemik büyürken masanın içine girmesin diye alt yüzeyi aynı yükseklikte tutulur.
+        /// Pin kürecikleri ve çizgileri kemikle orantılı, etiket kartları okunur boyutta kalır.
+        ///
+        /// Applies the user's bone scale around the bone's own center; a resting bone that grows keeps its
+        /// bottom at the same height so it does not sink into the table. Pin dots and lines scale with the
+        /// bone, label cards stay readable.
+        /// </summary>
+        private void ApplyDisplayScale()
+        {
+            Vector3 target = _standardLocalScale * BoneScaleManager.RelativeToStandard;
+            if ((transform.localScale - target).sqrMagnitude > 1e-12f)
+            {
+                bool reposition = !IsHeldInVR;
+                Vector3 centerBefore = GetScaleAnchorCenter();
+                float bottomBefore = CalculateWorldBounds(centerBefore).min.y;
+
+                transform.localScale = target;
+                Physics.SyncTransforms();
+
+                if (reposition)
+                {
+                    Vector3 pos = transform.position + (centerBefore - GetScaleAnchorCenter());
+                    if (!_isFloating)
+                    {
+                        transform.position = pos;
+                        Physics.SyncTransforms();
+                        float bottomAfter = CalculateWorldBounds(GetScaleAnchorCenter()).min.y;
+                        if (bottomAfter < bottomBefore)
+                            pos.y += bottomBefore - bottomAfter;
+                    }
+                    else
+                    {
+                        _floatingPosition = pos;
+                    }
+
+                    transform.position = pos;
+                    if (_rb != null)
+                    {
+                        _rb.position = pos;
+                        _rb.WakeUp();
+                    }
+                    Physics.SyncTransforms();
+                }
+            }
+
+            var labels = GetComponent<BoneAnatomicalLabels>();
+            if (labels != null)
+                labels.RefreshScaleDependentVisuals();
         }
 
         private void RefreshOwnColliders()

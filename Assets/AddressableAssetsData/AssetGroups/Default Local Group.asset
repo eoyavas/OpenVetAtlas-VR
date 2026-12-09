@@ -35,6 +35,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74d2dc1a2af5aed4dbcb852346b804e7
+    m_Address: Dog_Costa
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 83bc8adee5c90b441a2cc960d6ae8c48
+    m_Address: Dog_Cranium
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a3bdd7aa13929604d8c967042578e187
     m_Address: Dog_Humerus
     m_ReadOnly: 0

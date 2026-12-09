@@ -82,7 +82,7 @@ namespace AnatomiVR.Editor
 
         // Kemik prefab ölçeği (standart): FBX'ler Blender'dan gerçek boyutta (metre) export edilir,
         // uygulamada çalışma kolaylığı için gerçek boyutun 2.5 katı gösterilir.
-        private const float BoneDisplayScale = 2.5f;
+        private const float BoneDisplayScale = AnatomiVR.Managers.BoneScaleManager.StandardScale;
 
         private const System.Reflection.BindingFlags BindingFlags_Instance =
             System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
@@ -1479,6 +1479,12 @@ namespace AnatomiVR.Editor
             // Mesh köke taşınırken bu ölçek korunmalı; aksi halde gerçek boyut kaybolur.
             Vector3 meshImportScale = childMeshFilter != null ? childMeshFilter.transform.lossyScale : Vector3.one;
 
+            // Blender materyalleri (bölgeler) mesh köke taşınmadan önce alınır; köke yeni eklenen renderer boş gelir.
+            // Blender materials (regions) are read before the mesh is moved to the root, whose new renderer is empty.
+            Material[] sourceMaterials = childMeshFilter != null
+                ? childMeshFilter.GetComponent<Renderer>()?.sharedMaterials
+                : null;
+
             if (childMeshFilter != null && childMeshFilter.gameObject != tempInstance)
             {
                 Mesh boneMesh = childMeshFilter.sharedMesh;
@@ -1510,11 +1516,40 @@ namespace AnatomiVR.Editor
 
             var mat = AssetDatabase.LoadAssetAtPath<Material>(cfg.Mat)
                    ?? AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Bones/Bone_Default_Unlit.mat");
+
+            // Çok materyalli kemik (ör. kafatası bölgeleri): her yuvaya Blender rengiyle ayrı materyal.
+            // Multi-material bone (e.g. skull regions): one material per slot with its Blender color.
+            Mesh regionMesh = tempInstance.GetComponentInChildren<MeshFilter>(true)?.sharedMesh;
+            bool hasRegions = regionMesh != null && regionMesh.subMeshCount > 1;
+            Material[] regionSlotMaterials = null;
+            List<BoneRegion> boneRegions = null;
+            if (hasRegions)
+            {
+                BuildRegionMaterials(cfg.Key, regionMesh.subMeshCount, sourceMaterials, mat,
+                    out regionSlotMaterials, out boneRegions);
+            }
+
             foreach (var r in tempInstance.GetComponentsInChildren<MeshRenderer>(true))
             {
-                if (mat != null) r.sharedMaterial = mat;
+                if (hasRegions && r.GetComponent<MeshFilter>()?.sharedMesh == regionMesh)
+                    r.sharedMaterials = regionSlotMaterials;
+                else if (mat != null)
+                    r.sharedMaterial = mat;
                 r.shadowCastingMode = ShadowCastingMode.Off;
                 r.receiveShadows = false;
+            }
+
+            var regionsComp = tempInstance.GetComponent<BoneRegions>();
+            if (hasRegions)
+            {
+                if (regionsComp == null) regionsComp = tempInstance.AddComponent<BoneRegions>();
+                regionsComp.regions = boneRegions;
+                regionsComp.coloredMaterials = regionSlotMaterials;
+                regionsComp.plainMaterial = mat;
+            }
+            else if (regionsComp != null)
+            {
+                UnityEngine.Object.DestroyImmediate(regionsComp);
             }
 
             var rb = tempInstance.GetComponent<Rigidbody>();
@@ -1601,9 +1636,21 @@ namespace AnatomiVR.Editor
             // 3B Holografik Anatomik Etiket (Pin) Sistemi (X / A tuşu ile açılır/kapanır)
             if (!foundBlenderPins)
             {
-                labels.landmarks = existingCustomLandmarks != null && existingCustomLandmarks.Count > 0
-                    ? existingCustomLandmarks
-                    : BuildDefaultAnatomicalLandmarks(cfg.Key, localMeshBounds);
+                if (hasRegions)
+                {
+                    // Bölgeli kemikte uydurma genel pinler (Extremitas proximalis vb.) anlamsızdır: Blender'da pin
+                    // yoksa yalnızca Pin Düzenleyici ile kaydedilmiş gerçek pinler korunur.
+                    // Region bones get no generic placeholder pins; only real pins saved with the Pin editor are kept.
+                    labels.landmarks = existingCustomLandmarks != null && !IsGenericPlaceholderPinSet(existingCustomLandmarks)
+                        ? existingCustomLandmarks
+                        : new List<AnatomicalLandmark>();
+                }
+                else
+                {
+                    labels.landmarks = existingCustomLandmarks != null && existingCustomLandmarks.Count > 0
+                        ? existingCustomLandmarks
+                        : BuildDefaultAnatomicalLandmarks(cfg.Key, localMeshBounds);
+                }
             }
 
             // Prebake Collision Meshes & Pre-Baked Normals:
@@ -1636,6 +1683,146 @@ namespace AnatomiVR.Editor
             // Remember which model content this prefab was built from; the import dialog compares against it.
             if (fbxAsset != null)
                 BoneModelHashStore.Record(cfg.Fbx);
+        }
+
+        // ─────────── Kemik bölgeleri (çok materyalli kemikler) / Bone regions (multi-material bones) ───────────
+
+        private const string RegionMaterialsRoot = "Assets/Materials/Bones/Regions";
+        private const string CavityMaterialPath = "Assets/Materials/Bones/Bone_Cavity_Unlit.mat";
+        private static readonly Color CavityColor = new Color(0.03f, 0.03f, 0.035f);
+
+        private enum RegionKind { Ivory, Cavity, Colored }
+
+        /// <summary>
+        /// Her materyal yuvası için uygulamada kullanılacak materyali ve bölge kaydını üretir:
+        /// "Bone", adsız veya Blender varsayılan adlı materyal (Material, Material.001 …) → fildişi, etiketsiz;
+        /// "bosluk" / "boşluk" / "cavitas" → siyah, etiketsiz; "_" ile başlayan ad → kendi rengi, etiketsiz;
+        /// diğer her ad → Blender rengi + etiket ("os_frontale" → "Os frontale").
+        ///
+        /// Builds the app material and region entry for each material slot: "Bone", unnamed or Blender default
+        /// names → ivory, no label; bosluk/cavitas → black, no label; names starting with "_" → own color, no
+        /// label; any other name → Blender color + label ("os_frontale" → "Os frontale").
+        /// </summary>
+        private static void BuildRegionMaterials(
+            string boneKey,
+            int slotCount,
+            Material[] sourceMaterials,
+            Material ivoryMaterial,
+            out Material[] slotMaterials,
+            out List<BoneRegion> regions)
+        {
+            slotMaterials = new Material[slotCount];
+            regions = new List<BoneRegion>(slotCount);
+
+            Shader shader = GetBakedUnlitShader();
+            string boneFolder = $"{RegionMaterialsRoot}/{boneKey}";
+            Material cavityMaterial = null;
+            var summary = new List<string>();
+
+            for (int slot = 0; slot < slotCount; slot++)
+            {
+                Material src = sourceMaterials != null && slot < sourceMaterials.Length ? sourceMaterials[slot] : null;
+                string rawName = src != null ? src.name : string.Empty;
+                RegionKind kind = ClassifyRegionMaterial(rawName, out string displayName, out bool showLabel);
+
+                Color color;
+                Material slotMat;
+                switch (kind)
+                {
+                    case RegionKind.Cavity:
+                        if (cavityMaterial == null)
+                            cavityMaterial = CreateOrUpdateBakedMat(CavityMaterialPath, shader, null, CavityColor, 0.30f, 0.10f, Vector2.one);
+                        slotMat = cavityMaterial;
+                        color = CavityColor;
+                        break;
+
+                    case RegionKind.Colored:
+                        color = ReadMaterialColor(src);
+                        EnsureFolder(boneFolder);
+                        string safe = System.Text.RegularExpressions.Regex.Replace(rawName.Trim(), "[^A-Za-z0-9_-]", "_");
+                        slotMat = CreateOrUpdateBakedMat($"{boneFolder}/{safe}_Unlit.mat", shader, null, color, 0.80f, 0.32f, Vector2.one);
+                        break;
+
+                    default:
+                        slotMat = ivoryMaterial;
+                        color = ivoryMaterial != null && ivoryMaterial.HasProperty("_BaseColor")
+                            ? ivoryMaterial.GetColor("_BaseColor")
+                            : Color.white;
+                        break;
+                }
+
+                slotMaterials[slot] = slotMat;
+                regions.Add(new BoneRegion
+                {
+                    displayName = displayName,
+                    subMeshIndex = slot,
+                    color = color,
+                    showLabel = showLabel
+                });
+
+                string shown = string.IsNullOrEmpty(rawName) ? "(none)" : rawName;
+                summary.Add(kind == RegionKind.Colored && showLabel ? $"{shown}→'{displayName}'" : $"{shown}→{kind}");
+            }
+
+            Debug.Log($"{LogTag} [BoneRegions] {boneKey} | {slotCount} bölge yuvası / region slots | {string.Join(", ", summary)}");
+        }
+
+        private static RegionKind ClassifyRegionMaterial(string rawName, out string displayName, out bool showLabel)
+        {
+            displayName = string.Empty;
+            showLabel = false;
+
+            string trimmed = (rawName ?? string.Empty).Trim();
+            string norm = trimmed.ToLowerInvariant()
+                .Replace('ş', 's').Replace('ı', 'i').Replace('ğ', 'g')
+                .Replace('ü', 'u').Replace('ö', 'o').Replace('ç', 'c');
+            norm = System.Text.RegularExpressions.Regex.Replace(norm, "[^a-z0-9]", "");
+
+            if (norm.Length == 0 || norm == "bone" ||
+                System.Text.RegularExpressions.Regex.IsMatch(norm, "^(material\\d*|defaultmaterial|nomaterial|noname|none|lambert\\d*|standard)$"))
+                return RegionKind.Ivory;
+
+            // "boluk": Türkçe karakteri bozuk okunmuş "BOŞLUK" / "BOŞLUK" read with a broken Turkish character.
+            if (norm.StartsWith("bosluk") || norm == "boluk" || norm.StartsWith("cavitas") || norm.StartsWith("cavity"))
+                return RegionKind.Cavity;
+
+            displayName = PrettyRegionName(trimmed.TrimStart('_'));
+            showLabel = !trimmed.StartsWith("_");
+            return RegionKind.Colored;
+        }
+
+        /// <summary>"os_frontale" → "Os frontale"</summary>
+        private static string PrettyRegionName(string name)
+        {
+            string spaced = System.Text.RegularExpressions.Regex.Replace(name.Replace('_', ' '), "\\s+", " ").Trim();
+            if (spaced.Length == 0)
+                return spaced;
+            return char.ToUpperInvariant(spaced[0]) + spaced.Substring(1);
+        }
+
+        private static Color ReadMaterialColor(Material src)
+        {
+            if (src == null)
+                return Color.white;
+
+            Color c = src.HasProperty("_BaseColor") ? src.GetColor("_BaseColor")
+                    : src.HasProperty("_Color") ? src.GetColor("_Color")
+                    : Color.white;
+            c.a = 1f;
+            return c;
+        }
+
+        /// <summary>
+        /// Eski kurulumların modelde pin yokken eklediği genel yer tutucu pinler mi?
+        /// Are these the generic placeholder pins older setups added when the model had no pins?
+        /// </summary>
+        private static bool IsGenericPlaceholderPinSet(List<AnatomicalLandmark> landmarks)
+        {
+            if (landmarks == null || landmarks.Count == 0)
+                return true;
+
+            var generic = new HashSet<string> { "Extremitas proximalis", "Corpus", "Extremitas distalis" };
+            return landmarks.All(l => l != null && generic.Contains(l.labelText));
         }
 
         private static List<AnatomicalLandmark> BuildDefaultAnatomicalLandmarks(string boneKey, Bounds b)

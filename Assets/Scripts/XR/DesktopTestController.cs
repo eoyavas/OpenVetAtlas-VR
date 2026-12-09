@@ -805,7 +805,7 @@ namespace AnatomiVR.XR
                 return;
             }
 
-            Rect boxRect = new Rect(12, 135, 385, 212);
+            Rect boxRect = new Rect(12, 135, 385, 236);
             Color prevBg = GUI.backgroundColor;
             GUI.backgroundColor = new Color(0.06f, 0.10f, 0.16f, 0.92f);
             GUI.Box(boxRect, GUIContent.none);
@@ -823,6 +823,7 @@ namespace AnatomiVR.XR
             GUILayout.Label("• Yürüme / Eğilme:  W, A, S, D   |   [C] Eğil/Kalk   |   [V] Sıfırla", itemStyle);
             GUILayout.Label("• Kemiği Ele Al / Bırak:  Kemiğe Sol Tık  veya  [F] Tuşu", itemStyle);
             GUILayout.Label("• 3B Anatomik Etiketler (Pin):  [X]  veya  [L] Tuşu (VR'da X / A)", itemStyle);
+            GUILayout.Label("• Kemik Bölge Renkleri Aç / Kapat:  [B] (VR'da X / A basılı tut)", itemStyle);
             GUILayout.Label("• Kemik Yaklaştır / Döndür:  Tekerlek  |  [R] + Fare  /  [Z]", itemStyle);
             GUILayout.Label("• Büyük Menüyü Kapat / Aç:  [M] / [Tab]  veya Sağ Üst [X]", itemStyle);
             GUILayout.EndArea();

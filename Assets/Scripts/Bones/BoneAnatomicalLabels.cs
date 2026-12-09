@@ -106,6 +106,18 @@ namespace AnatomiVR.Bones
         private static int _hoveredPinMouse = -1;
         private static bool _anyRayBlockingMenuThisFrame;
 
+        // Bu frame'de hesaplanan ışınlar (0 = sol kumanda, 1 = sağ kumanda, 2 = fare).
+        // BoneRegions aynı ışınları yeniden hesaplamadan (yumuşatma filtresini ikinci kez çalıştırmadan) kullanır.
+        // Rays computed this frame (0 = left controller, 1 = right controller, 2 = mouse), shared with BoneRegions.
+        private static readonly Ray[] _frameRays = new Ray[3];
+        private static readonly bool[] _frameRayValid = new bool[3];
+
+        // VR [X]/[A]: kısa basış = pinler, uzun basış (≥ RegionToggleHoldSeconds) = bölge renkleri.
+        // VR [X]/[A]: short press toggles pins, long press toggles bone region colors.
+        private const float RegionToggleHoldSeconds = 0.6f;
+        private static float _vrPrimaryPressStart;
+        private static bool _vrPrimaryHoldFired;
+
         // Tetik çekilirken el titremesine karşı son seçili küre hafızası (Grace Period) ve sekme önleyici zamanlayıcı
         private static BoneAnatomicalLabels _graceOwnerLeft;
         private static int _gracePinLeft = -1;
@@ -253,6 +265,33 @@ namespace AnatomiVR.Bones
             return _hoveredOwnerMouse != null && _hoveredPinMouse >= 0;
         }
 
+        /// <summary>
+        /// Bu frame'in ışınını döndürür (0 = sol, 1 = sağ kumanda, 2 = fare).
+        /// Returns this frame's ray for a source (0 = left, 1 = right controller, 2 = mouse).
+        /// </summary>
+        internal static bool TryGetFrameRay(int source, out Ray ray)
+        {
+            if (_lastRayUpdateFrame != Time.frameCount)
+                UpdateGlobalLaserHoverAndTriggerClicks();
+
+            ray = _frameRays[source];
+            return _frameRayValid[source];
+        }
+
+        /// <summary>
+        /// Bu ışın şu an bir pin küreciğinin üzerinde mi? (Pin etiketi bölge etiketine göre önceliklidir.)
+        /// Is this source's ray on a pin dot right now? Pins take priority over region labels.
+        /// </summary>
+        internal static bool IsSourceHoveringPin(int source)
+        {
+            switch (source)
+            {
+                case 0: return _hoveredOwnerLeft != null && _hoveredPinLeft >= 0;
+                case 1: return _hoveredOwnerRight != null && _hoveredPinRight >= 0;
+                default: return _hoveredOwnerMouse != null && _hoveredPinMouse >= 0;
+            }
+        }
+
         // ─────────────── Global VR Lazer Nişan & Tetik (Trigger) Tıklama ───────────────
 
         private static void UpdateGlobalLaserHoverAndTriggerClicks()
@@ -303,8 +342,14 @@ namespace AnatomiVR.Bones
             float leftBestScore = float.MaxValue;
             float rightBestScore = float.MaxValue;
 
+            _frameRayValid[0] = false;
+            _frameRayValid[1] = false;
+            _frameRayValid[2] = false;
+
             if (TryGetControllerLaserRay(true, out Ray leftRay))
             {
+                _frameRays[0] = leftRay;
+                _frameRayValid[0] = true;
                 if (EvaluateRayAgainstBonesAndPins(
                     leftRay,
                     prevOwnerL,
@@ -325,6 +370,8 @@ namespace AnatomiVR.Bones
 
             if (TryGetControllerLaserRay(false, out Ray rightRay))
             {
+                _frameRays[1] = rightRay;
+                _frameRayValid[1] = true;
                 if (EvaluateRayAgainstBonesAndPins(
                     rightRay,
                     prevOwnerR,
@@ -365,6 +412,8 @@ namespace AnatomiVR.Bones
             if (cam != null && Mouse.current != null)
             {
                 Ray mouseRay = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
+                _frameRays[2] = mouseRay;
+                _frameRayValid[2] = true;
                 float dummySwitchTime = 0f;
                 if (EvaluateRayAgainstBonesAndPins(
                     mouseRay,
@@ -712,7 +761,7 @@ namespace AnatomiVR.Bones
         /// Rigidbody'den bağımsız (Non-Convex) gerçek kemik mesh çarpıştırıcısını sadece lazer sorgusu
         /// anında senkronize eder.
         /// </summary>
-        private MeshCollider EnsureExactSurfaceColliderSynced()
+        internal MeshCollider EnsureExactSurfaceColliderSynced()
         {
             if (_meshFilterTransform == null)
             {
@@ -948,8 +997,11 @@ namespace AnatomiVR.Bones
             }
 
             // B) Kararlı (Histerezisli) ve Gerçek Ön Yüzey (Fossa Uyumlu) Küre Seçimi:
-            const float enterRadius = 0.026f;
-            const float stayRadius  = 0.036f;
+            // Pinler kemikle birlikte küçüldüğünde komşu pinler birbirine karışmasın diye seçim yarıçapı da ölçeklenir.
+            // The pick radius follows the bone scale so neighbouring pins stay separable on small bones.
+            float pickScale = Mathf.Clamp(AnatomiVR.Managers.BoneScaleManager.RelativeToStandard, 0.5f, 1.2f);
+            float enterRadius = 0.026f * pickScale;
+            float stayRadius  = 0.036f * pickScale;
 
             // 1. Aşama: Lazer konisi içindeki görünür (arka yüzde olmayan) küreler arasında en öndekinin derinliğini bul
             float minFrontAlongRay = float.MaxValue;
@@ -1289,8 +1341,38 @@ namespace AnatomiVR.Bones
             }
 
             bool justPressed = vrPrimaryNow && !_prevVrPrimaryStateGlobal;
+            bool justReleased = !vrPrimaryNow && _prevVrPrimaryStateGlobal;
             _prevVrPrimaryStateGlobal = vrPrimaryNow;
-            return justPressed;
+
+            // Masada renkli bölgeli kemik yoksa eski davranış: basınca anında pinleri aç/kapat.
+            // No bone with colored regions on the table: toggle pins on press, as before.
+            if (!BoneRegions.AnyActive)
+            {
+                _vrPrimaryHoldFired = false;
+                return justPressed;
+            }
+
+            // Bölgeli kemik varken: kısa basış (bırakınca) = pinler, uzun basış = bölge renkleri.
+            // With region bones present: short press (on release) = pins, long press = region colors.
+            if (justPressed)
+            {
+                _vrPrimaryPressStart = Time.unscaledTime;
+                _vrPrimaryHoldFired = false;
+            }
+            else if (vrPrimaryNow && !_vrPrimaryHoldFired &&
+                     Time.unscaledTime - _vrPrimaryPressStart >= RegionToggleHoldSeconds)
+            {
+                _vrPrimaryHoldFired = true;
+                BoneRegions.ToggleColorsVisible();
+            }
+            else if (justReleased)
+            {
+                bool wasShortPress = !_vrPrimaryHoldFired;
+                _vrPrimaryHoldFired = false;
+                return wasShortPress;
+            }
+
+            return false;
         }
 
         // ─────────────── 3B Holografik Pin, Çizgi ve Kart Oluşturma ───────────────
@@ -1338,7 +1420,7 @@ namespace AnatomiVR.Bones
                 dotGO.transform.SetParent(pinRoot.transform, false);
                 dotGO.transform.localPosition = lm.anchorLocalPos;
 
-                float localDotScale = pinDotSize / parentScale;
+                float localDotScale = ComputeLocalDotScale(parentScale);
                 dotGO.transform.localScale = Vector3.one * localDotScale;
 
                 // Küreciğin üzerindeki fiziksel SphereCollider'ı kaldırıyoruz:
@@ -1378,8 +1460,9 @@ namespace AnatomiVR.Bones
                 LineRenderer lr = lineGO.GetComponent<LineRenderer>();
                 lr.useWorldSpace = true;
                 lr.positionCount = 2;
-                lr.startWidth = lineWidth;
-                lr.endWidth = lineWidth * 0.65f;
+                float worldLineWidth = lineWidth * PinScaleFactor();
+                lr.startWidth = worldLineWidth;
+                lr.endWidth = worldLineWidth * 0.65f;
                 lr.sharedMaterial = lineMat;
                 lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 lr.receiveShadows = false;
@@ -1461,6 +1544,53 @@ namespace AnatomiVR.Bones
                     IsHovered = false,
                     CurrentWorldLabelPos = transform.TransformPoint(lm.labelLocalPos)
                 });
+            }
+        }
+
+        /// <summary>
+        /// Pin kürelerinin ve çizgilerinin kemik ölçeğine oranı. pinDotSize / lineWidth standart ölçek (2.5×) için
+        /// ayarlıdır; 1.0× gerçek boyutta pinler kemikle birlikte 0.4 katına iner.
+        /// Ratio of pin dot / line size to the bone scale. pinDotSize and lineWidth are tuned for the standard
+        /// 2.5x scale; at 1.0x real size the pins shrink with the bone to 0.4x.
+        /// </summary>
+        private static float PinScaleFactor()
+        {
+            return AnatomiVR.Managers.BoneScaleManager.RelativeToStandard;
+        }
+
+        private float ComputeLocalDotScale(float parentScale)
+        {
+            return pinDotSize * PinScaleFactor() / Mathf.Max(0.0001f, parentScale);
+        }
+
+        /// <summary>
+        /// Kemik ölçeği değiştiğinde çağrılır: pin küreleri ve çizgileri kemikle orantılı yeniden boyutlanır,
+        /// etiket kartları her ölçekte aynı okunur boyutta kalır.
+        /// Called when the bone scale changes: pin dots and lines resize with the bone,
+        /// label cards keep the same readable size at every scale.
+        /// </summary>
+        public void RefreshScaleDependentVisuals()
+        {
+            float parentScale = Mathf.Max(0.0001f, transform.lossyScale.x);
+            float localDotScale = ComputeLocalDotScale(parentScale);
+            float worldLineWidth = lineWidth * PinScaleFactor();
+            float localCardScale = labelWorldScale / parentScale;
+
+            for (int i = 0; i < _visuals.Count; i++)
+            {
+                RuntimePinVisual v = _visuals[i];
+                if (v == null) continue;
+
+                v.BaseLocalDotScale = localDotScale;
+                if (v.DotTransform != null)
+                    v.DotTransform.localScale = Vector3.one * localDotScale;
+                if (v.Line != null)
+                {
+                    v.Line.startWidth = worldLineWidth;
+                    v.Line.endWidth = worldLineWidth * 0.65f;
+                }
+                if (v.CardTransform != null)
+                    v.CardTransform.localScale = Vector3.one * localCardScale;
             }
         }
 
