@@ -50,7 +50,10 @@ namespace AnatomiVR.Editor
             public List<string> PinNames = new List<string>();          // "Pin_*" children, as labels
             public List<string> ImplicitPinNames = new List<string>();  // unprefixed empties also imported as pins
             public List<string> DefaultNamedPins = new List<string>();  // subset of the above with Blender default names (Empty.001 ...)
-            public string TemplateRegion;     // non-null when the stem is already in the template / BoneCatalog
+            public string TemplateRegion;     // non-null when the stem is a built-in template bone (region fixed)
+            public string CatalogRegion;      // non-null when the stem is a contributor bone already in BoneCatalog.asset (region editable)
+            public string SimilarTemplateStem;   // template bone with an almost identical stem (e.g. Costae for Costa)
+            public string SimilarTemplateRegion;
             public bool PrefabExists;
             public string MaterialPath;
             public string ExistingAddress;    // address of the prefab's Addressable entry, if any
@@ -162,7 +165,22 @@ namespace AnatomiVR.Editor
             if (a.NameValid)
             {
                 a.Key = BoneCatalog.MakeKey(a.AnimalCode, a.Stem);
-                a.TemplateRegion = BoneCatalog.FindRegionForStem(a.Stem);
+                BoneCatalog.ExtraBone extra = null;
+                if (BoneCatalog.IsTemplateStem(a.Stem))
+                {
+                    a.TemplateRegion = BoneCatalog.FindRegionForStem(a.Stem);
+                }
+                else
+                {
+                    extra = BoneCatalog.FindExtraBone(a.Stem);
+                    a.CatalogRegion = extra?.regionName;
+                    var similar = BoneCatalog.FindSimilarTemplateStem(a.Stem);
+                    if (similar.HasValue)
+                    {
+                        a.SimilarTemplateStem = similar.Value.stem;
+                        a.SimilarTemplateRegion = similar.Value.regionName;
+                    }
+                }
                 a.MaterialPath = BoneModelDiscovery.ResolveMaterialPath(a.Key);
 
                 string prefabPath = $"{BoneModelDiscovery.BonePrefabsFolder}/{a.Key}.prefab";
@@ -176,9 +194,13 @@ namespace AnatomiVR.Editor
                 string chosen = BoneModelDiscovery.FindModelPathForKey(a.Key);
                 a.KeyClashesWithOtherModel = chosen != null && !string.Equals(chosen, path, StringComparison.Ordinal);
 
+                // Yeni kemikte bölge kendiliğinden seçilmez (-1 = "— seçin —"); kayıtlı kemikte kayıtlı bölgesi seçilir.
+                // A new bone gets no region by default (-1 = "— choose —"); a registered bone starts at its saved region.
                 string[] regions = BoneCatalog.RegionNames.ToArray();
-                _regionIdx = Mathf.Max(0, Array.IndexOf(regions, a.TemplateRegion ?? regions[0]));
-                _displayName = BoneCatalog.StemToDisplayName(a.Stem);
+                _regionIdx = Array.IndexOf(regions, a.TemplateRegion ?? a.CatalogRegion);
+                _displayName = extra != null && !string.IsNullOrWhiteSpace(extra.displayName)
+                    ? extra.displayName
+                    : BoneCatalog.StemToDisplayName(a.Stem);
             }
 
             _analysis = a;
@@ -440,15 +462,39 @@ namespace AnatomiVR.Editor
             if (a.TemplateRegion != null)
             {
                 EditorGUILayout.LabelField("Bölge / Region", a.TemplateRegion);
+                EditorGUILayout.HelpBox("Hazır şablon kemiği; bölgesi sabittir. / Built-in template bone; its region is fixed.", MessageType.None);
             }
             else
             {
-                _regionIdx = EditorGUILayout.Popup("Bölge / Region", _regionIdx, regions);
+                if (a.SimilarTemplateStem != null)
+                {
+                    EditorGUILayout.HelpBox(
+                        $"Şablonda benzer bir kemik var: '{a.SimilarTemplateStem}' ({a.SimilarTemplateRegion}). " +
+                        $"Onu kastediyorsanız dosyayı '{a.AnimalCode}_{a.SimilarTemplateStem}' olarak adlandırın; yoksa menüde iki ayrı kemik olur.\n" +
+                        $"The template already has a similar bone: '{a.SimilarTemplateStem}' ({a.SimilarTemplateRegion}). " +
+                        $"If you mean that one, name the file '{a.AnimalCode}_{a.SimilarTemplateStem}'; otherwise the menu gets two separate bones.",
+                        MessageType.Warning);
+                }
+
+                var options = new string[regions.Length + 1];
+                options[0] = "— Bölge seçin / Choose a region —";
+                Array.Copy(regions, 0, options, 1, regions.Length);
+                _regionIdx = EditorGUILayout.Popup("Bölge / Region", _regionIdx + 1, options) - 1;
+
                 _displayName = EditorGUILayout.TextField(
                     new GUIContent("Menü adı (NAV) / Menu name", "Nomina Anatomica Veterinaria, ör. 'Os penis', 'Atlas'."),
                     _displayName);
-                EditorGUILayout.HelpBox($"Bu kemik '{BoneCatalog.AssetPath}' dosyasına eklenecek (commit edin). / " +
-                                        "This bone will be added to the catalog asset (commit it).", MessageType.None);
+
+                if (a.CatalogRegion != null)
+                {
+                    EditorGUILayout.HelpBox($"Kayıtlı bölge: {a.CatalogRegion}. Değiştirip Kaydet'e basarsanız kemik yeni bölgeye taşınır ('{BoneCatalog.AssetPath}', commit edin).\n" +
+                                            $"Saved region: {a.CatalogRegion}. Change it and press Register to move the bone (commit the catalog asset).", MessageType.None);
+                }
+                else
+                {
+                    EditorGUILayout.HelpBox($"Bu kemik '{BoneCatalog.AssetPath}' dosyasına eklenecek (commit edin). / " +
+                                            "This bone will be added to the catalog asset (commit it).", MessageType.None);
+                }
             }
 
             EditorGUILayout.LabelField("Materyal / Material", a.MaterialPath);
@@ -457,7 +503,7 @@ namespace AnatomiVR.Editor
             EditorGUILayout.LabelField("Addressable", string.IsNullOrEmpty(a.ExistingAddress) ? "yeni / new" : a.ExistingAddress);
 
             bool blocked = a.MeshCount == 0 || a.KeyClashesWithOtherModel ||
-                           (a.TemplateRegion == null && string.IsNullOrWhiteSpace(_displayName));
+                           (a.TemplateRegion == null && (string.IsNullOrWhiteSpace(_displayName) || _regionIdx < 0 || _regionIdx >= regions.Length));
             using (new EditorGUI.DisabledScope(blocked || EditorApplication.isPlayingOrWillChangePlaymode))
             {
                 if (GUILayout.Button("Kaydet: Prefab + Menü + Addressables / Register", GUILayout.Height(32f)))

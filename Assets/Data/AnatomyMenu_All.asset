@@ -59,11 +59,6 @@ MonoBehaviour:
           groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Costa
-          addressableKey: Dog_Costa
-          groupName: 
-          isLocked: 0
-          thumbnail: {fileID: 0}
       - displayName: Ossa Membri Pelvini
         isLocked: 0
         bones:
@@ -161,12 +156,12 @@ MonoBehaviour:
           isLocked: 1
           thumbnail: {fileID: 0}
       - displayName: Skeleton Thoracis
-        isLocked: 1
+        isLocked: 0
         bones:
-        - displayName: Costae
-          addressableKey: Dog_Costae
+        - displayName: Costa
+          addressableKey: Dog_Costa
           groupName: 
-          isLocked: 1
+          isLocked: 0
           thumbnail: {fileID: 0}
         - displayName: Sternum
           addressableKey: Dog_Sternum
@@ -247,11 +242,6 @@ MonoBehaviour:
           thumbnail: {fileID: 0}
         - displayName: Phalanx
           addressableKey: Horse_Phalanx
-          groupName: 
-          isLocked: 1
-          thumbnail: {fileID: 0}
-        - displayName: Costa
-          addressableKey: Horse_Costa
           groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
@@ -354,8 +344,8 @@ MonoBehaviour:
       - displayName: Skeleton Thoracis
         isLocked: 1
         bones:
-        - displayName: Costae
-          addressableKey: Horse_Costae
+        - displayName: Costa
+          addressableKey: Horse_Costa
           groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
@@ -438,11 +428,6 @@ MonoBehaviour:
           thumbnail: {fileID: 0}
         - displayName: Phalanx
           addressableKey: Cow_Phalanx
-          groupName: 
-          isLocked: 1
-          thumbnail: {fileID: 0}
-        - displayName: Costa
-          addressableKey: Cow_Costa
           groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
@@ -545,8 +530,8 @@ MonoBehaviour:
       - displayName: Skeleton Thoracis
         isLocked: 1
         bones:
-        - displayName: Costae
-          addressableKey: Cow_Costae
+        - displayName: Costa
+          addressableKey: Cow_Costa
           groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
@@ -629,11 +614,6 @@ MonoBehaviour:
           thumbnail: {fileID: 0}
         - displayName: Phalanx
           addressableKey: Pig_Phalanx
-          groupName: 
-          isLocked: 1
-          thumbnail: {fileID: 0}
-        - displayName: Costa
-          addressableKey: Pig_Costa
           groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
@@ -736,8 +716,8 @@ MonoBehaviour:
       - displayName: Skeleton Thoracis
         isLocked: 1
         bones:
-        - displayName: Costae
-          addressableKey: Pig_Costae
+        - displayName: Costa
+          addressableKey: Pig_Costa
           groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}

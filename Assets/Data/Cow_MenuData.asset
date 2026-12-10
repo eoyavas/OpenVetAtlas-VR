@@ -59,11 +59,6 @@ MonoBehaviour:
           groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}
-        - displayName: Costa
-          addressableKey: Cow_Costa
-          groupName: 
-          isLocked: 1
-          thumbnail: {fileID: 0}
       - displayName: Ossa Membri Pelvini
         isLocked: 1
         bones:
@@ -163,8 +158,8 @@ MonoBehaviour:
       - displayName: Skeleton Thoracis
         isLocked: 1
         bones:
-        - displayName: Costae
-          addressableKey: Cow_Costae
+        - displayName: Costa
+          addressableKey: Cow_Costa
           groupName: 
           isLocked: 1
           thumbnail: {fileID: 0}

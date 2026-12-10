@@ -52,7 +52,7 @@ Aşağıdaki kemiklerin menüde yeri hazırdır (model eklenene kadar kilitli `[
 | *Columna Vertebralis* | *Vertebrae lumbales* | `Lumbal` *(placeholder / yer tutucu)* |
 | *Columna Vertebralis* | — | `Sacrum` (→ *Os sacrum*) |
 | *Columna Vertebralis* | *Vertebrae caudales* | `Caudal` *(placeholder / yer tutucu)* |
-| *Skeleton Thoracis* | — | `Costae`, `Sternum` |
+| *Skeleton Thoracis* | — | `Costa`, `Sternum` |
 | *Skeleton Axiale* | — | `Cranium`, `Mandibula` |
 
 The menu path is **Animal → System → Region → Group → Bone**, e.g. *Canis → Systema Skeletale → Columna Vertebralis → Vertebrae cervicales → Atlas*. The same names apply to every animal (`Horse_Atlas.fbx`, `Cow_C3.fbx`). / Menü yolu **Hayvan → Sistem → Bölge → Grup → Kemik** şeklindedir (ör. *Canis → Systema Skeletale → Columna Vertebralis → Vertebrae cervicales → Atlas*). Aynı adlar tüm hayvanlar için geçerlidir.

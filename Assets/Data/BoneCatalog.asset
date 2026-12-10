@@ -12,8 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe52a52fa47834c21ac68a3585cc681f, type: 3}
   m_Name: BoneCatalog
   m_EditorClassIdentifier: Assembly-CSharp-Editor::AnatomiVR.Editor.BoneCatalog
-  extraBones:
-  - boneStem: Costa
-    regionName: Ossa Membri Thoracici
-    displayName: Costa
-    groupName: 
+  extraBones: []

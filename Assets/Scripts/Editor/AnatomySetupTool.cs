@@ -527,18 +527,36 @@ namespace AnatomiVR.Editor
             IsRunningSetup = true;
             try
             {
-                if (BoneCatalog.FindRegionForStem(stem) == null)
+                if (!BoneCatalog.IsTemplateStem(stem))
                 {
+                    string finalDisplay = string.IsNullOrWhiteSpace(displayName) ? BoneCatalog.StemToDisplayName(stem) : displayName.Trim();
                     BoneCatalog catalog = BoneCatalog.LoadOrCreate();
-                    catalog.extraBones.Add(new BoneCatalog.ExtraBone
+                    BoneCatalog.ExtraBone existing = catalog.extraBones.FirstOrDefault(e =>
+                        e != null && string.Equals(e.boneStem, stem, StringComparison.OrdinalIgnoreCase));
+
+                    if (existing == null)
                     {
-                        boneStem = stem,
-                        regionName = regionName,
-                        displayName = string.IsNullOrWhiteSpace(displayName) ? BoneCatalog.StemToDisplayName(stem) : displayName.Trim()
-                    });
+                        catalog.extraBones.Add(new BoneCatalog.ExtraBone
+                        {
+                            boneStem = stem,
+                            regionName = regionName,
+                            displayName = finalDisplay
+                        });
+                        Debug.Log($"{LogTag} BoneCatalog.asset: '{stem}' → '{regionName}' eklendi / added.");
+                    }
+                    else if (existing.regionName != regionName || existing.displayName != finalDisplay)
+                    {
+                        // Sonradan eklenen kemiğin bölgesi / menü adı değiştirildi.
+                        // A contributor bone was moved to another region or renamed.
+                        Debug.Log($"{LogTag} BoneCatalog.asset: '{stem}' '{existing.regionName}' → '{regionName}' güncellendi / updated.");
+                        if (existing.regionName != regionName)
+                            existing.groupName = ""; // eski bölgenin alt grubu yeni bölgede yok / old sub-group does not exist in the new region
+                        existing.regionName = regionName;
+                        existing.displayName = finalDisplay;
+                    }
+
                     EditorUtility.SetDirty(catalog);
                     AssetDatabase.SaveAssets();
-                    Debug.Log($"{LogTag} BoneCatalog.asset: '{stem}' → '{regionName}' eklendi / added.");
                 }
 
                 BuildSingleBonePrefab(modelAssetPath, GetOrCreateBonePhysicsMaterial());

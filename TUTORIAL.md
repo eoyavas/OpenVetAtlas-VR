@@ -394,7 +394,7 @@ Meta Quest bir mobil cihazdır. Çok ağır mesh'ler, kemik çağrıldığında 
 | *Columna Vertebralis* | *Vertebrae lumbales* | `Lumbal` *(placeholder / yer tutucu)* |
 | *Columna Vertebralis* | — | `Sacrum` (→ *Os sacrum*) |
 | *Columna Vertebralis* | *Vertebrae caudales* | `Caudal` *(placeholder / yer tutucu)* |
-| *Skeleton Thoracis* | — | `Costae`, `Sternum` |
+| *Skeleton Thoracis* | — | `Costa`, `Sternum` |
 | *Skeleton Axiale* | — | `Cranium`, `Mandibula` |
 
 Examples / Örnekler: `Dog_Femur.fbx`, `Dog_Axis.fbx`, `Dog_C3.fbx`, `Horse_Atlas.fbx`.

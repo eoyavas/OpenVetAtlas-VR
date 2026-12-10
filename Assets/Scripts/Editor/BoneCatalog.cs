@@ -153,7 +153,7 @@ namespace AnatomiVR.Editor
                 B("Sacrum",   "Os sacrum"),
                 B("Caudal",   "Vertebrae caudales").In(GroupCaudal)),
             new TemplateRegion("Skeleton Thoracis",
-                B("Costae"), B("Sternum")),
+                B("Costa"), B("Sternum")),
             new TemplateRegion("Skeleton Axiale",
                 B("Cranium"), B("Mandibula")),
         };
@@ -245,6 +245,63 @@ namespace AnatomiVR.Editor
                     return region.regionName;
             }
             return null;
+        }
+
+        /// <summary>True when the stem is one of the built-in template bones (their region is fixed).</summary>
+        public static bool IsTemplateStem(string stem)
+        {
+            return SkeletalTemplate.Any(r => r.Bones.Any(b => string.Equals(b.Stem, stem, StringComparison.OrdinalIgnoreCase)));
+        }
+
+        /// <summary>The BoneCatalog.asset entry of a contributor bone; null if none.</summary>
+        public static ExtraBone FindExtraBone(string stem)
+        {
+            BoneCatalog catalog = Load();
+            return catalog?.extraBones?.FirstOrDefault(e =>
+                e != null && string.Equals(e.boneStem, stem, StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>
+        /// A template bone whose stem is almost the same as the given one (singular/plural, a typo),
+        /// e.g. "Costae" for "Costa". Used to warn before a duplicate bone is registered. Null if none.
+        /// </summary>
+        public static (string stem, string regionName)? FindSimilarTemplateStem(string stem)
+        {
+            if (string.IsNullOrEmpty(stem) || IsTemplateStem(stem))
+                return null;
+
+            string s = stem.ToLowerInvariant();
+            foreach (TemplateRegion region in SkeletalTemplate)
+            {
+                foreach (TemplateBone bone in region.Bones)
+                {
+                    string t = bone.Stem.ToLowerInvariant();
+                    if (t.Length < 4 || s.Length < 4)
+                        continue;
+                    if (t.StartsWith(s, StringComparison.Ordinal) || s.StartsWith(t, StringComparison.Ordinal) ||
+                        LevenshteinDistance(s, t) <= 2)
+                    {
+                        return (bone.Stem, region.Name);
+                    }
+                }
+            }
+            return null;
+        }
+
+        private static int LevenshteinDistance(string a, string b)
+        {
+            var d = new int[a.Length + 1, b.Length + 1];
+            for (int i = 0; i <= a.Length; i++) d[i, 0] = i;
+            for (int j = 0; j <= b.Length; j++) d[0, j] = j;
+            for (int i = 1; i <= a.Length; i++)
+            {
+                for (int j = 1; j <= b.Length; j++)
+                {
+                    int cost = a[i - 1] == b[j - 1] ? 0 : 1;
+                    d[i, j] = Math.Min(Math.Min(d[i - 1, j] + 1, d[i, j - 1] + 1), d[i - 1, j - 1] + cost);
+                }
+            }
+            return d[a.Length, b.Length];
         }
 
         /// <summary>
