@@ -11,7 +11,7 @@ namespace AnatomiVR.Editor
     /// Bir kemik modeli (FBX/OBJ) 'Assets/Models/Bones' içine aktarıldığında bunu algılar ve yalnızca
     /// değişen kemiklerin prefab'larını yeniden oluşturmak için onay ister; yeni kemikler için Add New Bone
     /// penceresini önerir. Hiçbir zaman sessizce yeniden kurulum yapmaz.
-    /// Opsiyonel harici klasör senkronizasyonu (Preferences → Anatomi VR) açıksa, o klasörü 2 saniyede
+    /// Opsiyonel harici klasör senkronizasyonu (Preferences → OpenVetAtlas) açıksa, o klasörü 2 saniyede
     /// bir kontrol edip daha yeni modelleri projeye kopyalar.
     ///
     /// Detects bone models (FBX/OBJ) imported into Assets/Models/Bones and asks before rebuilding the
@@ -160,7 +160,7 @@ namespace AnatomiVR.Editor
 
             string list = string.Join("\n", changed.Select(p => "  • " + Path.GetFileName(p)));
             Debug.Log($"{LogTag} Kemik modeli değişti; prefab'lar henüz güncellenmedi. / Bone model changed; prefabs not rebuilt yet:\n{list}\n" +
-                      $"→ Tools/Anatomi VR/Add New Bone (new bones) or Tools/Anatomi VR/Tüm Kemikleri Yeniden Üret (Rebuild All Bones).");
+                      $"→ Tools/OpenVetAtlas Tools/Add New Bone (new bones) or Tools/OpenVetAtlas Tools/Rebuild All Bones.");
 
             if (Application.isBatchMode || !AnatomyVRSettings.PromptAfterBoneImport)
                 return;
@@ -195,7 +195,7 @@ namespace AnatomiVR.Editor
                     regList + "\n\n" +
                     "Yalnızca bu kemiklerin prefab'ları ile menü verisi ve Addressables güncellensin mi? Diğer kemik prefab'larına dokunulmaz, sahne değişmez.\n" +
                     "Rebuild only these bones' prefabs, plus the menu data and Addressables? Other bone prefabs and the scene are not changed.\n\n" +
-                    "Bu soruyu kapatmak için / To turn this prompt off: Preferences → Anatomi VR.",
+                    "Bu soruyu kapatmak için / To turn this prompt off: Preferences → OpenVetAtlas.",
                     "Yalnızca bunları güncelle / Rebuild these only",
                     "Daha sonra / Later",
                     "Tüm kemikleri yeniden üret / Rebuild all bones");

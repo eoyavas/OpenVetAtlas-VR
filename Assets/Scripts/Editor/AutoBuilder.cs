@@ -14,7 +14,7 @@ namespace AnatomiVR.Editor
 {
     /// <summary>
     /// OpenVetAtlas VR Otomatik Versiyonlamalı APK Derleme Sistemi (Auto-Increment APK Builder).
-    /// Menü: Tools -> Anatomi VR -> Quest VR APK Oluştur (AnatomySetupTool.BuildQuestApk)
+    /// Menü: Tools -> OpenVetAtlas Tools -> Build Quest VR APK (AnatomySetupTool.BuildQuestApk)
     /// </summary>
     public static class AutoBuilder
     {
@@ -111,7 +111,7 @@ namespace AnatomiVR.Editor
         }
 
         /// <summary>
-        /// APK çıktı klasöründeki (Preferences → Anatomi VR; varsayılan &lt;proje&gt;/Builds) mevcut OpenVetAtlasVR_V*.apk
+        /// APK çıktı klasöründeki (Preferences → OpenVetAtlas; varsayılan &lt;proje&gt;/Builds) mevcut OpenVetAtlasVR_V*.apk
         /// dosyalarını tarar ve bir sonraki versiyon numarasını döner (örn. V1 varsa 2 döner).
         /// </summary>
         private static int DetermineNextApkVersion(string outputDir)

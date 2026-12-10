@@ -72,6 +72,28 @@ Bu sayfa, **OpenVetAtlas VR (oVa)** sanal anatomi laboratuvarında gezinmeyi, 3B
 
 ---
 
+## 🎮 HTC Vive / Vive Pro Controls (PC VR) / HTC Vive Kumanda Kontrolleri
+
+The PC VR build (`Tools -> OpenVetAtlas Tools -> Build PC VR (Windows)`, run with **SteamVR**) supports HTC Vive / Vive Pro wands. They have no X/A/Y/B buttons and a **trackpad** instead of a thumbstick, so the buttons map as follows. **This layout is a first version and will be adjusted after testing with Vive Pro users.**
+
+PC VR derlemesi (**SteamVR** açıkken çalıştırılır) HTC Vive / Vive Pro kumandalarını destekler. Bu kumandalarda X/A/Y/B tuşları yoktur, joystick yerine **trackpad** vardır; karşılıklar aşağıdadır. **Bu düzen ilk sürümdür, Vive Pro kullanıcılarının geri bildirimiyle güncellenecektir.**
+
+| Function / İşlev | Meta Quest | HTC Vive / Vive Pro |
+| :--- | :--- | :--- |
+| Menu, pin label card / Menü, pin kartı | Trigger / Tetik | Trigger / Tetik |
+| Grab / Tutma | Grip | Grip (side buttons / yan tuşlar) |
+| Pins on / off / Pinler aç-kapat | `X` / `A` | **Menu button** (above the trackpad) / **Menü tuşu** (trackpad'in üstünde) |
+| Region colors on / off / Bölge renkleri aç-kapat | Hold / basılı tut `X` / `A` | Hold the **menu button** / **Menü tuşunu** basılı tut |
+| Float / release in mid-air / Havada sabitle-bırak | `Y` / `B` | Press the trackpad **center** / Trackpad **ortasına** bas |
+| Rotate the bone / Kemiği döndür | Hold / basılı tut `Y` / `B` | Hold the trackpad **center** (right = clockwise, left = counter-clockwise) / Trackpad **ortasını** basılı tut |
+| Delete the held bone / Eldeki kemiği sil | `L3` / `R3` | Trackpad **center** on the hand holding the bone / Kemiği tutan eldeki trackpad **ortası** |
+| Walk / Yürüme | Left thumbstick / Sol joystick | Press and hold the **left trackpad edge** / **Sol trackpad kenarını** basılı tut |
+| Turn / Dönme | Right thumbstick / Sağ joystick | Press the **right trackpad** left or right edge / **Sağ trackpad**'in sol veya sağ kenarına bas |
+
+A thumb resting on the trackpad does nothing; only **pressing** it does. / Trackpad'e yalnızca dokunmak bir şey yapmaz; **basmak** gerekir.
+
+---
+
 ## 🖥️ PC / Unity Editor Test Controls / PC Test Kontrolleri
 
 You can test all features in the Unity Editor without a VR headset using `DesktopTestController`:

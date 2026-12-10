@@ -1321,24 +1321,13 @@ namespace AnatomiVR.Bones
                 return true;
             }
 
-            // 2. Meta Quest 3S / OpenXR Kumanda:
-            // Sol Kumanda [X] (primaryButton) veya Sağ Kumanda [A] (primaryButton)
+            // 2. VR Kumanda: Quest'te Sol [X] / Sağ [A], HTC Vive'da menü tuşu (bkz. VRControllerInput).
             // (Not: Y ve B tuşları kemiği havada sabitlemek ve döndürmek için ayrılmıştır!)
-            bool vrPrimaryNow = false;
-
+            // VR controller: X / A on Quest, the menu button on HTC Vive (see VRControllerInput).
             var leftHand = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.LeftHand);
-            if (leftHand.isValid)
-            {
-                if (leftHand.TryGetFeatureValue(UnityEngine.XR.CommonUsages.primaryButton, out bool leftX) && leftX)
-                    vrPrimaryNow = true;
-            }
-
             var rightHand = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.RightHand);
-            if (rightHand.isValid)
-            {
-                if (rightHand.TryGetFeatureValue(UnityEngine.XR.CommonUsages.primaryButton, out bool rightA) && rightA)
-                    vrPrimaryNow = true;
-            }
+            bool vrPrimaryNow = AnatomiVR.XR.VRControllerInput.PinsButton(leftHand) ||
+                                AnatomiVR.XR.VRControllerInput.PinsButton(rightHand);
 
             bool justPressed = vrPrimaryNow && !_prevVrPrimaryStateGlobal;
             bool justReleased = !vrPrimaryNow && _prevVrPrimaryStateGlobal;

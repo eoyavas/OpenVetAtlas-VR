@@ -212,11 +212,11 @@ Yeni indirilen bir projenin ilk açılışında Unity, Android için Meta Quest 
 
 > The APK builder checks **Meta Quest Support** and stops with a message if it is still off. / APK oluşturucu **Meta Quest Support**'u kontrol eder; hâlâ kapalıysa bir mesajla durur.
 
-### 5.3 Optional: Anatomi VR preferences / İsteğe bağlı: Anatomi VR tercihleri
+### 5.3 Optional: OpenVetAtlas preferences / İsteğe bağlı: OpenVetAtlas tercihleri
 
-**Edit → Preferences → Anatomi VR** contains per-computer settings (not shared with others):
+**Edit → Preferences → OpenVetAtlas** contains per-computer settings (not shared with others):
 
-**Edit → Preferences → Anatomi VR** bilgisayara özel ayarları içerir (başkalarıyla paylaşılmaz):
+**Edit → Preferences → OpenVetAtlas** bilgisayara özel ayarları içerir (başkalarıyla paylaşılmaz):
 
 | Setting / Ayar | Default / Varsayılan | Purpose / Amaç |
 | :--- | :--- | :--- |
@@ -234,7 +234,7 @@ Proje, laboratuvarın tamamını sizin için kuran bir editör aracı içerir.
 
 **EN**
 1. Make sure the **MainLab** scene is open (section 4, step 8).
-2. In the top menu click **`Tools → Anatomi VR → Otomatik Sistem Kurulumu`**.
+2. In the top menu click **`Tools → OpenVetAtlas Tools → Full System Setup`**.
 3. Wait until the **Console** shows:
    ```text
    [AnatomySetupTool] ✅ Kurulum tamamlandı ve sahne kaydedildi.
@@ -253,7 +253,7 @@ The Console also prints one `[BoneSize]` line per bone with its size in cm and i
 
 **TR**
 1. **MainLab** sahnesinin açık olduğundan emin olun (bölüm 4, adım 8).
-2. Üst menüden **`Tools → Anatomi VR → Otomatik Sistem Kurulumu`**'na tıklayın.
+2. Üst menüden **`Tools → OpenVetAtlas Tools → Full System Setup`**'a tıklayın.
 3. **Console**'da şu satırı görene kadar bekleyin:
    ```text
    [AnatomySetupTool] ✅ Kurulum tamamlandı ve sahne kaydedildi.
@@ -467,7 +467,7 @@ In the app, **[B]** (VR: **hold X / A**) turns the region colors off and on; a s
 ### 9.2 Register with "Add New Bone" / "Add New Bone" ile kaydetme
 
 **EN**
-1. After the import a dialog offers **Add New Bone'u aç / Open Add New Bone** — click it. (Or open **`Tools → Anatomi VR → Add New Bone`** and pick the model from the **Model** list.)
+1. After the import a dialog offers **Add New Bone'u aç / Open Add New Bone** — click it. (Or open **`Tools → OpenVetAtlas Tools → Add New Bone`** and pick the model from the **Model** list.)
 2. Check the five sections of the window:
    | Section | What to check |
    | :--- | :--- |
@@ -477,10 +477,10 @@ In the app, **[B]** (VR: **hold X / A**) turns the region colors off and on; a s
    | **4. Blender Pin_* empties** | Lists the pins that will be created; warns about names like `Empty.001`. |
    | **5. Menu & registration** | Built-in names (table in 8.5) have a fixed region. Other names: choose the region and type the Latin menu name. |
 3. Click **Kaydet: Prefab + Menü + Addressables / Register**. The prefab, the menu entry and the Addressable entry are created; the bone is now unlocked in the menu.
-4. Run **`Tools → Anatomi VR → Otomatik Sistem Kurulumu`** once more to refresh the scene, then test with **▶ Play** (section 7).
+4. Run **`Tools → OpenVetAtlas Tools → Full System Setup`** once more to refresh the scene, then test with **▶ Play** (section 7).
 
 **TR**
-1. İçe aktarmadan sonra açılan diyalogda **Add New Bone'u aç / Open Add New Bone**'a tıklayın. (Veya **`Tools → Anatomi VR → Add New Bone`** açıp **Model** listesinden modeli seçin.)
+1. İçe aktarmadan sonra açılan diyalogda **Add New Bone'u aç / Open Add New Bone**'a tıklayın. (Veya **`Tools → OpenVetAtlas Tools → Add New Bone`** açıp **Model** listesinden modeli seçin.)
 2. Penceredeki beş bölümü kontrol edin:
    | Bölüm | Kontrol |
    | :--- | :--- |
@@ -490,7 +490,7 @@ In the app, **[B]** (VR: **hold X / A**) turns the region colors off and on; a s
    | **4. Blender Pin_* empty'leri** | Oluşacak pinleri listeler; `Empty.001` gibi adlar için uyarır. |
    | **5. Menü ve kayıt** | Hazır adların (8.5'teki tablo) bölgesi sabittir. Diğer adlarda bölgeyi seçip Latince menü adını yazın. |
 3. **Kaydet: Prefab + Menü + Addressables / Register**'a tıklayın. Prefab, menü kaydı ve Addressables kaydı oluşturulur; kemik artık menüde açıktır.
-4. Sahneyi yenilemek için **`Tools → Anatomi VR → Otomatik Sistem Kurulumu`**'nu bir kez daha çalıştırın, ardından **▶ Play** ile test edin (bölüm 7).
+4. Sahneyi yenilemek için **`Tools → OpenVetAtlas Tools → Full System Setup`**'ı bir kez daha çalıştırın, ardından **▶ Play** ile test edin (bölüm 7).
 
 > Bones that are not in the built-in table are saved in `Assets/Data/BoneCatalog.asset` (region + menu name). / Hazır tabloda olmayan kemikler `Assets/Data/BoneCatalog.asset` dosyasına (bölge + menü adı) kaydedilir.
 
@@ -504,13 +504,13 @@ In the app, **[B]** (VR: **hold X / A**) turns the region colors off and on; a s
 
 **EN**
 * **Update:** export again with the **same file name** over the old file. Unity shows a dialog; choose **Yalnızca bunları güncelle / Rebuild these only**. Pins from the new FBX replace the old ones.
-* **Remove:** delete the `.fbx` (and its `.meta`) from `Assets/Models/Bones/`. The next **Otomatik Sistem Kurulumu** or APK build moves its prefab to the Recycle Bin, removes its Addressable entry and shows it locked in the menu.
-* **Edit pins in Unity without Blender:** **`Tools → Anatomi VR → Anatomik Etiket (Pin) Düzenleyici`** (see Wiki 3, section 5).
+* **Remove:** delete the `.fbx` (and its `.meta`) from `Assets/Models/Bones/`. The next **Full System Setup** or APK build moves its prefab to the Recycle Bin, removes its Addressable entry and shows it locked in the menu.
+* **Edit pins in Unity without Blender:** **`Tools → OpenVetAtlas Tools → Anatomical Pin Editor`** (see Wiki 3, section 5).
 
 **TR**
 * **Güncelleme:** aynı **dosya adıyla** eski dosyanın üzerine yeniden export edin. Unity bir diyalog gösterir; **Yalnızca bunları güncelle / Rebuild these only**'yi seçin. Yeni FBX'teki pinler eskilerin yerine geçer.
-* **Kaldırma:** `.fbx` dosyasını (ve `.meta`'sını) `Assets/Models/Bones/` içinden silin. Bir sonraki **Otomatik Sistem Kurulumu** veya APK derlemesi prefab'ı Geri Dönüşüm Kutusu'na taşır, Addressables kaydını kaldırır ve kemik menüde kilitli görünür.
-* **Pinleri Blender'sız Unity'de düzenleme:** **`Tools → Anatomi VR → Anatomik Etiket (Pin) Düzenleyici`** (bkz. Wiki 3, bölüm 5).
+* **Kaldırma:** `.fbx` dosyasını (ve `.meta`'sını) `Assets/Models/Bones/` içinden silin. Bir sonraki **Full System Setup** veya APK derlemesi prefab'ı Geri Dönüşüm Kutusu'na taşır, Addressables kaydını kaldırır ve kemik menüde kilitli görünür.
+* **Pinleri Blender'sız Unity'de düzenleme:** **`Tools → OpenVetAtlas Tools → Anatomical Pin Editor`** (bkz. Wiki 3, bölüm 5).
 
 ### 9.5 Share the bone on GitHub / Kemiği GitHub'da paylaşma
 
@@ -532,10 +532,10 @@ In the app, **[B]** (VR: **hold X / A**) turns the region colors off and on; a s
 
 **EN**
 1. Save your work (**Ctrl+S**) and make sure the Console has no red errors (click **Clear** first, then check).
-2. Click **`Tools → Anatomi VR → Quest VR APK Oluştur`**.
+2. Click **`Tools → OpenVetAtlas Tools → Build Quest VR APK`**.
 3. The builder runs automatically:
    1. Applies the Android / OpenXR / Quest settings and switches to Android if needed.
-   2. Runs the full **Otomatik Sistem Kurulumu** (section 6).
+   2. Runs **Full System Setup** (section 6).
    3. Checks that **Meta Quest Support** is on (section 5.2).
    4. Picks the next version number and increases the internal version code.
    5. Builds the **Addressables** (bone bundles).
@@ -545,7 +545,7 @@ In the app, **[B]** (VR: **hold X / A**) turns the region colors off and on; a s
    ```text
    [AutoBuilder] [OpenVetAtlas Auto-Build] 4/4: APK BAŞARIYLA OLUŞTURULDU! Dosya: …\Builds\OpenVetAtlasVR_V1.apk | … | Boyut: … MB
    ```
-6. The APK is in the project's **`Builds`** folder (or the folder set in *Preferences → Anatomi VR*). File names count up automatically:
+6. The APK is in the project's **`Builds`** folder (or the folder set in *Preferences → OpenVetAtlas*). File names count up automatically:
    ```text
    Builds\OpenVetAtlasVR_V1.apk
    Builds\OpenVetAtlasVR_V2.apk
@@ -555,10 +555,10 @@ In the app, **[B]** (VR: **hold X / A**) turns the region colors off and on; a s
 
 **TR**
 1. Çalışmanızı kaydedin (**Ctrl+S**) ve Console'da kırmızı hata olmadığından emin olun (önce **Clear**'a tıklayıp sonra bakın).
-2. **`Tools → Anatomi VR → Quest VR APK Oluştur`**'a tıklayın.
+2. **`Tools → OpenVetAtlas Tools → Build Quest VR APK`**'ya tıklayın.
 3. Oluşturucu otomatik olarak:
    1. Android / OpenXR / Quest ayarlarını uygular, gerekirse Android'e geçer.
-   2. Tam **Otomatik Sistem Kurulumu**'nu çalıştırır (bölüm 6).
+   2. **Full System Setup**'ı çalıştırır (bölüm 6).
    3. **Meta Quest Support**'un açık olduğunu kontrol eder (bölüm 5.2).
    4. Sıradaki sürüm numarasını seçer ve iç sürüm kodunu artırır.
    5. **Addressables**'ı (kemik paketleri) derler.
@@ -568,7 +568,7 @@ In the app, **[B]** (VR: **hold X / A**) turns the region colors off and on; a s
    ```text
    [AutoBuilder] [OpenVetAtlas Auto-Build] 4/4: APK BAŞARIYLA OLUŞTURULDU! Dosya: …\Builds\OpenVetAtlasVR_V1.apk | … | Boyut: … MB
    ```
-6. APK, projenin **`Builds`** klasöründedir (veya *Preferences → Anatomi VR*'da ayarlanan klasörde). Dosya adları otomatik artar:
+6. APK, projenin **`Builds`** klasöründedir (veya *Preferences → OpenVetAtlas*'da ayarlanan klasörde). Dosya adları otomatik artar:
    ```text
    Builds\OpenVetAtlasVR_V1.apk
    Builds\OpenVetAtlasVR_V2.apk
@@ -632,7 +632,7 @@ In the app, **[B]** (VR: **hold X / A**) turns the region colors off and on; a s
 | Gradle: *"Unable to establish loopback connection"* | Windows Firewall / antivirus / VPN blocks Unity's Java from connecting to the local computer. Allow `java.exe` from `…\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\` (or pause the VPN) and build again. / Güvenlik duvarı / antivirüs / VPN, Unity'nin Java'sının yerel bağlantısını engelliyor. `…\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\` içindeki `java.exe`'ye izin verin (veya VPN'i durdurun) ve tekrar derleyin. |
 | Gradle fails with path errors / yol hataları | Move the project to a short path without spaces or Turkish characters (e.g. `C:\Projects\OpenVetAtlas-VR`). / Projeyi boşluksuz, Türkçe karaktersiz kısa bir yola taşıyın. |
 | App installs but shows a black screen or does not start on Quest / Gözlükte siyah ekran veya açılmıyor | **Meta Quest Support** was off during the build (section 5.2). Fix it and build again. / Derlemede **Meta Quest Support** kapalıydı; düzeltip yeniden derleyin. |
-| Bone missing in the menu / Kemik menüde yok | Run **`Tools → Anatomi VR → Kemik Kataloğunu Doğrula`** and read the Console: wrong file name or no region → rename the file or register it with *Add New Bone*. / Console'u okuyun: dosya adı yanlış veya bölgesi yok → dosyayı yeniden adlandırın veya *Add New Bone* ile kaydedin. |
+| Bone missing in the menu / Kemik menüde yok | Run **`Tools → OpenVetAtlas Tools → Validate Bone Catalog`** and read the Console: wrong file name or no region → rename the file or register it with *Add New Bone*. / Console'u okuyun: dosya adı yanlış veya bölgesi yok → dosyayı yeniden adlandırın veya *Add New Bone* ile kaydedin. |
 | Bone far too small or too big / Kemik çok küçük veya çok büyük | Check *Dimensions* in Blender (section 8.1) and re-export. The `[BoneSize]` Console line must be ≈ 2.5 × real size. / Blender'da *Dimensions*'ı kontrol edip yeniden export edin. `[BoneSize]` ≈ 2,5 × gerçek boyut olmalı. |
 | App stutters when a bone is spawned / Kemik çağrılınca takılma | The mesh is too heavy → Decimate (section 8.3). / Mesh çok ağır → Decimate (bölüm 8.3). |
 | Strange pins such as "Empty 001" / "Empty 001" gibi tuhaf pinler | Delete extra Empties, cameras and lights in Blender, rename pins with `Pin_` and re-export (section 8.4). / Blender'da fazla Empty/kamera/ışıkları silin, pinleri `Pin_` ile adlandırıp yeniden export edin. |
@@ -644,12 +644,13 @@ In the app, **[B]** (VR: **hold X / A**) turns the region colors off and on; a s
 
 | Menu / Menü | Purpose / Amaç |
 | :--- | :--- |
-| `Tools → Anatomi VR → Otomatik Sistem Kurulumu` | Full setup: prefabs (2.5× real size), menu, Addressables, scene; removes bones whose model was deleted. / Tam kurulum; modeli silinen kemikleri temizler. |
-| `Tools → Anatomi VR → Add New Bone` | Check and register one bone. / Tek kemiği kontrol et ve kaydet. |
-| `Tools → Anatomi VR → Tüm Kemikleri Yeniden Üret (Rebuild All Bones)` | Rebuild all bone prefabs, menu and Addressables (scene unchanged). / Tüm kemik prefab'larını, menüyü ve Addressables'ı yeniden üret (sahne değişmez). |
-| `Tools → Anatomi VR → Anatomik Etiket (Pin) Düzenleyici` | Place / edit pins inside Unity. / Unity içinde pin yerleştir/düzenle. |
-| `Tools → Anatomi VR → Kemik Kataloğunu Doğrula (Validate Bone Catalog)` | Read-only report of all bone models (Console). / Tüm kemik modellerinin salt okunur raporu. |
-| `Tools → Anatomi VR → Quest VR APK Oluştur` | Build `Builds/OpenVetAtlasVR_V{n}.apk`. / APK üret. |
+| `Tools → OpenVetAtlas Tools → Full System Setup` | Full setup: prefabs (2.5× real size), menu, Addressables, scene; removes bones whose model was deleted. / Tam kurulum; modeli silinen kemikleri temizler. |
+| `Tools → OpenVetAtlas Tools → Add New Bone` | Check and register one bone. / Tek kemiği kontrol et ve kaydet. |
+| `Tools → OpenVetAtlas Tools → Rebuild All Bones` | Rebuild all bone prefabs, menu and Addressables (scene unchanged). / Tüm kemik prefab'larını, menüyü ve Addressables'ı yeniden üret (sahne değişmez). |
+| `Tools → OpenVetAtlas Tools → Anatomical Pin Editor` | Place / edit pins inside Unity. / Unity içinde pin yerleştir/düzenle. |
+| `Tools → OpenVetAtlas Tools → Validate Bone Catalog` | Read-only report of all bone models (Console). / Tüm kemik modellerinin salt okunur raporu. |
+| `Tools → OpenVetAtlas Tools → Build Quest VR APK` | Build `Builds/OpenVetAtlasVR_V{n}.apk`. / APK üret. |
+| `Tools → OpenVetAtlas Tools → Build PC VR (Windows)` | Build `Builds/PC/OpenVetAtlasVR_PC_V{n}/` for HTC Vive / Vive Pro and other PC VR headsets (run with SteamVR; share the whole folder). Switches the active platform to Windows. / HTC Vive / Vive Pro ve diğer PC VR gözlükleri için Windows derlemesi (SteamVR ile çalışır; klasörün tamamını paylaşın). Aktif platformu Windows'a geçirir. |
 
 | Path / Yol | Content / İçerik |
 | :--- | :--- |

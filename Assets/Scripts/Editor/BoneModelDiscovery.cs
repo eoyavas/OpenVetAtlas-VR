@@ -166,7 +166,7 @@ namespace AnatomiVR.Editor
 
         // ───────────────────────── Validation report ─────────────────────────
 
-        private const string ValidateMenuPath = "Tools/Anatomi VR/Kemik Kataloğunu Doğrula (Validate Bone Catalog)";
+        private const string ValidateMenuPath = "Tools/OpenVetAtlas Tools/Validate Bone Catalog";
 
         /// <summary>
         /// Logs every discovered bone (key, model, material, prefab, menu region) and every naming
@@ -189,7 +189,7 @@ namespace AnatomiVR.Editor
                               $"Prefab={(prefabExists ? "yes" : "no")} | Region={region ?? "—"}");
                 if (region == null)
                 {
-                    problems.Add($"'{m.Key}': menüde bölgesi yok / has no menu region — use Tools/Anatomi VR/Add New Bone.");
+                    problems.Add($"'{m.Key}': menüde bölgesi yok / has no menu region — use Tools/OpenVetAtlas Tools/Add New Bone.");
                 }
             }
 

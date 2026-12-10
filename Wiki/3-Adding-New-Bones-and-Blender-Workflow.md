@@ -1,8 +1,8 @@
 # 🦴 3. Adding New Bones & Blender Workflow / Yeni Kemik ve Pin Ekleme Rehberi
 
-**OpenVetAtlas VR (oVa)** discovers bone models from their **file name** inside the Unity project. Any contributor can add a bone on any operating system: copy the model into `Assets/Models/Bones/`, open **`Tools -> Anatomi VR -> Add New Bone`**, check the report and click **Register**. No C# changes and no external folders are needed.
+**OpenVetAtlas VR (oVa)** discovers bone models from their **file name** inside the Unity project. Any contributor can add a bone on any operating system: copy the model into `Assets/Models/Bones/`, open **`Tools -> OpenVetAtlas Tools -> Add New Bone`**, check the report and click **Register**. No C# changes and no external folders are needed.
 
-**OpenVetAtlas VR (oVa)**, kemik modellerini Unity projesi içindeki **dosya adından** tanır. Her katkıcı, işletim sistemi fark etmeksizin yeni bir kemik ekleyebilir: modeli `Assets/Models/Bones/` klasörüne kopyalayın, **`Tools -> Anatomi VR -> Add New Bone`** penceresini açın, raporu kontrol edin ve **Kaydet (Register)** butonuna basın. C# kodu değiştirmek veya harici bir klasör kullanmak gerekmez.
+**OpenVetAtlas VR (oVa)**, kemik modellerini Unity projesi içindeki **dosya adından** tanır. Her katkıcı, işletim sistemi fark etmeksizin yeni bir kemik ekleyebilir: modeli `Assets/Models/Bones/` klasörüne kopyalayın, **`Tools -> OpenVetAtlas Tools -> Add New Bone`** penceresini açın, raporu kontrol edin ve **Kaydet (Register)** butonuna basın. C# kodu değiştirmek veya harici bir klasör kullanmak gerekmez.
 
 > **New to Unity or Blender? / Unity veya Blender'da yeni misiniz?** The full step-by-step guide (installation, Blender units, export settings, APK) is [TUTORIAL.md](../TUTORIAL.md); this page is the short reference. / Kurulumdan Blender ayarlarına ve APK'ya kadar adım adım rehber [TUTORIAL.md](../TUTORIAL.md) dosyasındadır; bu sayfa kısa başvuru kaynağıdır.
 
@@ -83,7 +83,7 @@ Listede olmayan adlar da (ör. `Dog_OsPenis.fbx`) kabul edilir: **Add New Bone**
 
 ## ➕ 3. Registering the Bone in Unity / Kemiğin Unity'de Kaydedilmesi
 
-Open / Açın: **`Tools -> Anatomi VR -> Add New Bone`**, select the model from the **Model** list (or select it in the Project window first) and check the five sections:
+Open / Açın: **`Tools -> OpenVetAtlas Tools -> Add New Bone`**, select the model from the **Model** list (or select it in the Project window first) and check the five sections:
 
 | Section / Bölüm | What it checks / Kontrol |
 | :--- | :--- |
@@ -102,9 +102,9 @@ Click **"Kaydet: Prefab + Menü + Addressables / Register"**. The tool:
 3. Regenerates the menu data (`Assets/Data/*_MenuData.asset`, `AnatomyMenu_All.asset`) — the bone is now **unlocked** in the Smart Screen. / Menü verisini yeniden üretir — kemik Akıllı Ekran'da **açılır**.
 4. Adds/updates the Addressable entry `{Key}` in *Default Local Group*. / *Default Local Group* içine `{Key}` Addressable kaydını ekler.
 
-The open scene is **not** modified. Edit-mode preview buttons in `MainLab` refresh the next time **`Tools -> Anatomi VR -> Otomatik Sistem Kurulumu`** is run.
+The open scene is **not** modified. Edit-mode preview buttons in `MainLab` refresh the next time **`Tools -> OpenVetAtlas Tools -> Full System Setup`** is run.
 
-Açık sahne **değiştirilmez**. `MainLab` içindeki düzenleme modu önizleme butonları bir sonraki **Otomatik Sistem Kurulumu** çalıştırıldığında güncellenir.
+Açık sahne **değiştirilmez**. `MainLab` içindeki düzenleme modu önizleme butonları bir sonraki **Full System Setup** çalıştırıldığında güncellenir.
 
 **Files to commit / Commit edilecek dosyalar:** the model (+ `.meta`), `Assets/Prefabs/Bones/{Key}.prefab` (+ `.meta`), `Assets/Data/*.asset` (incl. `BoneCatalog.asset` for non-built-in bones) and `Assets/AddressableAssetsData/AssetGroups/Default Local Group.asset`.
 
@@ -121,17 +121,17 @@ When the **content** of a model in `Assets/Models/Bones/` changes (re-export or 
 **Registered bones (prefab and menu region exist) / Kayıtlı kemikler (prefab'ı ve menü bölgesi olan):**
 * **Yalnızca bunları güncelle / Rebuild these only** *(default)* — rebuilds only the prefabs of the models in this import, then the menu data and Addressables. Other bone prefabs and the scene are not changed. / *(varsayılan)* Yalnızca bu içe aktarmadaki modellerin prefab'larını, ardından menü verisini ve Addressables'ı günceller; diğer kemik prefab'larına ve sahneye dokunulmaz.
 * **Daha sonra / Later** — nothing happens. / Hiçbir şey yapılmaz.
-* **Tüm kemikleri yeniden üret / Rebuild all bones** — rebuilds every bone prefab (same as the menu command `Tools -> Anatomi VR -> Tüm Kemikleri Yeniden Üret (Rebuild All Bones)`). Use it only on purpose: it can also change prefabs of bones you did not touch. / Tüm kemik prefab'larını yeniden üretir (menüdeki *Tüm Kemikleri Yeniden Üret* komutuyla aynı). Yalnızca bilinçli olarak kullanın: dokunmadığınız kemiklerin prefab'larını da değiştirebilir.
+* **Tüm kemikleri yeniden üret / Rebuild all bones** — rebuilds every bone prefab (same as the menu command `Tools -> OpenVetAtlas Tools -> Rebuild All Bones`). Use it only on purpose: it can also change prefabs of bones you did not touch. / Tüm kemik prefab'larını yeniden üretir (menüdeki *Tüm Kemikleri Yeniden Üret* komutuyla aynı). Yalnızca bilinçli olarak kullanın: dokunmadığınız kemiklerin prefab'larını da değiştirebilir.
 
 **New bones (no prefab or no menu region yet) / Yeni kemikler (henüz prefab'ı veya menü bölgesi olmayan):** a second dialog offers **Add New Bone'u aç / Open Add New Bone**, with the model already selected (section 3). / İkinci bir diyalog, model seçili olarak **Add New Bone** penceresini açmayı önerir (bölüm 3).
 
-To turn these dialogs off, untick the option under *Preferences -> Anatomi VR*. / Bu diyalogları kapatmak için *Preferences -> Anatomi VR* altındaki seçeneği kaldırın.
+To turn these dialogs off, untick the option under *Preferences -> OpenVetAtlas*. / Bu diyalogları kapatmak için *Preferences -> OpenVetAtlas* altındaki seçeneği kaldırın.
 
 Landmarks: if the new FBX contains `Pin_*` empties they replace the prefab's landmarks; otherwise landmarks saved with the Pin Editor are kept.
 
 Etiketler: yeni FBX `Pin_*` içeriyorsa prefab'daki etiketlerin yerine geçer; içermiyorsa Pin Düzenleyici ile kaydedilen etiketler korunur.
 
-**Removing a bone / Kemiği kaldırma:** delete the `.fbx` (and its `.meta`) from `Assets/Models/Bones/`. The next **Otomatik Sistem Kurulumu** or APK build moves the orphan prefab to the Recycle Bin, removes its Addressable entry and shows the bone locked `[ - ]` in the menu. / `.fbx` dosyasını (ve `.meta`'sını) silin. Bir sonraki **Otomatik Sistem Kurulumu** veya APK derlemesi sahipsiz prefab'ı Geri Dönüşüm Kutusu'na taşır, Addressables kaydını kaldırır ve kemik menüde kilitli `[ - ]` görünür.
+**Removing a bone / Kemiği kaldırma:** delete the `.fbx` (and its `.meta`) from `Assets/Models/Bones/`. The next **Full System Setup** or APK build moves the orphan prefab to the Recycle Bin, removes its Addressable entry and shows the bone locked `[ - ]` in the menu. / `.fbx` dosyasını (ve `.meta`'sını) silin. Bir sonraki **Full System Setup** veya APK derlemesi sahipsiz prefab'ı Geri Dönüşüm Kutusu'na taşır, Addressables kaydını kaldırır ve kemik menüde kilitli `[ - ]` görünür.
 
 ---
 
@@ -141,7 +141,7 @@ You can also add, rename, move, or delete anatomical landmarks directly inside t
 
 Blender'ı açmadan anatomik noktaları doğrudan Unity içinde ekleyebilir, yeniden adlandırabilir, taşıyabilir veya silebilirsiniz:
 
-1. Open **`Tools -> Anatomi VR -> Anatomik Etiket (Pin) Düzenleyici`**. The list contains every prefab in `Assets/Prefabs/Bones/`. / Liste `Assets/Prefabs/Bones/` içindeki tüm prefab'ları içerir.
+1. Open **`Tools -> OpenVetAtlas Tools -> Anatomical Pin Editor`**. The list contains every prefab in `Assets/Prefabs/Bones/`. / Liste `Assets/Prefabs/Bones/` içindeki tüm prefab'ları içerir.
 2. Select the bone and click **"🔍 Sahneye Çağır ve Odaklan"**.
 3. Type the Latin name in **"Yeni Etiket Adı (Latince)"** and click **"🖱️ Yüzeye Tıklayarak Pin Ekleme Modunu Aç"**.
 4. **Left-click** on the bone surface in the Scene View to place the pin. / Scene ekranında kemik yüzeyine **sol tıklayın**.
@@ -178,12 +178,13 @@ Enable it under / Açmak için: **`Unity -> Settings (macOS) / Edit -> Preferenc
 
 | Menu / Menü | Purpose / Amaç |
 | :--- | :--- |
-| `Tools -> Anatomi VR -> Otomatik Sistem Kurulumu` | Full setup: URP, materials, removes prefabs whose model was deleted, all bone prefabs, menu data, scene (rebuilt and saved), Addressables. / Tam kurulum: modeli silinmiş prefab'ları kaldırır, sahne yeniden oluşturulur ve kaydedilir. |
-| `Tools -> Anatomi VR -> Add New Bone` | Validate and register one bone (scene untouched). / Tek kemiği doğrula ve kaydet. |
-| `Tools -> Anatomi VR -> Tüm Kemikleri Yeniden Üret (Rebuild All Bones)` | Rebuild every bone prefab, menu data and Addressables (scene untouched). / Tüm kemik prefab'larını, menü verisini ve Addressables'ı yeniden üretir (sahne değişmez). |
-| `Tools -> Anatomi VR -> Anatomik Etiket (Pin) Düzenleyici` | Click-to-place landmark editor. / Yüzeye tıklayarak pin düzenleyici. |
-| `Tools -> Anatomi VR -> Quest VR APK Oluştur` | Auto-versioned Meta Quest APK (see [4. APK Build](4-APK-Build-and-Quest-Installation)). |
-| `Tools -> Anatomi VR -> Kemik Kataloğunu Doğrula (Validate Bone Catalog)` | Read-only report of every bone model, key, material, prefab, region and naming problem (Console). / Salt okunur katalog raporu (Console). |
+| `Tools -> OpenVetAtlas Tools -> Full System Setup` | Full setup: URP, materials, removes prefabs whose model was deleted, all bone prefabs, menu data, scene (rebuilt and saved), Addressables. / Tam kurulum: modeli silinmiş prefab'ları kaldırır, sahne yeniden oluşturulur ve kaydedilir. |
+| `Tools -> OpenVetAtlas Tools -> Add New Bone` | Validate and register one bone (scene untouched). / Tek kemiği doğrula ve kaydet. |
+| `Tools -> OpenVetAtlas Tools -> Rebuild All Bones` | Rebuild every bone prefab, menu data and Addressables (scene untouched). / Tüm kemik prefab'larını, menü verisini ve Addressables'ı yeniden üretir (sahne değişmez). |
+| `Tools -> OpenVetAtlas Tools -> Anatomical Pin Editor` | Click-to-place landmark editor. / Yüzeye tıklayarak pin düzenleyici. |
+| `Tools -> OpenVetAtlas Tools -> Build Quest VR APK` | Auto-versioned Meta Quest APK (see [4. APK Build](4-APK-Build-and-Quest-Installation)). |
+| `Tools -> OpenVetAtlas Tools -> Build PC VR (Windows)` | Auto-versioned Windows PC VR build for HTC Vive / Vive Pro (SteamVR); controls in [1. User Guide](1-User-Guide-and-VR-Controls). / HTC Vive / Vive Pro için Windows derlemesi. |
+| `Tools -> OpenVetAtlas Tools -> Validate Bone Catalog` | Read-only report of every bone model, key, material, prefab, region and naming problem (Console). / Salt okunur katalog raporu (Console). |
 
 | Problem / Sorun | Fix / Çözüm |
 | :--- | :--- |

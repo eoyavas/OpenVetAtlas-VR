@@ -11,7 +11,7 @@
 //                        Assets/Models/Bones.
 //   • BoneCatalog.asset (Assets/Data/BoneCatalog.asset) — committed, shared
 //                        list of EXTRA bones that contributors add with
-//                        "Tools/Anatomi VR/Add New Bone" (bone stem → region).
+//                        "Tools/OpenVetAtlas Tools/Add New Bone" (bone stem → region).
 //
 // Addressable key   = "{AnimalCode}_{BoneStem}"  (e.g. Dog_Humerus).
 // Model file name   = "{AnimalCode}_{BoneStem}.fbx|obj" in Assets/Models/Bones.

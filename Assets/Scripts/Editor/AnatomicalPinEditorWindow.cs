@@ -12,7 +12,7 @@ namespace AnatomiVR.Editor
     /// Unity Scene ekranında fare ile doğrudan kemik yüzeyine tıklayarak (Click-to-Place) veya
     /// 3B oklarla (PositionHandle) sürükleyerek manuel olarak yerleştirmeyi ve Prefab'a kaydetmeyi sağlayan araç.
     /// 
-    /// Menü: Tools → Anatomi VR → Anatomik Etiket (Pin) Düzenleyici
+    /// Menü: Tools → OpenVetAtlas Tools → Anatomical Pin Editor
     /// </summary>
     public class AnatomicalPinEditorWindow : EditorWindow
     {
@@ -28,7 +28,7 @@ namespace AnatomiVR.Editor
         private float _defaultNormalOffset = 0.08f; // Dünya biriminde ~8 cm dışarı
         private Vector2 _scrollPos;
 
-        [MenuItem("Tools/Anatomi VR/Anatomik Etiket (Pin) Düzenleyici", priority = 5)]
+        [MenuItem("Tools/OpenVetAtlas Tools/Anatomical Pin Editor", priority = 5)]
         public static void OpenWindow()
         {
             var win = GetWindow<AnatomicalPinEditorWindow>("Anatomik Pin Aracı");
@@ -120,8 +120,8 @@ namespace AnatomiVR.Editor
             EditorGUILayout.LabelField("1. Düzenlenecek Kemik Prefab'ı", EditorStyles.boldLabel);
             if (_bonePrefabPaths.Length == 0)
             {
-                EditorGUILayout.HelpBox($"'{BoneModelDiscovery.BonePrefabsFolder}' içinde prefab yok. Önce 'Tools/Anatomi VR/Add New Bone' ile kemik ekleyin.\n" +
-                                        "No bone prefabs yet. Add one with 'Tools/Anatomi VR/Add New Bone' first.", MessageType.Warning);
+                EditorGUILayout.HelpBox($"'{BoneModelDiscovery.BonePrefabsFolder}' içinde prefab yok. Önce 'Tools/OpenVetAtlas Tools/Add New Bone' ile kemik ekleyin.\n" +
+                                        "No bone prefabs yet. Add one with 'Tools/OpenVetAtlas Tools/Add New Bone' first.", MessageType.Warning);
                 EditorGUILayout.EndVertical();
                 return;
             }

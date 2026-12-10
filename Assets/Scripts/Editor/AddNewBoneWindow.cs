@@ -2,7 +2,7 @@
 // AddNewBoneWindow.cs
 // Location: Assets/Scripts/Editor/AddNewBoneWindow.cs
 //
-// Menu: Tools/Anatomi VR/Add New Bone
+// Menu: Tools/OpenVetAtlas Tools/Add New Bone
 //
 // Registers a bone model that is already inside Assets/Models/Bones:
 //   1. validates the file name ({Animal}_{BoneStem}.fbx|obj),
@@ -26,7 +26,7 @@ namespace AnatomiVR.Editor
 {
     public class AddNewBoneWindow : EditorWindow
     {
-        private const string MenuPath = "Tools/Anatomi VR/Add New Bone";
+        private const string MenuPath = "Tools/OpenVetAtlas Tools/Add New Bone";
 
         // Above this, a single index buffer needs 32-bit indices.
         private const int UInt16VertexLimit = 65535;
@@ -344,7 +344,7 @@ namespace AnatomiVR.Editor
             {
                 EditorGUILayout.HelpBox(a.PrefabExists
                     ? "Pin_* yok: prefab'daki mevcut etiketler korunur. / No Pin_* empties: existing prefab landmarks are kept."
-                    : "Pin_* yok: varsayılan etiketler oluşturulur; sonra Pin Düzenleyici ile düzenleyin. / " +
+                    : "Pin_* yok: varsayılan etiketler oluşturulur; sonra Anatomical Pin Editor ile düzenleyin. / " +
                       "No Pin_* empties: default landmarks are generated; refine them with the Pin editor.",
                     MessageType.None);
                 return;
@@ -515,7 +515,7 @@ namespace AnatomiVR.Editor
                     {
                         EditorUtility.DisplayDialog("Anatomi VR",
                             $"'{key}' kaydedildi ({region}).\n'{key}' registered ({region}).\n\n" +
-                            "Sahnedeki düzenleme önizleme butonları bir sonraki 'Otomatik Sistem Kurulumu' ile güncellenir.\n" +
+                            "Sahnedeki düzenleme önizleme butonları bir sonraki 'Full System Setup' ile güncellenir.\n" +
                             "Edit-mode preview buttons in the scene refresh on the next full setup.",
                             "Tamam / OK");
                     }

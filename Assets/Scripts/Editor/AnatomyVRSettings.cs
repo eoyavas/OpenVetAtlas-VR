@@ -4,7 +4,7 @@
 //
 // Per-machine editor settings for the Anatomi VR tooling, stored in EditorPrefs
 // (never committed to the repository). Shown under:
-//   Unity → Settings/Preferences → Anatomi VR
+//   Unity → Settings/Preferences → OpenVetAtlas
 //
 // Nothing here may contain a machine-specific default path: every default is
 // either "off" or relative to the current project folder.
@@ -71,9 +71,9 @@ namespace AnatomiVR.Editor
         [SettingsProvider]
         private static SettingsProvider CreateProvider()
         {
-            return new SettingsProvider("Preferences/Anatomi VR", SettingsScope.User)
+            return new SettingsProvider("Preferences/OpenVetAtlas", SettingsScope.User)
             {
-                label = "Anatomi VR",
+                label = "OpenVetAtlas",
                 keywords = new HashSet<string> { "Anatomi", "OpenVetAtlas", "Bone", "Kemik", "Blender", "APK", "Sync" },
                 guiHandler = _ => DrawGUI()
             };

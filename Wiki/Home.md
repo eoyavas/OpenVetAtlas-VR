@@ -25,7 +25,7 @@ Welcome to the official documentation and developer wiki for **OpenVetAtlas VR (
    * How to add new scanned bones with the `{Animal}_{Bone}.fbx` naming convention and the `Add New Bone` window, the Blender `Pin_` Empty workflow, and the Unity Click-to-Place Pin Editor Window.
    * `{Hayvan}_{Kemik}.fbx` adlandırma kuralı ve `Add New Bone` penceresi ile yeni kemik ekleme, Blender `Pin_` iş akışı ve Unity içi Yüzeye Tıklayarak Pin Yerleştirme aracı.
 5. **[📦 4. APK Build & Quest Installation / APK Derleme ve Gözlüğe Kurulum](4-APK-Build-and-Quest-Installation)**
-   * Using the `AutoBuilder` (`Tools -> Anatomi VR -> Quest VR APK Oluştur`) and installing the APK onto Meta Quest headsets via SideQuest / MQDH.
+   * Using the `AutoBuilder` (`Tools -> OpenVetAtlas Tools -> Build Quest VR APK`) and installing the APK onto Meta Quest headsets via SideQuest / MQDH.
    * Otomatik versiyonlamalı APK derleme sistemi ve Meta Quest gözlüğe kurulum adımları.
 
 ---

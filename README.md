@@ -89,10 +89,10 @@ The development process of this project utilized the **DijiLab** infrastructure,
 > **New here?** Follow the step-by-step **[TUTORIAL.md](TUTORIAL.md)** — from installing Unity Hub to running the APK on Meta Quest (including Blender bone preparation).
 
 1. Open the project in **Unity 6 (`6000.0+`)** with Android Build Support installed.
-2. For automatic scene & prefab setup: **`Tools -> Anatomi VR -> Otomatik Sistem Kurulumu`**
+2. For automatic scene & prefab setup: **`Tools -> OpenVetAtlas Tools -> Full System Setup`**
 3. For building an auto-versioned Meta Quest APK (`OpenVetAtlasVR_V2.apk`, `V3`, ... with automatic Addressables compilation and `bundleVersionCode` increment):
-   **`Tools -> Anatomi VR -> Quest VR APK Oluştur`**
-4. To add a new bone: **`Tools -> Anatomi VR -> Add New Bone`** — see [CONTRIBUTING.md](CONTRIBUTING.md).
+   **`Tools -> OpenVetAtlas Tools -> Build Quest VR APK`**
+4. To add a new bone: **`Tools -> OpenVetAtlas Tools -> Add New Bone`** — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### 📜 License and Copyright (IMPORTANT)
 The software architecture and source code of this project are open-sourced under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
@@ -138,10 +138,10 @@ Bu projenin geliştirme sürecinde, **ADÜ-BAP** tarafından desteklenen ve **Ve
 > **Yeni misiniz?** Unity Hub kurulumundan APK'nın Meta Quest'te çalışmasına kadar (Blender'da kemik hazırlama dahil) adım adım **[TUTORIAL.md](TUTORIAL.md)** rehberini izleyin.
 
 1. Projeyi **Unity 6 (`6000.0+`)** ile açın.
-2. Sahne, prefab ve materyalleri otomatik yapılandırmak için: **`Tools -> Anatomi VR -> Otomatik Sistem Kurulumu`**
+2. Sahne, prefab ve materyalleri otomatik yapılandırmak için: **`Tools -> OpenVetAtlas Tools -> Full System Setup`**
 3. Otomatik versiyonlamalı Meta Quest APK üretmek için (`OpenVetAtlasVR_V2.apk`, `V3`...):
-   **`Tools -> Anatomi VR -> Quest VR APK Oluştur`**
-4. Yeni kemik eklemek için: **`Tools -> Anatomi VR -> Add New Bone`** — bkz. [CONTRIBUTING.md](CONTRIBUTING.md).
+   **`Tools -> OpenVetAtlas Tools -> Build Quest VR APK`**
+4. Yeni kemik eklemek için: **`Tools -> OpenVetAtlas Tools -> Add New Bone`** — bkz. [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### 📜 Lisans ve Telif Hakları (ÖNEMLİ)
 Bu projenin yazılım mimarisi ve kaynak kodları **GNU Affero General Public License v3.0 (AGPL-3.0)** ile açık kaynak olarak lisanslanmıştır.

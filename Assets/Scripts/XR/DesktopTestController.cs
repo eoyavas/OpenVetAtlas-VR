@@ -309,10 +309,11 @@ namespace AnatomiVR.XR
             // - Sol Kumanda Joystick (LeftHand primary2DAxis): Her zaman oyuncuyu baktığı yöne göre yürütür.
             // - Sağ Kumanda Joystick (RightHand primary2DAxis): Kemik ELDE DEĞİLKEN oyuncunun ekranını/bakış yönünü döndürür
             //   (kemik kavrama tuşuyla elde tutulurken ise Sağ Joystick doğrudan eldeki kemiği 360° döndürür).
+            // HTC Vive'da joystick yerine trackpad kenarına basılı tutulur (bkz. VRControllerInput).
+            // On HTC Vive the trackpad edge is pressed instead of a thumbstick (see VRControllerInput).
             var leftHandDev = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.LeftHand);
-            if (leftHandDev.isValid &&
-                leftHandDev.TryGetFeatureValue(UnityEngine.XR.CommonUsages.primary2DAxis, out Vector2 leftStick) &&
-                leftStick.sqrMagnitude > 0.025f)
+            Vector2 leftStick = VRControllerInput.LocomotionAxis(leftHandDev);
+            if (leftStick.sqrMagnitude > 0.025f)
             {
                 Vector3 camFwd = _mainCam.transform.forward;
                 camFwd.y = 0f;
@@ -329,9 +330,8 @@ namespace AnatomiVR.XR
             _rigRoot.position = rigPos;
 
             var rightHandDev = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.RightHand);
-            if (rightHandDev.isValid &&
-                rightHandDev.TryGetFeatureValue(UnityEngine.XR.CommonUsages.primary2DAxis, out Vector2 rightStick) &&
-                Mathf.Abs(rightStick.x) > 0.18f)
+            Vector2 rightStick = VRControllerInput.LocomotionAxis(rightHandDev);
+            if (Mathf.Abs(rightStick.x) > 0.18f)
             {
                 _rigRoot.RotateAround(_mainCam.transform.position, Vector3.up, rightStick.x * 85f * Time.deltaTime);
             }

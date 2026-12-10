@@ -2,7 +2,7 @@
 // AnatomySetupTool.cs
 // Konum: Assets/Scripts/Editor/AnatomySetupTool.cs
 //
-// Unity üst menüsüne "Tools -> Anatomi VR -> Otomatik Sistem Kurulumu"
+// Unity üst menüsüne "Tools -> OpenVetAtlas Tools -> Full System Setup"
 // butonunu ekler. Tıklandığında:
 //   0. URP Pipeline Asset (Quest 3S: 4x MSAA, Işık/Gölge Kapalı) oluşturur ve
 //      GraphicsSettings + QualitySettings'e atar (Pembe/Magenta hatasını önler).
@@ -65,7 +65,7 @@ namespace AnatomiVR.Editor
 {
     public static class AnatomySetupTool
     {
-        private const string MenuPath              = "Tools/Anatomi VR/Otomatik Sistem Kurulumu";
+        private const string MenuPath              = "Tools/OpenVetAtlas Tools/Full System Setup";
         private const string GameManagersName      = "GameManagers";
         private const string DataFolder            = "Assets/Data";
         private const string SettingsFolder        = "Assets/Settings";
@@ -116,7 +116,7 @@ namespace AnatomiVR.Editor
 
             Undo.IncrementCurrentGroup();
             int undoGroup = Undo.GetCurrentGroup();
-            Undo.SetCurrentGroupName("Anatomi VR Otomatik Sistem Kurulumu");
+            Undo.SetCurrentGroupName("Anatomi VR Full System Setup");
 
             Debug.Log($"{LogTag} Otomatik sistem kurulumu başlatıldı...");
 
@@ -164,7 +164,7 @@ namespace AnatomiVR.Editor
         /// Rebuilds only bone data: model import settings, bone prefabs, MenuData assets and Addressable
         /// entries. Does not touch or save the scene.
         /// </summary>
-        private const string RebuildAllBonesMenuPath = "Tools/Anatomi VR/Tüm Kemikleri Yeniden Üret (Rebuild All Bones)";
+        private const string RebuildAllBonesMenuPath = "Tools/OpenVetAtlas Tools/Rebuild All Bones";
 
         /// <summary>
         /// Rebuilds EVERY bone prefab, the MenuData assets and the Addressable entries (scene untouched).
@@ -229,7 +229,7 @@ namespace AnatomiVR.Editor
                     bool run = EditorUtility.DisplayDialog(
                         "Anatomi VR",
                         "MainLab sahnesinde bake edilmiş oda modeli (YAPILAR_Unity_Baked) yok.\n" +
-                        "Otomatik Sistem Kurulumu çalıştırılsın mı? (Sahne yeniden oluşturulur ve kaydedilir.)\n\n" +
+                        "Full System Setup çalıştırılsın mı? (Sahne yeniden oluşturulur ve kaydedilir.)\n\n" +
                         "The baked room model (YAPILAR_Unity_Baked) is missing from MainLab.\n" +
                         "Run the automatic setup now? (The scene is rebuilt and saved.)",
                         "Kur / Run setup",
@@ -461,7 +461,7 @@ namespace AnatomiVR.Editor
 
         private static void EnsureBoneModelsReadable()
         {
-            // Optional: copy newer bone models from the external folder configured in Preferences → Anatomi VR (off by default)
+            // Optional: copy newer bone models from the external folder configured in Preferences → OpenVetAtlas (off by default)
             SyncDesktopBoneFbxFilesIfNewer();
 
             string[] modelGuids = AssetDatabase.FindAssets("t:Model", new[] { "Assets/Models" });
@@ -841,7 +841,7 @@ namespace AnatomiVR.Editor
         }
 
         /// <summary>
-        /// Optional external-folder sync (Preferences → Anatomi VR). Off by default.
+        /// Optional external-folder sync (Preferences → OpenVetAtlas). Off by default.
         /// Copies the newest model of every '&lt;Root&gt;/&lt;Species&gt;/&lt;System&gt;/&lt;Region&gt;/&lt;Bone&gt;/' folder to
         /// Assets/Models/Bones/{Animal}_{BoneStem}.fbx|obj. An existing model with the same key
         /// (case-insensitive, e.g. Dog_humerus.fbx) is overwritten in place so its .meta GUID is kept.
@@ -3085,12 +3085,20 @@ namespace AnatomiVR.Editor
 
         // ─────────── 6. Meta Quest 3S VR APK Otomatik Derleme (Build) ──────────
 
-        private const string QuestApkMenuPath = "Tools/Anatomi VR/Quest VR APK Oluştur";
+        private const string QuestApkMenuPath = "Tools/OpenVetAtlas Tools/Build Quest VR APK";
 
         [MenuItem(QuestApkMenuPath, priority = 10)]
         public static void BuildQuestApk()
         {
             AutoBuilder.BuildApkAutoVersion();
+        }
+
+        private const string PcVrMenuPath = "Tools/OpenVetAtlas Tools/Build PC VR (Windows)";
+
+        [MenuItem(PcVrMenuPath, priority = 11)]
+        public static void BuildPcVr()
+        {
+            PcVrBuilder.BuildPcVr();
         }
 
         internal static void PrepareSceneAndAddressablesForBuild()

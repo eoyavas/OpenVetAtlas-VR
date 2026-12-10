@@ -545,21 +545,12 @@ namespace AnatomiVR.Bones
                 }
             }
 
-            // 2. VR Kumanda Durumlarını Oku (Sol Kumanda Y = secondaryButton, Sağ Kumanda B = secondaryButton)
-            bool leftY = false;
-            bool rightB = false;
-
+            // 2. VR Kumanda Durumlarını Oku: Quest'te Sol Y / Sağ B, HTC Vive'da trackpad ortasına basma.
+            // Read the float / rotate button: Y / B on Quest, trackpad center press on HTC Vive.
             var leftHand = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.LeftHand);
-            if (leftHand.isValid)
-            {
-                leftHand.TryGetFeatureValue(UnityEngine.XR.CommonUsages.secondaryButton, out leftY);
-            }
-
             var rightHand = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.RightHand);
-            if (rightHand.isValid)
-            {
-                rightHand.TryGetFeatureValue(UnityEngine.XR.CommonUsages.secondaryButton, out rightB);
-            }
+            bool leftY = AnatomiVR.XR.VRControllerInput.FloatButton(leftHand);
+            bool rightB = AnatomiVR.XR.VRControllerInput.FloatButton(rightHand);
 
             bool secondaryNow = leftY || rightB;
 
@@ -600,20 +591,12 @@ namespace AnatomiVR.Bones
         /// </summary>
         private static bool CheckAndDeleteHeldBoneOnStickClick()
         {
-            bool leftClickNow = false;
-            bool rightClickNow = false;
-
+            // Quest: joystick tıklama (L3 / R3); HTC Vive: trackpad ortasına basma.
+            // Quest: thumbstick click (L3 / R3); HTC Vive: trackpad center press.
             var leftHand = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.LeftHand);
-            if (leftHand.isValid)
-            {
-                leftHand.TryGetFeatureValue(UnityEngine.XR.CommonUsages.primary2DAxisClick, out leftClickNow);
-            }
-
             var rightHand = UnityEngine.XR.InputDevices.GetDeviceAtXRNode(UnityEngine.XR.XRNode.RightHand);
-            if (rightHand.isValid)
-            {
-                rightHand.TryGetFeatureValue(UnityEngine.XR.CommonUsages.primary2DAxisClick, out rightClickNow);
-            }
+            bool leftClickNow = AnatomiVR.XR.VRControllerInput.StickClick(leftHand);
+            bool rightClickNow = AnatomiVR.XR.VRControllerInput.StickClick(rightHand);
 
             bool leftJustClicked = leftClickNow && !_prevLeftStickClick;
             bool rightJustClicked = rightClickNow && !_prevRightStickClick;
